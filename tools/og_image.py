@@ -38,7 +38,7 @@ for out, l1, l2 in [('og.png','Apper uten reklame for iPhone, iPad og Android','
 
   sz, rad, gap = 128*S, 29*S, 22*S
   x = 90*S; y = 418*S
-  for n in ['skanlio', 'lumtidy', 'wordarc', 'offthehook']:
+  for n in ['skanlio', 'lumtidy', 'wordarc', 'offthehook', 'tiptoetufs']:
       shadow(base, (x, y, x+sz, y+sz), rad, blur=18*S, alpha=120, dy=10*S)
       base.alpha_composite(rounded(Image.open(f'assets/{n}.png'), sz, rad), (x, y))
       x += sz + gap

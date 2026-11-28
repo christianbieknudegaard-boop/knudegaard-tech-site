@@ -20,7 +20,7 @@ T={
  h='Kontakt oss', clead='Spørsmål om en app, samarbeid eller noe annet? Skriv til oss, så svarer vi så fort vi kan.',
  name='Navn', email='E-post', msg='Melding', send='Send melding', sending='Sender …',
  ok='Takk! Meldingen er sendt, og vi svarer så fort vi kan.', err='Noe gikk galt. Prøv igjen litt senere.',
- subject='Ny melding fra knudegaard.no', getapp='App Store', getlabel='Last ned {} i App Store', url='/', locale='nb_NO', og='og.png', privtitle='Personvern – Knudegaard Apps', privdesc='Slik håndterer Knudegaard Apps personopplysninger på knudegaard.no.', privurl='/personvern.html', themel='Bytt mellom lyst og mørkt utseende', privacy='Personvern', privpath='personvern.html'),
+ subject='Ny melding fra knudegaard.no', tt='Julekalenderspill: alven Tufs lister seg rundt om natten og gjør rampestreker. 24 netter, ingen reklame.', getapp='App Store', getlabel='Last ned {} i App Store', url='/', locale='nb_NO', og='og.png', privtitle='Personvern – Knudegaard Apps', privdesc='Slik håndterer Knudegaard Apps personopplysninger på knudegaard.no.', privurl='/personvern.html', themel='Bytt mellom lyst og mørkt utseende', privacy='Personvern', privpath='personvern.html'),
 'en':dict(file='en/index.html',p='../',lang='en',other='../',otherlabel='Norsk',title='Knudegaard Apps – app development in Lillesand, Norway',
  desc='Knudegaard Apps builds apps for iPhone, iPad and Android. Thoughtful apps with no ads and no unnecessary data collection.',
  eyebrow='Application development from Lillesand, Norway',
@@ -39,7 +39,7 @@ T={
  h='Contact us', clead='Questions about an app, a partnership or anything else? Write to us and we’ll get back to you as soon as we can.',
  name='Name', email='Email', msg='Message', send='Send message', sending='Sending …',
  ok='Thank you! Your message has been sent, and we’ll reply as soon as we can.', err='Something went wrong. Please try again later.',
- subject='New message from knudegaard.no', getapp='App Store', getlabel='Download {} on the App Store', url='/en/', locale='en_US', og='og-en.png', privtitle='Privacy – Knudegaard Apps', privdesc='How Knudegaard Apps handles personal data on knudegaard.no.', privurl='/en/privacy.html', themel='Switch between light and dark appearance', privacy='Privacy', privpath='privacy.html'),
+ subject='New message from knudegaard.no', tt='An advent calendar game: Tufs the elf sneaks around at night playing pranks. 24 nights, no ads.', getapp='App Store', getlabel='Download {} on the App Store', url='/en/', locale='en_US', og='og-en.png', privtitle='Privacy – Knudegaard Apps', privdesc='How Knudegaard Apps handles personal data on knudegaard.no.', privurl='/en/privacy.html', themel='Switch between light and dark appearance', privacy='Privacy', privpath='privacy.html'),
 }
 ICON={
  'noads':'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
@@ -47,7 +47,7 @@ ICON={
  'pin':'<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>'}
 def svg(k): return f'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICON[k]}</svg>'
 SITE='https://knudegaard.no'
-CSSV='11'
+CSSV='12'
 THEME_INIT="<script>try{var m=localStorage.getItem('theme');if(m)document.documentElement.dataset.theme=m}catch(e){}</script>"
 MOON='<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'
 SUN='<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>'
@@ -94,7 +94,7 @@ def footer(t, p, home, other, priv):
     return f'''<footer class="site"><div class="wrap">
   <div class="fgrid">
     <div class="fbrand"><a class="brand" href="{h}"><img class="mark" src="{p}assets/logo.svg" alt="" width="36" height="36">Knudegaard Apps</a><p>{t['tagline']}</p></div>
-    <div><h4>{t['fapps']}</h4><a href="https://skanlio.app/">Skanlio</a><a href="https://lumtidy.app/">Lumtidy</a><a href="https://wordarc.app/">Wordarc</a><a href="{p}offthehook/">Off the Hook</a></div>
+    <div><h4>{t['fapps']}</h4><a href="https://skanlio.app/">Skanlio</a><a href="https://lumtidy.app/">Lumtidy</a><a href="https://wordarc.app/">Wordarc</a><a href="{p}offthehook/">Off the Hook</a><a href="{p}tiptoetufs/">Tiptoe Tufs</a></div>
     <div><h4>{t['fco']}</h4><a href="{a}#kontakt">{t['nav'][2]}</a><a href="{priv}">{t['privacy']}</a><a href="{other}">{t['otherlabel']}</a></div>
   </div>
   <div class="fbottom"><span>© 2026 Knudegaard Apps</span><span>{t['orgl']} 938 917 523 · Eineråsen 21D, 4790 Lillesand</span></div>
@@ -150,6 +150,7 @@ for k,t in T.items():
     {card('lumtidy','lumtidy','Lumtidy',t['lt'],'https://lumtidy.app/','live','test','6837622107')}
     {card('wordarc','wordarc','Wordarc',t['wa'],'https://wordarc.app/','live','test','6838085353')}
     {card('offthehook','offthehook','Off the Hook',t['oh'],p+'offthehook/','soon','test')}
+    {card('tiptoetufs','tiptoetufs','Tiptoe Tufs',t['tt'],p+'tiptoetufs/','soon','soon')}
   </div>
 
   <div class="twocol">
@@ -247,7 +248,7 @@ open('404.html','w').write(html)
 # Sitemap og robots
 import datetime
 today=datetime.date.today().isoformat()
-urls=['/','/en/','/apps/','/offthehook/','/offthehook/nb/','/personvern.html','/en/privacy.html']
+urls=['/','/en/','/apps/','/offthehook/','/offthehook/nb/','/tiptoetufs/','/tiptoetufs/privacy.html','/personvern.html','/en/privacy.html']
 def alt(u):
     m={'/':ALTS,'/en/':ALTS,'/personvern.html':PRIV_ALTS,'/en/privacy.html':PRIV_ALTS}.get(u)
     return ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{x}"/>' for l,x in m) if m else ''

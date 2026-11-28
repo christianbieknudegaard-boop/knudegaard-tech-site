@@ -107,6 +107,8 @@ h2 { font-size: 32px; letter-spacing: -0.03em; font-weight: 700; margin: 0 0 8px
 .app.lumtidy { --tint: 20, 170, 190; }
 .app.wordarc { --tint: 160, 70, 220; }
 .app.offthehook { --tint: 255, 107, 77; }
+.app.tiptoetufs { --tint: 196, 52, 62; }
+.apps > .app:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .apphead { display: flex; align-items: center; gap: 16px; }
 .app img { width: 56px; height: 56px; border-radius: 13px; box-shadow: 0 6px 16px rgba(var(--tint), .28); flex: none; }
 .apphead strong { font-size: 20px; letter-spacing: -0.02em; font-weight: 700; }
