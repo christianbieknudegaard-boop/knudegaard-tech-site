@@ -108,7 +108,9 @@ h2 { font-size: 32px; letter-spacing: -0.03em; font-weight: 700; margin: 0 0 8px
 .app.wordarc { --tint: 160, 70, 220; }
 .app.offthehook { --tint: 255, 107, 77; }
 .app.tiptoetufs { --tint: 196, 52, 62; }
-.apps > .app:last-child:nth-child(odd) { grid-column: 1 / -1; }
+/* Et oddetall kort: det siste får samme bredde som de andre, midtstilt */
+.apps > .app:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 8px); }
+@media (max-width: 860px) { .apps > .app:last-child:nth-child(odd) { width: 100%; } }
 .apphead { display: flex; align-items: center; gap: 16px; }
 .app img { width: 56px; height: 56px; border-radius: 13px; box-shadow: 0 6px 16px rgba(var(--tint), .28); flex: none; }
 .apphead strong { font-size: 20px; letter-spacing: -0.02em; font-weight: 700; }
