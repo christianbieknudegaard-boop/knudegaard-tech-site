@@ -15,11 +15,11 @@ T = {
     other_pages={'index': 'nb/', 'privacy': 'nb/personvern.html'},
     nav_home='Home', nav_play='How to play', nav_support='Support', nav_privacy='Privacy',
     title='Tiptoe Tufs – an advent calendar game with a cheeky elf',
-    desc='24 nights of elf pranks. Sneak around the sleeping house, play your pranks and get back on the shelf before morning. For iPhone and iPad. No ads, no tracking, made for children.',
+    desc='24 nights of elf pranks. Sneak around the sleeping house, play your pranks and get back on the shelf before morning. For iPhone, iPad and Android. No ads, no tracking, made for children.',
     h1a='24 nights of', h1b='elf pranks',
     lead='Tufs sits quietly on the shelf all day. When the family is asleep he sneaks down to pull pranks – and he has to be back before anyone wakes up.',
-    cta='Coming soon to the App Store',
-    note='For iPhone and iPad · Doors 1–4 are free · English, Norwegian, German, Swedish and Danish',
+    cta='Coming soon to App Store and Google Play',
+    note='For iPhone, iPad and Android · Doors 1–4 are free · English, Norwegian, German, Swedish and Danish',
     shots=[('1_menu', 'The advent calendar with 24 doors and Tufs on the shelf'),
            ('3_prank', 'Tufs turns the socks in the laundry room into a sock snake'),
            ('2_play', 'Sneaking past the beam of a flashlight'),
@@ -65,9 +65,9 @@ T = {
     faq_h='Support', faq_sub='Questions parents often ask.',
     faq=[('Why can’t my child open tomorrow’s door?', 'Just like a real advent calendar, one door opens each day from 1 to 24 December. Nights you have already played can always be played again.'),
          ('What does the purchase include?', 'Doors 1–4 are free. A one-time purchase unlocks doors 5–24, including the Christmas Eve finale. No subscription and no ads.'),
-         ('How do I restore the purchase?', 'Open the advent calendar, tap a locked door and choose <strong>Restore purchases</strong>. Use the same Apple ID you bought it with.'),
+         ('How do I restore the purchase?', 'Open the advent calendar, tap a locked door and choose <strong>Restore purchases</strong>. Use the same Apple ID (iPhone and iPad) or Google account (Android) you bought it with.'),
          ('The game is too hard for my child.', 'Turn on <strong>Easy mode</strong> in Settings. The family sees and moves less, so the nights are calmer.')],
-    contact_h='Something else?', contact='Tell us your device and iOS version, and we will get back to you.', contact_btn='Contact support',
+    contact_h='Something else?', contact='Tell us which device and system version you have, and we will get back to you.', contact_btn='Contact support',
     footer='A game from', company='Knudegaard Apps',
 ),
 'nb': dict(
@@ -76,11 +76,11 @@ T = {
     other_pages={'index': '../', 'privacy': '../privacy.html'},
     nav_home='Forsiden', nav_play='Slik spiller du', nav_support='Hjelp', nav_privacy='Personvern',
     title='Tiptoe Tufs – julekalenderspill med en rampete nisse',
-    desc='24 netter med rampestreker. Snik deg rundt i det sovende huset, gjør rampestrekene og kom deg tilbake på hylla før morgenen. For iPhone og iPad. Ingen reklame, ingen sporing, laget for barn.',
+    desc='24 netter med rampestreker. Snik deg rundt i det sovende huset, gjør rampestrekene og kom deg tilbake på hylla før morgenen. For iPhone, iPad og Android. Ingen reklame, ingen sporing, laget for barn.',
     h1a='24 netter med', h1b='rampestreker',
     lead='Tufs sitter stille på hylla hele dagen. Når familien sover, sniker han seg ned for å gjøre rampestreker – og han må være tilbake før noen våkner.',
-    cta='Kommer snart i App Store',
-    note='For iPhone og iPad · Luke 1–4 er gratis · Norsk, engelsk, tysk, svensk og dansk',
+    cta='Kommer snart i App Store og Google Play',
+    note='For iPhone, iPad og Android · Luke 1–4 er gratis · Norsk, engelsk, tysk, svensk og dansk',
     shots=[('1_menu', 'Julekalenderen med 24 luker og Tufs på hylla'),
            ('3_prank', 'Tufs lager sokkeslange på vaskerommet'),
            ('2_play', 'Tufs sniker seg unna lyskjeglen'),
@@ -126,9 +126,9 @@ T = {
     faq_h='Hjelp', faq_sub='Spørsmål foreldre ofte stiller.',
     faq=[('Hvorfor kan ikke barnet åpne morgendagens luke?', 'Akkurat som en ekte julekalender åpnes én luke hver dag fra 1. til 24. desember. Netter dere har spilt før, kan alltid spilles igjen.'),
          ('Hva får jeg med kjøpet?', 'Luke 1–4 er gratis. Ett engangskjøp låser opp luke 5–24, også julaftensfinalen. Ikke abonnement og ingen reklame.'),
-         ('Hvordan gjenoppretter jeg kjøpet?', 'Åpne julekalenderen, trykk på en låst luke og velg <strong>Gjenopprett kjøp</strong>. Bruk samme Apple-ID som du kjøpte med.'),
+         ('Hvordan gjenoppretter jeg kjøpet?', 'Åpne julekalenderen, trykk på en låst luke og velg <strong>Gjenopprett kjøp</strong>. Bruk samme Apple-ID (iPhone og iPad) eller Google-konto (Android) som du kjøpte med.'),
          ('Spillet er for vanskelig for barnet.', 'Slå på <strong>Lett modus</strong> i innstillingene. Familien ser og beveger seg mindre, så nettene blir roligere.')],
-    contact_h='Noe annet?', contact='Fortell hvilken enhet og iOS-versjon du har, så svarer vi.', contact_btn='Kontakt oss',
+    contact_h='Noe annet?', contact='Fortell hvilken enhet og systemversjon du har, så svarer vi.', contact_btn='Kontakt oss',
     footer='Et spill fra', company='Knudegaard Apps',
 ),
 }
@@ -139,22 +139,22 @@ PRIVACY = {
     <p class="summary"><strong>Short version:</strong> Tiptoe Tufs is made for children and collects no personal data at all. There are no ads, no tracking, no analytics and no accounts.</p>
 
     <h2>Who we are</h2>
-    <p>Tiptoe Tufs is an advent calendar game for iPhone and iPad made by Knudegaard Apps (org. no. 938 917 523), Eineråsen 21D, 4790 Lillesand, Norway. Contact: <a href="{CONTACT['en']}">our contact form</a>.</p>
+    <p>Tiptoe Tufs is an advent calendar game for iPhone, iPad and Android made by Knudegaard Apps (org. no. 938 917 523), Eineråsen 21D, 4790 Lillesand, Norway. Contact: <a href="{CONTACT['en']}">our contact form</a>.</p>
 
     <h2>Data we collect</h2>
-    <p>None. The game has no user accounts, no ads, no analytics and no third-party tools, and it never sends data to us (we have no servers).</p>
+    <p>None. The game has no user accounts, no ads, no analytics and no third-party tracking tools, and it never sends data to us (we have no servers).</p>
 
     <h2>Data stored on your device</h2>
-    <p>Stars, golden baubles, the prank album, unlocked shelf decorations and settings are saved only on your own device. Deleting the app deletes this data.</p>
+    <p>Stars, golden baubles, the prank album, unlocked shelf decorations and settings are saved only on your own device. Deleting the app deletes this data. Your device’s own backup (iCloud or Google) may include it, depending on your settings; we have no access to it.</p>
 
     <h2>Reminders and widget</h2>
-    <p>If a parent turns on "New door reminder", the game asks iOS for permission and schedules local reminders on the device for each door in December. Nothing is sent anywhere. The optional home screen widget only shows the countdown to Christmas Eve.</p>
+    <p>If a parent turns on "New door reminder", the game asks the device for permission and schedules local reminders on the device for each door in December. Nothing is sent anywhere. The optional home screen widget only shows the countdown to Christmas Eve.</p>
 
     <h2>Sharing</h2>
-    <p>After a night the child can share a picture of the morning or the diploma. Sharing is behind a parental gate and uses the standard iOS share sheet; the game itself sends nothing.</p>
+    <p>After a night the child can share a picture of the morning or the diploma. Sharing is behind a parental gate and uses the device’s standard share sheet; the game itself sends nothing.</p>
 
     <h2>In-app purchase</h2>
-    <p>Doors 5–24 are unlocked with a one-time purchase, which is behind a parental gate and processed by Apple through the App Store. We never receive any name, payment details or Apple ID. The game only learns whether the purchase is active.</p>
+    <p>Doors 5–24 are unlocked with a one-time purchase, which is behind a parental gate and processed by Apple (App Store) or Google (Google Play). We never receive any name, payment details, Apple ID or Google account. The game only learns whether the purchase is active.</p>
 
     <h2>Children</h2>
     <p>The game is designed for children. We collect no personal data from anyone, including children. Purchases, sharing and reminders are protected by a parental gate, and the game has no links out of the app.</p>
@@ -169,22 +169,22 @@ PRIVACY = {
     <p class="summary"><strong>Kort fortalt:</strong> Tiptoe Tufs er laget for barn og samler ikke inn personopplysninger i det hele tatt. Ingen reklame, ingen sporing, ingen analyse og ingen kontoer.</p>
 
     <h2>Hvem vi er</h2>
-    <p>Tiptoe Tufs er et julekalenderspill for iPhone og iPad laget av Knudegaard Apps (org.nr. 938 917 523), Eineråsen 21D, 4790 Lillesand. Kontakt: <a href="{CONTACT['nb']}">kontaktskjemaet vårt</a>.</p>
+    <p>Tiptoe Tufs er et julekalenderspill for iPhone, iPad og Android laget av Knudegaard Apps (org.nr. 938 917 523), Eineråsen 21D, 4790 Lillesand. Kontakt: <a href="{CONTACT['nb']}">kontaktskjemaet vårt</a>.</p>
 
     <h2>Hva vi samler inn</h2>
-    <p>Ingenting. Spillet har ingen brukerkontoer, ingen reklame, ingen analyseverktøy og ingen tredjepartsverktøy, og det sender aldri data til oss (vi har ingen servere).</p>
+    <p>Ingenting. Spillet har ingen brukerkontoer, ingen reklame, ingen analyseverktøy og ingen sporingsverktøy fra andre, og det sender aldri data til oss (vi har ingen servere).</p>
 
     <h2>Data som lagres på enheten</h2>
-    <p>Stjerner, gullkuler, rampestrekalbumet, pynt på hylla og innstillinger lagres bare på din egen enhet. Sletter du appen, slettes disse dataene.</p>
+    <p>Stjerner, gullkuler, rampestrekalbumet, pynt på hylla og innstillinger lagres bare på din egen enhet. Sletter du appen, slettes disse dataene. Enhetens egen sikkerhetskopi (iCloud eller Google) kan ta dem med, avhengig av innstillingene dine; vi har ikke tilgang til den.</p>
 
     <h2>Varsler og widget</h2>
-    <p>Slår en voksen på «Varsel om ny luke», spør spillet iOS om lov og legger inn lokale påminnelser på enheten for hver luke i desember. Ingenting sendes noe sted. Widgeten på hjemskjermen viser bare nedtellingen til julaften.</p>
+    <p>Slår en voksen på «Varsel om ny luke», spør spillet enheten om lov og legger inn lokale påminnelser på enheten for hver luke i desember. Ingenting sendes noe sted. Widgeten på hjemskjermen viser bare nedtellingen til julaften.</p>
 
     <h2>Deling</h2>
-    <p>Etter en natt kan barnet dele et bilde av morgenen eller diplomet. Deling ligger bak en foreldresperre og bruker den vanlige delingsmenyen i iOS. Spillet selv sender ingenting.</p>
+    <p>Etter en natt kan barnet dele et bilde av morgenen eller diplomet. Deling ligger bak en foreldresperre og bruker enhetens vanlige delingsmeny. Spillet selv sender ingenting.</p>
 
     <h2>Kjøp i appen</h2>
-    <p>Luke 5–24 låses opp med ett engangskjøp, som ligger bak en foreldresperre og behandles av Apple gjennom App Store. Vi får aldri navn, betalingsinformasjon eller Apple-ID. Spillet får bare vite om kjøpet er aktivt.</p>
+    <p>Luke 5–24 låses opp med ett engangskjøp, som ligger bak en foreldresperre og behandles av Apple (App Store) eller Google (Google Play). Vi får aldri navn, betalingsinformasjon, Apple-ID eller Google-konto. Spillet får bare vite om kjøpet er aktivt.</p>
 
     <h2>Barn</h2>
     <p>Spillet er laget for barn. Vi samler ikke inn personopplysninger fra noen, heller ikke fra barn. Kjøp, deling og varsler er beskyttet med en foreldresperre, og spillet har ingen lenker ut av appen.</p>
