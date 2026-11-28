@@ -45,7 +45,8 @@ T = {
     desc='Off the Hook is an underwater escape game for iPhone. Swim up from the coral reef to the deep, dodge hooks, nets and trawlers, and collect 24 fish. No ads.',
     h1a='You’re the fish.', h1b='Don’t get caught.',
     lead='Swim up from the coral reef to the deep. Slip between hooks, nets, traps and trawlers, collect pearls and unlock a whole ocean of fish with their own powers.',
-    cta='Coming soon to the App Store', note='Free · For iPhone · No ads',
+    cta='Coming soon to App Store and Google Play', note='Free · For iPhone and Android · No ads',
+    video_h='Watch the teaser', video_sub='A first look at the Christmas update.',
     shots=[('01-reef', 'Dodging hooks and nets on the coral reef'), ('02-kelp', 'Swimming up through the kelp forest'), ('03-deep', 'Glowing plants and jellyfish in the deep'),
            ('04-home', 'The home screen'), ('05-gameover', 'Netted! The result after a run'), ('06-daily', 'Daily gift and missions'), ('07-shop', 'The shop with the full version and the fish collection')],
     promises=[('No ads. Ever.', 'Not between runs, not for extra lives, not anywhere.'), ('Free to play', 'The whole ocean, 12 fish, daily missions and the leaderboard are free.'),
@@ -82,7 +83,8 @@ T = {
     desc='Off the Hook er et undervannsspill for iPhone. Svøm fra korallrevet til dypet, unngå kroker, garn og tråler, og samle 24 fisker. Ingen reklame.',
     h1a='Du er fisken.', h1b='Ikke bli fanget.',
     lead='Svøm opp fra korallrevet til dypet. Smett mellom kroker, garn, teiner og trålere, samle perler og lås opp et helt hav av fisker med egne krefter.',
-    cta='Kommer snart i App Store', note='Gratis · For iPhone · Ingen reklame',
+    cta='Kommer snart i App Store og Google Play', note='Gratis · For iPhone og Android · Ingen reklame',
+    video_h='Se teaseren', video_sub='En første titt på juleoppdateringen (på engelsk).',
     shots=[('01-reef', 'Unngå kroker og garn på korallrevet'), ('02-kelp', 'Opp gjennom tareskogen'), ('03-deep', 'Lysende planter og maneter i dypet'),
            ('04-home', 'Startskjermen'), ('05-gameover', 'Fanget i garnet! Resultatet etter en runde'), ('06-daily', 'Daglig gave og oppdrag'), ('07-shop', 'Butikken med fullversjonen og fiskesamlingen')],
     promises=[('Ingen reklame. Aldri.', 'Ikke mellom rundene, ikke for ekstra liv, ingen steder.'), ('Gratis å spille', 'Hele havet, 12 fisker, daglige oppdrag og topplisten er gratis.'),
@@ -134,7 +136,7 @@ def head(t, title, desc, page):
 <link rel="alternate" hreflang="x-default" href="{en_url}">
 <link rel="icon" href="{p}assets/favicon.png">
 <link rel="apple-touch-icon" href="{p}assets/apple-touch-icon.png">
-<link rel="stylesheet" href="{p}style.css?v=2">
+<link rel="stylesheet" href="{p}style.css?v=3">
 </head>
 <body>
 '''
@@ -203,6 +205,14 @@ def index(t):
     <span class="cta soon"> {t['cta']}</span>
     <p class="note">{t['note']}</p>
   </header>
+
+  <section class="teaser">
+    <h2>{t['video_h']}</h2>
+    <p class="sub">{t['video_sub']}</p>
+    <video controls playsinline preload="none" width="720" height="1280" poster="{p}assets/video/teaser_en.jpg" aria-label="{t['video_h']}">
+      <source src="{p}assets/video/teaser_en.mp4" type="video/mp4">
+    </video>
+  </section>
 
   <section class="shots" aria-label="Screenshots">
     <div class="strip">

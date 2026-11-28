@@ -194,3 +194,7 @@ details p { margin: 10px 0 2px; color: var(--muted); }
 footer { padding: 40px 0 50px; text-align: center; color: var(--muted); font-size: 14.5px; }
 footer .links { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: center; margin-bottom: 10px; }
 footer .links a { color: var(--muted); }
+
+/* Teaser video (portrait) */
+.teaser { text-align: center; }
+.teaser video { display: block; width: min(320px, 100%); height: auto; aspect-ratio: 9 / 16; margin: 0 auto; border-radius: 26px; border: 1px solid rgba(255, 255, 255, 0.18); background: #08345c; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
