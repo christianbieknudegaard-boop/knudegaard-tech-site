@@ -344,15 +344,15 @@ SUPPORT = {
 }
 
 PRIVACY = {
-'en': ('Privacy Policy', 'Off the Hook collects no personal data. No ads, no tracking, no analytics.', f'''    <h1>Privacy Policy</h1>
+'en': ('Privacy Policy', 'We collect no personal data from Off the Hook. No ads and no tracking.', f'''    <h1>Privacy Policy</h1>
     <p class="meta">Effective {UPDATED['en']}</p>
-    <p class="summary"><b>In short:</b> Off the Hook collects no personal data. There are no accounts, no analytics, no ads and no tracking. Your progress and settings are stored on your phone. The leaderboard goes through Apple's Game Center or Google Play Games, and purchases through the App Store or Google Play.</p>
+    <p class="summary"><b>In short:</b> We collect no personal data from Off the Hook. There are no accounts of our own, no ads and no tracking, and we use no analytics. On Android, Google's Play Games component collects some data for Google, described below. Your progress and settings are stored on your phone. The leaderboard goes through Apple's Game Center or Google Play Games, and purchases through the App Store or Google Play.</p>
 
     <h2>Who we are</h2>
     <p>Off the Hook is a game for iPhone and Android made by Knudegaard Apps (org. no. 938 917 523), Eineråsen 21D, 4790 Lillesand, Norway. In this policy “we” means Knudegaard Apps. You can reach us through our <a href="{CONTACT['en']}">contact form</a>.</p>
 
     <h2>Data we collect</h2>
-    <p>None. Off the Hook has no user accounts and no servers that receive your data. It contains no analytics, advertising or tracking SDKs, and we do not track you across apps or websites.</p>
+    <p>None. Off the Hook has no user accounts of its own and no servers of ours that receive your data. We have added no analytics, advertising or tracking tools, and we do not track you across apps or websites. What Google Play Games collects on Android is described below.</p>
 
     <h2>Stored on your phone</h2>
     <p>Your best distance, pearls, fish, upgrades, daily missions, daily-gift streak, statistics and sound and vibration settings are stored in the app's private storage on your device. They can be included in your normal device backup (iCloud or computer on iPhone, Google backup on Android), which Apple or Google handles. They are removed from the device if you delete the app. If you tap “Share your run”, a picture of your result is made on your phone, and it goes only where you choose to send it.</p>
@@ -361,13 +361,13 @@ PRIVACY = {
     <p>If you are signed in to Game Center, the game sends your best distance to the leaderboard and your achievement progress to Apple. Other players can see your Game Center name and score on the leaderboard. Signing in is handled by iOS, and Apple's <a href="https://www.apple.com/legal/privacy/">privacy policy</a> applies. You can turn Game Center off in Settings → Game Center.</p>
 
     <h2>Google Play Games (Android)</h2>
-    <p>If you have Google Play Games, the game signs you in when it starts and sends your best distance to the leaderboard and your achievement progress to Google. Other players may see your Play Games profile name and score, depending on your profile settings. Google's component may also process technical information about your device and how sign-in works, under Google's <a href="https://policies.google.com/privacy">privacy policy</a>. We don't receive your Google account details. You control this, and can delete your game data, in your Play Games profile settings.</p>
+    <p>If you have Google Play Games, the game signs you in when it starts and sends your best distance to the leaderboard and your achievement progress to Google. Other players may see your Play Games profile name and score, depending on your profile settings. Google's component also collects your gamer identity (such as your gamer name and avatar), usage statistics and diagnostics, which Google uses to keep its service stable and improve it. The data is encrypted in transit and handled under Google's <a href="https://policies.google.com/privacy">privacy policy</a>. We don't receive your Google account details. You control this, and can delete your game data, in your Play Games profile settings.</p>
 
     <h2>Purchases</h2>
     <p>The full version is a one-time purchase handled by Apple through the App Store or by Google through Google Play. We never see your payment details. Off the Hook only checks with the store, on your device, whether the full version is active.</p>
 
     <h2>Children</h2>
-    <p>Off the Hook is suitable for all ages and does not collect data from anyone, including children. Parental controls (Screen Time on iPhone, Family Link and Google Play settings on Android) can limit purchases and game services.</p>
+    <p>Off the Hook is suitable for all ages. We do not collect data from anyone, including children. Parental controls (Screen Time on iPhone, Family Link and Google Play settings on Android) can limit purchases and game services.</p>
 
     <h2>Your rights</h2>
     <p>Because we don't hold any personal data about you, there is nothing for us to access, correct or delete. You can remove what Off the Hook stores on your phone by deleting the app. Data held by Game Center or Google Play Games is managed through Apple or Google. You are welcome to contact us with any questions, and you can complain to the Norwegian Data Protection Authority (<a href="https://www.datatilsynet.no/en/">Datatilsynet</a>).</p>
@@ -377,15 +377,15 @@ PRIVACY = {
 
     <h2>Contact</h2>
     <p><a href="{CONTACT['en']}">Contact form at knudegaard.no</a></p>'''),
-'nb': ('Personvern', 'Off the Hook samler ikke inn personopplysninger. Ingen reklame, ingen sporing, ingen analyse.', f'''    <h1>Personvern</h1>
+'nb': ('Personvern', 'Vi samler ikke inn personopplysninger fra Off the Hook. Ingen reklame og ingen sporing.', f'''    <h1>Personvern</h1>
     <p class="meta">Gjelder fra {UPDATED['nb']}</p>
-    <p class="summary"><b>Kort fortalt:</b> Off the Hook samler ikke inn personopplysninger. Ingen kontoer, ingen analyse, ingen reklame og ingen sporing. Fremgangen og innstillingene lagres på telefonen din. Topplisten går via Apples Game Center eller Google Play Spill, og kjøp via App Store eller Google Play.</p>
+    <p class="summary"><b>Kort fortalt:</b> Vi samler ikke inn personopplysninger fra Off the Hook. Ingen egne kontoer, ingen reklame og ingen sporing, og vi bruker ingen analyse. På Android samler Googles Play Spill-komponent inn noen data for Google, se under. Fremgangen og innstillingene lagres på telefonen din. Topplisten går via Apples Game Center eller Google Play Spill, og kjøp via App Store eller Google Play.</p>
 
     <h2>Hvem vi er</h2>
     <p>Off the Hook er et spill for iPhone og Android laget av Knudegaard Apps (org.nr. 938 917 523), Eineråsen 21D, 4790 Lillesand. «Vi» betyr Knudegaard Apps. Du når oss via <a href="{CONTACT['nb']}">kontaktskjemaet</a>.</p>
 
     <h2>Hva vi samler inn</h2>
-    <p>Ingenting. Off the Hook har ingen brukerkontoer og ingen servere som tar imot data om deg. Spillet inneholder ingen analyse-, reklame- eller sporingsverktøy, og vi sporer deg ikke på tvers av apper eller nettsider.</p>
+    <p>Ingenting. Off the Hook har ingen egne brukerkontoer og ingen servere hos oss som tar imot data om deg. Vi har ikke lagt inn noen analyse-, reklame- eller sporingsverktøy, og vi sporer deg ikke på tvers av apper eller nettsider. Hva Google Play Spill samler inn på Android, står under.</p>
 
     <h2>Lagret på telefonen</h2>
     <p>Beste distanse, perler, fisker, oppgraderinger, daglige oppdrag, rekken for daglig gave, statistikk og innstillinger for lyd og vibrasjon lagres i appens private lagring på enheten. De kan bli med i den vanlige sikkerhetskopien (iCloud eller datamaskin på iPhone, Google-sikkerhetskopi på Android), som Apple eller Google står for. De slettes fra enheten hvis du sletter appen. Trykker du «Del runden», lages et bilde av resultatet på telefonen, og det sendes bare dit du selv velger.</p>
@@ -394,13 +394,13 @@ PRIVACY = {
     <p>Er du logget inn i Game Center, sender spillet beste distanse til topplisten og fremgang på prestasjoner til Apple. Andre spillere kan se Game Center-navnet og poengsummen din på topplisten. Innloggingen håndteres av iOS, og Apples <a href="https://www.apple.com/no/legal/privacy/">personvernerklæring</a> gjelder. Du kan slå av Game Center under Innstillinger → Game Center.</p>
 
     <h2>Google Play Spill (Android)</h2>
-    <p>Har du Google Play Spill, logger spillet deg inn når det starter og sender beste distanse til topplisten og fremgang på prestasjoner til Google. Andre spillere kan se profilnavnet ditt i Play Spill og poengsummen, avhengig av innstillingene på profilen. Googles komponent kan også behandle tekniske opplysninger om enheten og innloggingen, etter Googles <a href="https://policies.google.com/privacy?hl=no">personvernerklæring</a>. Vi får ikke opplysninger om Google-kontoen din. Du styrer dette, og kan slette spilldata, i innstillingene for Play Spill-profilen.</p>
+    <p>Har du Google Play Spill, logger spillet deg inn når det starter og sender beste distanse til topplisten og fremgang på prestasjoner til Google. Andre spillere kan se profilnavnet ditt i Play Spill og poengsummen, avhengig av innstillingene på profilen. Googles komponent samler også inn spillerprofilen din (som spillernavn og profilbilde), bruksstatistikk og feildata, som Google bruker til å holde tjenesten stabil og forbedre den. Dataene krypteres under overføring og behandles etter Googles <a href="https://policies.google.com/privacy?hl=no">personvernerklæring</a>. Vi får ikke opplysninger om Google-kontoen din. Du styrer dette, og kan slette spilldata, i innstillingene for Play Spill-profilen.</p>
 
     <h2>Kjøp</h2>
     <p>Fullversjonen er et engangskjøp som håndteres av Apple gjennom App Store eller av Google gjennom Google Play. Vi ser aldri betalingsinformasjonen din. Off the Hook sjekker bare med butikken, på enheten din, om fullversjonen er aktiv.</p>
 
     <h2>Barn</h2>
-    <p>Off the Hook passer for alle aldre og samler ikke inn data fra noen, heller ikke barn. Foreldrekontroll (Skjermtid på iPhone, Family Link og innstillingene i Google Play på Android) kan begrense kjøp og spilltjenester.</p>
+    <p>Off the Hook passer for alle aldre. Vi samler ikke inn data fra noen, heller ikke barn. Foreldrekontroll (Skjermtid på iPhone, Family Link og innstillingene i Google Play på Android) kan begrense kjøp og spilltjenester.</p>
 
     <h2>Dine rettigheter</h2>
     <p>Vi har ingen personopplysninger om deg, så det finnes ingenting å gi innsyn i, rette eller slette. Du fjerner det Off the Hook lagrer på telefonen ved å slette appen. Data i Game Center eller Google Play Spill styrer du hos Apple eller Google. Ta gjerne kontakt med spørsmål, og du kan klage til <a href="https://www.datatilsynet.no/">Datatilsynet</a>.</p>
