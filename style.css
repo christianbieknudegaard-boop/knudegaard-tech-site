@@ -141,8 +141,9 @@ h2 { font-size: 32px; letter-spacing: -0.03em; font-weight: 700; margin: 0 0 8px
 .contact { position: relative; background: var(--card); border-radius: 20px; padding: 22px; display: grid; gap: 14px;
   border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(20,20,40,.04), 0 12px 32px rgba(20,20,40,.06); }
 .contact label { display: grid; gap: 6px; font-size: 14px; font-weight: 500; color: var(--text); }
-.contact input, .contact textarea { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px; width: 100%; font-size: 15.5px; }
-.contact input:focus, .contact textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+.contact input, .contact textarea, .contact select { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px; width: 100%; font-size: 15.5px; }
+.contact select { appearance: none; -webkit-appearance: none; padding-right: 40px; cursor: pointer; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
+.contact input:focus, .contact textarea:focus, .contact select:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
 .contact button { font: inherit; font-weight: 600; color: #fff; border: 0; border-radius: 12px; padding: 13px 24px; justify-self: start; cursor: pointer;
   background: linear-gradient(135deg, #0a74a8, #0e9c8b); box-shadow: 0 8px 22px rgba(10,116,168,.3); transition: transform .2s; }
 .contact button:hover { transform: translateY(-2px); }

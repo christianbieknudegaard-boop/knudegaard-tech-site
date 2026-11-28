@@ -18,7 +18,7 @@ T={
  company='Om selskapet', colead='Knudegaard Apps er et norsk enkeltpersonforetak som utvikler og gir ut sine egne apper.', nav=('Apper','Om oss','Kontakt'), tagline='Små, gjennomtenkte apper uten reklame. Laget i Lillesand.', fapps='Apper', fco='Selskap', orgl='Org.nr.', sec_apps='Apper', sec_co='Selskapet',
  f=[('Foretak','Knudegaard Apps'),('Bransje','Applikasjonsutvikling'),('Adresse','Eineråsen 21D, 4790 Lillesand, Norge'),('Org.nr.','938 917 523'),('Etablert','2026'),('Plattformer','iPhone, iPad og Android')],
  h='Kontakt oss', clead='Spørsmål om en app, samarbeid eller noe annet? Skriv til oss, så svarer vi så fort vi kan.',
- name='Navn', email='E-post', msg='Melding', send='Send melding', sending='Sender …',
+ name='Navn', email='E-post', topic='Hva gjelder det?', general='Generell henvendelse', topicother='Noe annet', msg='Melding', send='Send melding', sending='Sender …',
  ok='Takk! Meldingen er sendt, og vi svarer så fort vi kan.', err='Noe gikk galt. Prøv igjen litt senere.',
  subject='Ny melding fra knudegaard.no', tt='Julekalenderspill: alven Tufs lister seg rundt om natten og gjør rampestreker. 24 netter, ingen reklame.', getapp='App Store', getlabel='Last ned {} i App Store', url='/', locale='nb_NO', og='og.png', privtitle='Personvern – Knudegaard Apps', privdesc='Slik håndterer Knudegaard Apps personopplysninger på knudegaard.no.', privurl='/personvern.html', themel='Bytt mellom lyst og mørkt utseende', privacy='Personvern', privpath='personvern.html'),
 'en':dict(file='en/index.html',p='../',lang='en',other='../',otherlabel='Norsk',title='Knudegaard Apps – app development in Lillesand, Norway',
@@ -37,7 +37,7 @@ T={
  company='Company details', colead='Knudegaard Apps is a Norwegian sole proprietorship that builds and publishes its own apps.', nav=('Apps','About','Contact'), tagline='Small, thoughtful apps with no ads. Made in Lillesand, Norway.', fapps='Apps', fco='Company', orgl='Org. no.', sec_apps='Apps', sec_co='Company',
  f=[('Company','Knudegaard Apps'),('Industry','Application development'),('Address','Eineråsen 21D, 4790 Lillesand, Norway'),('Org. no.','938 917 523'),('Founded','2026'),('Platforms','iPhone, iPad and Android')],
  h='Contact us', clead='Questions about an app, a partnership or anything else? Write to us and we’ll get back to you as soon as we can.',
- name='Name', email='Email', msg='Message', send='Send message', sending='Sending …',
+ name='Name', email='Email', topic='What is it about?', general='General enquiry', topicother='Something else', msg='Message', send='Send message', sending='Sending …',
  ok='Thank you! Your message has been sent, and we’ll reply as soon as we can.', err='Something went wrong. Please try again later.',
  subject='New message from knudegaard.no', tt='An advent calendar game: Tufs the elf sneaks around at night playing pranks. 24 nights, no ads.', getapp='App Store', getlabel='Download {} on the App Store', url='/en/', locale='en_US', og='og-en.png', privtitle='Privacy – Knudegaard Apps', privdesc='How Knudegaard Apps handles personal data on knudegaard.no.', privurl='/en/privacy.html', themel='Switch between light and dark appearance', privacy='Privacy', privpath='privacy.html'),
 }
@@ -47,7 +47,9 @@ ICON={
  'pin':'<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>'}
 def svg(k): return f'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICON[k]}</svg>'
 SITE='https://knudegaard.no'
-CSSV='12'
+CSSV='13'
+# Valgene i kontaktskjemaet: ?app=<nøkkel> i lenken forhåndsvelger appen
+APPS=[('skanlio','Skanlio'),('lumtidy','Lumtidy'),('wordarc','Wordarc'),('offthehook','Off the Hook'),('tiptoetufs','Tiptoe Tufs')]
 THEME_INIT="<script>try{var m=localStorage.getItem('theme');if(m)document.documentElement.dataset.theme=m}catch(e){}</script>"
 MOON='<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'
 SUN='<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>'
@@ -169,6 +171,7 @@ for k,t in T.items():
         <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="row2"><label>{t['name']}<input name="name" autocomplete="name" required maxlength="100"></label>
         <label>{t['email']}<input type="email" name="email" autocomplete="email" required maxlength="200"></label></div>
+        <label>{t['topic']}<select name="topic"><option value="{t['general']}">{t['general']}</option>{''.join(f'<option value="{n}" data-app="{k}">{n}</option>' for k,n in APPS)}<option value="{t['topicother']}">{t['topicother']}</option></select></label>
         <label>{t['msg']}<textarea name="message" rows="5" required maxlength="5000"></textarea></label>
         <button type="submit">{t['send']}</button>
         <p class="status" role="status" aria-live="polite"></p>
@@ -181,9 +184,14 @@ for k,t in T.items():
 {COMMON_JS}
 const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach(e => {{ if (e.isIntersecting) {{ e.target.classList.add('in'); io.unobserve(e.target); }} }}), {{ threshold: 0.12 }}) : null;
 document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+const topic = document.querySelector('form.contact select');
+const wanted = new URLSearchParams(location.search).get('app');
+const pick = [...topic.options].find(o => o.dataset.app && o.dataset.app === wanted);
+if (pick) pick.defaultSelected = true;
 document.querySelector('form.contact').addEventListener('submit', async (e) => {{
   e.preventDefault();
   const f = e.target, b = f.querySelector('button'), s = f.querySelector('.status');
+  f.elements.subject.value = '{t['subject']}: ' + topic.value;
   b.disabled = true; b.textContent = '{t['sending']}'; s.textContent = ''; s.className = 'status';
   try {{
     const r = await fetch(f.action, {{ method: 'POST', headers: {{ 'Accept': 'application/json' }}, body: new FormData(f) }});
@@ -248,7 +256,7 @@ open('404.html','w').write(html)
 # Sitemap og robots
 import datetime
 today=datetime.date.today().isoformat()
-urls=['/','/en/','/apps/','/offthehook/','/offthehook/nb/','/tiptoetufs/','/tiptoetufs/privacy.html','/personvern.html','/en/privacy.html']
+urls=['/','/en/','/apps/','/offthehook/','/offthehook/nb/','/tiptoetufs/','/tiptoetufs/privacy.html','/tiptoetufs/nb/','/tiptoetufs/nb/personvern.html','/personvern.html','/en/privacy.html']
 def alt(u):
     m={'/':ALTS,'/en/':ALTS,'/personvern.html':PRIV_ALTS,'/en/privacy.html':PRIV_ALTS}.get(u)
     return ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{x}"/>' for l,x in m) if m else ''

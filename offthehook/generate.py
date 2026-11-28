@@ -278,7 +278,7 @@ def doc(t, page, title, desc, body):
 ''' + footer(t, page)
 
 
-CONTACT = {'en': 'https://knudegaard.no/en/#kontakt', 'nb': 'https://knudegaard.no/#kontakt'}
+CONTACT = {'en': 'https://knudegaard.no/en/?app=offthehook#kontakt', 'nb': 'https://knudegaard.no/?app=offthehook#kontakt'}
 
 SUPPORT = {
 'en': ('Support', 'Help with Off the Hook: playing, the full version, Game Center and contact.', f'''    <h1>Support</h1>
