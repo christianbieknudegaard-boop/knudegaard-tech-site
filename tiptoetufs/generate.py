@@ -4,7 +4,7 @@ import os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 BASE = 'https://knudegaard.no/tiptoetufs/'
-CSSV = '3'  # bump when style.css changes
+CSSV = '4'  # bump when style.css changes
 UPDATED = {'en': '28 November 2026', 'nb': '28. november 2026'}
 CONTACT = {'en': 'https://knudegaard.no/en/?app=tiptoetufs#kontakt', 'nb': 'https://knudegaard.no/?app=tiptoetufs#kontakt'}
 
@@ -30,6 +30,7 @@ T = {
               ('No tracking', 'No accounts, no analytics, no data collected.'),
               ('Made for children', 'Purchases, sharing and reminders are behind a parental gate.'),
               ('One purchase', 'Doors 1–4 are free. No subscription.')],
+    video_h='Watch the teaser', video_sub='A short look at Tufs’ nights in the house.',
     how_h='How to play', how_sub='A gentle stealth game that a child understands in the first minute.',
     steps=[('Sneak', 'Drag your finger to walk. Stay out of the beams of light, and watch out for creaky floors and door bells.'),
            ('Freeze', 'Hold Freeze and Tufs turns into a lifeless elf doll while someone is looking.'),
@@ -86,11 +87,12 @@ T = {
            ('2_play', 'Tufs sniker seg unna lyskjeglen'),
            ('4_morning', 'God morgen: familien oppdager rampestrekene'),
            ('5_intro', 'Oppdraget for julaftensnatta'),
-           ('6_diploma', 'Diplomet til årets ramperste nisse')],
+           ('6_diploma', 'Diplomet til årets mest rampete nisse')],
     promises=[('Ingen reklame', 'Ikke en eneste, aldri.'),
               ('Ingen sporing', 'Ingen kontoer, ingen analyse, ingen data samles inn.'),
               ('Laget for barn', 'Kjøp, deling og varsler ligger bak en foreldresperre.'),
               ('Ett kjøp', 'Luke 1–4 er gratis. Ikke abonnement.')],
+    video_h='Se teaseren', video_sub='Et lite gløtt inn i nettene til Tufs (på engelsk).',
     how_h='Slik spiller du', how_sub='Et snilt snikespill som barnet skjønner i løpet av det første minuttet.',
     steps=[('Snik deg', 'Dra fingeren for å gå. Hold deg unna lyskjeglene, og pass deg for knirkegulv og dørbjeller.'),
            ('Frys', 'Hold inne Frys, så blir Tufs en livløs nissedukke mens noen ser på.'),
@@ -116,7 +118,7 @@ T = {
            ('⭐', 'Tre stjerner hver natt', 'Klar natta, greit utfordringen og finn den gjemte gullkula.'),
            ('🎄', 'Pynt hylla', 'Gullkulene låser opp ny pynt til hylla til Tufs.'),
            ('🎮', 'Tre bonusspill', 'Pepperkakeregn, Huskespillet og Gavetårnet åpner når dagens natt er klart.'),
-           ('🎓', 'Julaften', 'Den siste natta er den største. Klarer du den, får du diplom som Årets ramperste nisse.'),
+           ('🎓', 'Julaften', 'Den siste natta er den største. Klarer du den, får du diplom som Årets mest rampete nisse.'),
            ('🐢', 'Lett modus', 'For de minste: familien ser og beveger seg mindre, så nettene blir roligere.'),
            ('🔔', 'En luke hver morgen', 'Valgfritt varsel når en ny luke åpner, slått på av en voksen.'),
            ('📱', 'Widget med nedtelling', 'Se hvor mange dager det er igjen til julaften på Hjem-skjermen.')],
@@ -294,6 +296,14 @@ def index(t):
     <span class="cta soon">🎄 {t['cta']}</span>
     <p class="note">{t['note']}</p>
   </header>
+
+  <section class="teaser">
+    <h2>{t['video_h']}</h2>
+    <p class="sub">{t['video_sub']}</p>
+    <video controls playsinline preload="none" width="720" height="1280" poster="{p}assets/video/teaser_en.jpg" aria-label="{t['video_h']}">
+      <source src="{p}assets/video/teaser_en.mp4" type="video/mp4">
+    </video>
+  </section>
 
   <div class="shots">
     <div class="strip">

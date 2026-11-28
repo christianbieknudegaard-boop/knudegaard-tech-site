@@ -199,3 +199,7 @@ section[id] { scroll-margin-top: 80px; }
 .contact b { display: block; font-size: 18px; }
 .contact span { display: block; color: var(--muted); }
 .contact .cta { margin-top: 16px; }
+
+/* Teaser video (portrait) */
+.teaser { text-align: center; }
+.teaser video { display: block; width: min(320px, 100%); height: auto; aspect-ratio: 9 / 16; margin: 0 auto; border-radius: 26px; border: 1px solid var(--stroke); background: var(--bg); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
