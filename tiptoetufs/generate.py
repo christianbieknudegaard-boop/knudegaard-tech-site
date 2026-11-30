@@ -10,7 +10,7 @@ CONTACT = {'en': 'https://knudegaard.no/en/?app=tiptoetufs#kontakt', 'nb': 'http
 
 T = {
 'en': dict(
-    lang='en', p='', locale='en_US',
+    lang='en', p='', locale='en_US', name='Tiptoe Tufs',
     pages={'index': 'index.html', 'privacy': 'privacy.html'},
     other_pages={'index': 'nb/', 'privacy': 'nb/personvern.html'},
     nav_home='Home', nav_play='How to play', nav_support='Support', nav_privacy='Privacy',
@@ -72,11 +72,11 @@ T = {
     footer='A game from', company='Knudegaard Apps',
 ),
 'nb': dict(
-    lang='nb', p='../', locale='nb_NO',
+    lang='nb', p='../', locale='nb_NO', name='Rampenissen',
     pages={'index': 'index.html', 'privacy': 'personvern.html'},
     other_pages={'index': '../', 'privacy': '../privacy.html'},
     nav_home='Forsiden', nav_play='Slik spiller du', nav_support='Hjelp', nav_privacy='Personvern',
-    title='Tiptoe Tufs – julekalenderspill med en rampete nisse',
+    title='Rampenissen – julekalenderspill med en rampete nisse',
     desc='24 netter med rampestreker. Snik deg rundt i det sovende huset, gjør rampestrekene og kom deg tilbake på hylla før morgenen. For iPhone, iPad og Android. Ingen reklame, ingen sporing, laget for barn.',
     h1a='24 netter med', h1b='rampestreker',
     lead='Tufs sitter stille på hylla hele dagen. Når familien sover, sniker han seg ned for å gjøre rampestreker – og han må være tilbake før noen våkner.',
@@ -166,12 +166,12 @@ PRIVACY = {
 
     <h2>Changes</h2>
     <p>If the game changes in a way that affects privacy, we will update this page and the date above before the update is released.</p>'''),
-'nb': ('Personvernerklæring', 'Tiptoe Tufs er laget for barn og samler ikke inn personopplysninger.', f'''    <h1>Personvernerklæring</h1>
+'nb': ('Personvernerklæring', 'Rampenissen er laget for barn og samler ikke inn personopplysninger.', f'''    <h1>Personvernerklæring</h1>
     <p class="meta">Sist oppdatert: {UPDATED['nb']}</p>
-    <p class="summary"><strong>Kort fortalt:</strong> Tiptoe Tufs er laget for barn og samler ikke inn personopplysninger i det hele tatt. Ingen reklame, ingen sporing, ingen analyse og ingen kontoer.</p>
+    <p class="summary"><strong>Kort fortalt:</strong> Rampenissen er laget for barn og samler ikke inn personopplysninger i det hele tatt. Ingen reklame, ingen sporing, ingen analyse og ingen kontoer.</p>
 
     <h2>Hvem vi er</h2>
-    <p>Tiptoe Tufs er et julekalenderspill for iPhone, iPad og Android laget av Knudegaard Apps (org.nr. 938 917 523), Eineråsen 21D, 4790 Lillesand. Kontakt: <a href="{CONTACT['nb']}">kontaktskjemaet vårt</a>.</p>
+    <p>Rampenissen (Tiptoe Tufs på engelsk) er et julekalenderspill for iPhone, iPad og Android laget av Knudegaard Apps (org.nr. 938 917 523), Eineråsen 21D, 4790 Lillesand. Kontakt: <a href="{CONTACT['nb']}">kontaktskjemaet vårt</a>.</p>
 
     <h2>Hva vi samler inn</h2>
     <p>Ingenting. Spillet har ingen brukerkontoer, ingen reklame, ingen analyseverktøy og ingen sporingsverktøy fra andre, og det sender aldri data til oss (vi har ingen servere).</p>
@@ -243,7 +243,7 @@ def nav(t, page):
     home = '' if page == 'index' else './'
     priv = ' aria-current="page"' if page == 'privacy' else ''
     return f'''<nav class="wrap"><div class="bar">
-  <a class="logo" href="./"><img src="{t['p']}assets/icon-256.png" alt="">Tiptoe Tufs</a>
+  <a class="logo" href="./"><img src="{t['p']}assets/icon-256.png" alt="">{t['name']}</a>
   <div class="links">
     <a class="hide-sm" href="{home}#play">{t['nav_play']}</a>
     <a href="{home}#support">{t['nav_support']}</a>
@@ -264,7 +264,7 @@ def footer(t, page):
   <div class="links">
     {ls}
   </div>
-  © 2026 Tiptoe Tufs · {t['footer']} <a href="https://knudegaard.no/{'' if t['lang'] == 'nb' else 'en/'}">{t['company']}</a>
+  © 2026 {t['name']} · {t['footer']} <a href="https://knudegaard.no/{'' if t['lang'] == 'nb' else 'en/'}">{t['company']}</a>
 </footer>
 </body>
 </html>
@@ -370,7 +370,7 @@ def index(t):
 
 
 def doc(t, page, title, desc, body):
-    return head(t, f'Tiptoe Tufs – {title}', desc, page) + nav(t, page) + f'''
+    return head(t, f"{t['name']} – {title}", desc, page) + nav(t, page) + f'''
 <main class="wrap">
   <article class="doc glass">
 {body}
