@@ -259,7 +259,7 @@ SUPPORT = {
     <details><summary>How do I get a refund?</summary><p>Purchases are handled by Apple. Request a refund at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p></details>
 
     <h2>Data</h2>
-    <details><summary>Will I lose my progress if I change phones?</summary><p>Your progress is stored on your phone. It follows you to a new iPhone if you restore from an iCloud or computer backup. Purchases can always be restored with “Restore”.</p></details>
+    <details><summary>Will I lose my progress if I change phones?</summary><p>No, as long as you’re signed in to iCloud. Junk Kings saves your junkyard to your own iCloud, and a new phone offers to load it the first time you open the game. Purchases can always be restored with “Restore”.</p></details>
     <details><summary>How do I delete my online data?</summary><p>Open your profile and tap “Delete my online data”. It removes your base, gang membership and your gang chat lines from the online junkyard. Your progress on the phone stays. See the <a href="privacy.html">privacy policy</a> for details.</p></details>'''),
 'nb': ('Hjelp', 'Hjelp med Junk Kings: spillet, gjenger, Junk Pass, iCloud, data og kontakt.', f'''    <h1>Hjelp</h1>
     <p class="meta">Vi leser alle meldinger og svarer vanligvis innen en dag eller to.</p>
@@ -284,20 +284,22 @@ SUPPORT = {
     <details><summary>Hvordan får jeg pengene tilbake?</summary><p>Kjøp håndteres av Apple. Be om refusjon på <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p></details>
 
     <h2>Data</h2>
-    <details><summary>Mister jeg fremgangen hvis jeg bytter telefon?</summary><p>Fremgangen lagres på telefonen. Den følger med til ny iPhone når du gjenoppretter fra sikkerhetskopi i iCloud eller på datamaskin. Kjøp kan alltid gjenopprettes med «Restore».</p></details>
+    <details><summary>Mister jeg fremgangen hvis jeg bytter telefon?</summary><p>Nei, så lenge du er logget inn i iCloud. Junk Kings lagrer skraphaugen din i din egen iCloud, og en ny telefon tilbyr å hente den første gang du åpner spillet. Kjøp kan alltid gjenopprettes med «Restore».</p></details>
     <details><summary>Hvordan sletter jeg dataene mine på nett?</summary><p>Åpne profilen og trykk «Delete my online data». Det fjerner basen, gjengmedlemskapet og chatlinjene dine i gjengen fra nett. Fremgangen på telefonen blir. Se <a href="personvern.html">personvernerklæringen</a> for detaljer.</p></details>'''),
 }
 
 PRIVACY = {
 'en': ('Privacy Policy', 'What Junk Kings stores online, why, and how to delete it. No ads, no tracking and no analytics.', f'''    <h1>Privacy Policy</h1>
     <p class="meta">Effective {UPDATED['en']}</p>
-    <p class="summary"><b>In short:</b> Junk Kings has no ads, no tracking and no analytics, and we never sell data. To let you raid other players and join gangs, the game stores your base, game name, trophies and gang activity in Apple’s iCloud (CloudKit) public database for this game. It is tied to an anonymous ID that Apple gives the game, not to your name, email or Apple Account. You can delete it from the game at any time. Everything else stays on your phone.</p>
+    <p class="summary"><b>In short:</b> Junk Kings has no ads, no tracking and no analytics, and we never sell data. To let you raid other players and join gangs, the game stores your base, game name, trophies and gang activity in Apple’s iCloud (CloudKit) public database for this game. It is tied to an anonymous ID that Apple gives the game, not to your name, email or Apple Account. You can delete it from the game at any time. Everything else stays on your phone and in your own private iCloud, which only you can read.</p>
 
     <h2>Who we are</h2>
     <p>Junk Kings is a game for iPhone and iPad made by Knudegaard Apps (org. no. 938 917 523), Eineråsen 21D, 4790 Lillesand, Norway. Knudegaard Apps is the data controller. You can reach us through our <a href="{CONTACT['en']}">contact form</a>.</p>
 
     <h2>Stored on your phone</h2>
     <p>Your base, resources, cards, missions, statistics, settings and season progress are stored in the app’s private storage on your device. They can be included in your normal iCloud or computer backup, which Apple handles. They are removed if you delete the app.</p>
+    <h2>Saved in your own iCloud</h2>
+    <p>If you’re signed in to iCloud, a copy of the same progress is saved in the app’s private iCloud database. That database belongs to your Apple Account: we can’t read it, and other players can’t see it. It lets you continue on a new phone. You can delete it in the Settings app under your name › iCloud › Storage › Junk Kings.</p>
 
     <h2>Stored online (iCloud public database)</h2>
     <p>If you are signed in to iCloud, the game stores the following in the Junk Kings public database at Apple. Other players can see it in the game:</p>
@@ -332,13 +334,15 @@ PRIVACY = {
     <p><a href="{CONTACT['en']}">Contact form at knudegaard.no</a></p>'''),
 'nb': ('Personvern', 'Hva Junk Kings lagrer på nett, hvorfor og hvordan du sletter det. Ingen reklame, ingen sporing og ingen analyse.', f'''    <h1>Personvern</h1>
     <p class="meta">Gjelder fra {UPDATED['nb']}</p>
-    <p class="summary"><b>Kort fortalt:</b> Junk Kings har ingen reklame, ingen sporing og ingen analyse, og vi selger aldri data. For at du skal kunne angripe andre spillere og være med i gjenger, lagrer spillet basen, spillnavnet, trofeene og gjengaktiviteten din i Apples iCloud (CloudKit), i en offentlig database for spillet. Det er knyttet til en anonym ID Apple gir spillet, ikke til navnet, e-posten eller Apple-kontoen din. Du kan slette det fra spillet når som helst. Alt annet blir på telefonen.</p>
+    <p class="summary"><b>Kort fortalt:</b> Junk Kings har ingen reklame, ingen sporing og ingen analyse, og vi selger aldri data. For at du skal kunne angripe andre spillere og være med i gjenger, lagrer spillet basen, spillnavnet, trofeene og gjengaktiviteten din i Apples iCloud (CloudKit), i en offentlig database for spillet. Det er knyttet til en anonym ID Apple gir spillet, ikke til navnet, e-posten eller Apple-kontoen din. Du kan slette det fra spillet når som helst. Alt annet blir på telefonen og i din egen private iCloud, som bare du kan lese.</p>
 
     <h2>Hvem vi er</h2>
     <p>Junk Kings er et spill for iPhone og iPad laget av Knudegaard Apps (org.nr. 938 917 523), Eineråsen 21D, 4790 Lillesand. Knudegaard Apps er behandlingsansvarlig. Du når oss via <a href="{CONTACT['nb']}">kontaktskjemaet</a>.</p>
 
     <h2>Lagret på telefonen</h2>
     <p>Basen, ressursene, kortene, oppdragene, statistikken, innstillingene og sesongfremgangen lagres i appens private lagring på enheten. De kan bli med i den vanlige sikkerhetskopien i iCloud eller på datamaskin, som Apple står for. De slettes hvis du sletter appen.</p>
+    <h2>Lagret i din egen iCloud</h2>
+    <p>Er du logget inn i iCloud, lagres en kopi av den samme fremgangen i appens private iCloud-database. Den tilhører Apple-kontoen din: vi kan ikke lese den, og andre spillere kan ikke se den. Den gjør at du kan fortsette på en ny telefon. Du kan slette den i Innstillinger-appen under navnet ditt › iCloud › Lagring › Junk Kings.</p>
 
     <h2>Lagret på nett (offentlig iCloud-database)</h2>
     <p>Er du logget inn i iCloud, lagrer spillet dette i Junk Kings’ offentlige database hos Apple. Andre spillere kan se det i spillet:</p>
