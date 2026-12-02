@@ -20,7 +20,7 @@ T={
  h='Kontakt oss', clead='Spørsmål om en app, samarbeid eller noe annet? Skriv til oss, så svarer vi så fort vi kan.',
  name='Navn', email='E-post', topic='Hva gjelder det?', general='Generell henvendelse', topicother='Noe annet', msg='Melding', send='Send melding', sending='Sender …',
  ok='Takk! Meldingen er sendt, og vi svarer så fort vi kan.', err='Noe gikk galt. Prøv igjen litt senere.',
- subject='Ny melding fra knudegaard.no', tt='Julekalenderspill: nissen Tufs lister seg rundt om natten og gjør rampestreker. 24 netter, ingen reklame.', getapp='App Store', getlabel='Last ned {} i App Store', url='/', locale='nb_NO', og='og.png', privtitle='Personvern – Knudegaard Apps', privdesc='Slik håndterer Knudegaard Apps personopplysninger på knudegaard.no.', privurl='/personvern.html', themel='Bytt mellom lyst og mørkt utseende', privacy='Personvern', privpath='personvern.html'),
+ subject='Ny melding fra knudegaard.no', tt='Julekalenderspill: nissen Tufs lister seg rundt om natten og gjør rampestreker. 24 netter, ingen reklame.', getapp='App Store', getlabel='Last ned {} i App Store', getplay='Last ned {} på Google Play', url='/', locale='nb_NO', og='og.png', privtitle='Personvern – Knudegaard Apps', privdesc='Slik håndterer Knudegaard Apps personopplysninger på knudegaard.no.', privurl='/personvern.html', themel='Bytt mellom lyst og mørkt utseende', privacy='Personvern', privpath='personvern.html'),
 'en':dict(file='en/index.html',p='../',lang='en',other='../',otherlabel='Norsk',title='Knudegaard Apps – app development in Lillesand, Norway',
  desc='Knudegaard Apps builds apps for iPhone, iPad and Android. Thoughtful apps with no ads and no unnecessary data collection.',
  eyebrow='Application development from Lillesand, Norway',
@@ -39,7 +39,7 @@ T={
  h='Contact us', clead='Questions about an app, a partnership or anything else? Write to us and we’ll get back to you as soon as we can.',
  name='Name', email='Email', topic='What is it about?', general='General enquiry', topicother='Something else', msg='Message', send='Send message', sending='Sending …',
  ok='Thank you! Your message has been sent, and we’ll reply as soon as we can.', err='Something went wrong. Please try again later.',
- subject='New message from knudegaard.no', tt='An advent calendar game: Tufs the elf sneaks around at night playing pranks. 24 nights, no ads.', getapp='App Store', getlabel='Download {} on the App Store', url='/en/', locale='en_US', og='og-en.png', privtitle='Privacy – Knudegaard Apps', privdesc='How Knudegaard Apps handles personal data on knudegaard.no.', privurl='/en/privacy.html', themel='Switch between light and dark appearance', privacy='Privacy', privpath='privacy.html'),
+ subject='New message from knudegaard.no', tt='An advent calendar game: Tufs the elf sneaks around at night playing pranks. 24 nights, no ads.', getapp='App Store', getlabel='Download {} on the App Store', getplay='Get {} on Google Play', url='/en/', locale='en_US', og='og-en.png', privtitle='Privacy – Knudegaard Apps', privdesc='How Knudegaard Apps handles personal data on knudegaard.no.', privurl='/en/privacy.html', themel='Switch between light and dark appearance', privacy='Privacy', privpath='privacy.html'),
 }
 ICON={
  'noads':'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
@@ -111,10 +111,12 @@ for k,t in T.items():
     def chip(label,status):
         c,s=ST[status]
         return f'<li class="plat {c}"><span>{label}</span><b>{s}</b></li>'
-    def card(cls,img,name,text,url,ios,android,appid=None):
-        store=(f'<a class="store" href="https://apps.apple.com/app/id{appid}" aria-label="{t["getlabel"].format(name)}">'
-               f'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>{t["getapp"]}</a>'
-               if appid else '<span class="arrow" aria-hidden="true">→</span>')
+    def card(cls,img,name,text,url,ios,android,appid=None,playid=None):
+        dl='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>'
+        links=[]
+        if appid: links.append(f'<a class="store" href="https://apps.apple.com/app/id{appid}" aria-label="{t["getlabel"].format(name)}">{dl}{t["getapp"]}</a>')
+        if playid: links.append(f'<a class="store" href="https://play.google.com/store/apps/details?id={playid}" aria-label="{t["getplay"].format(name)}">{dl}Google Play</a>')
+        store=f'<span class="stores">{"".join(links)}</span>' if links else '<span class="arrow" aria-hidden="true">→</span>'
         return f'''<div class="app {cls} reveal">
   <div class="apphead"><img src="{p}assets/{img}.png" alt="" width="56" height="56"><a class="cardlink" href="{url}"><strong>{name}</strong></a>{store}</div>
   <p>{text}</p>
@@ -148,7 +150,7 @@ for k,t in T.items():
 
   <div class="sechead reveal" id="apper"><h2>{t['apps']}</h2><p class="sublead">{t['appslead']}</p></div>
   <div class="apps">
-    {card('skanlio','skanlio','Skanlio',t['sk'],'https://skanlio.app/','live','live','6831059399')}
+    {card('skanlio','skanlio','Skanlio',t['sk'],'https://skanlio.app/','live','live','6831059399','app.skanlio')}
     {card('lumtidy','lumtidy','Lumtidy',t['lt'],'https://lumtidy.app/','live','soon','6837622107')}
     {card('wordarc','wordarc','Wordarc',t['wa'],'https://wordarc.app/','live','soon','6838085353')}
     {card('offthehook','offthehook','Off the Hook',t['oh'],p+'offthehook/','soon','soon')}
