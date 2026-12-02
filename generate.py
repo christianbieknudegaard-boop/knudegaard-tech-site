@@ -14,7 +14,7 @@ T={
  oh='Du er fisken. Svøm opp fra korallrevet, unngå kroker og garn, og samle 24 fisker, de fleste med sin egen kraft.',
  live='I App Store', soon='Kommer snart', visit='Besøk nettsiden →',
  ios='iPhone og iPad', android='Android', st_live='I App Store', st_test='I testing', st_later='Kommer senere',
- ios_sum='Skanlio, Lumtidy og Wordarc ligger i App Store. Off the Hook og Tiptoe Tufs kommer snart.', android_sum='Alle appene er sendt til Google og kommer snart.',
+ ios_sum='Skanlio, Lumtidy og Wordarc ligger i App Store. Off the Hook og Tiptoe Tufs kommer snart.', android_sum='Skanlio ligger på Google Play. De andre appene er sendt til Google og kommer snart.',
  company='Om selskapet', colead='Knudegaard Apps er et norsk enkeltpersonforetak som utvikler og gir ut sine egne apper.', nav=('Apper','Om oss','Kontakt'), tagline='Små, gjennomtenkte apper uten reklame. Laget i Lillesand.', fapps='Apper', fco='Selskap', orgl='Org.nr.', sec_apps='Apper', sec_co='Selskapet',
  f=[('Foretak','Knudegaard Apps'),('Bransje','Applikasjonsutvikling'),('Adresse','Eineråsen 21D, 4790 Lillesand, Norge'),('Org.nr.','938 917 523'),('Etablert','2026'),('Plattformer','iPhone, iPad og Android')],
  h='Kontakt oss', clead='Spørsmål om en app, samarbeid eller noe annet? Skriv til oss, så svarer vi så fort vi kan.',
@@ -33,7 +33,7 @@ T={
  oh='You’re the fish. Swim up from the reef, dodge hooks and nets, and collect 24 fish, most with a power of their own.',
  live='On the App Store', soon='Coming soon', visit='Visit the website →',
  ios='iPhone and iPad', android='Android', st_live='On the App Store', st_test='In testing', st_later='Coming later',
- ios_sum='Skanlio, Lumtidy and Wordarc are on the App Store. Off the Hook and Tiptoe Tufs are coming soon.', android_sum='All the apps have been submitted to Google and are coming soon.',
+ ios_sum='Skanlio, Lumtidy and Wordarc are on the App Store. Off the Hook and Tiptoe Tufs are coming soon.', android_sum='Skanlio is on Google Play. The other apps have been submitted to Google and are coming soon.',
  company='Company details', colead='Knudegaard Apps is a Norwegian sole proprietorship that builds and publishes its own apps.', nav=('Apps','About','Contact'), tagline='Small, thoughtful apps with no ads. Made in Lillesand, Norway.', fapps='Apps', fco='Company', orgl='Org. no.', sec_apps='Apps', sec_co='Company',
  f=[('Company','Knudegaard Apps'),('Industry','Application development'),('Address','Eineråsen 21D, 4790 Lillesand, Norway'),('Org. no.','938 917 523'),('Founded','2026'),('Platforms','iPhone, iPad and Android')],
  h='Contact us', clead='Questions about an app, a partnership or anything else? Write to us and we’ll get back to you as soon as we can.',
@@ -148,7 +148,7 @@ for k,t in T.items():
 
   <div class="sechead reveal" id="apper"><h2>{t['apps']}</h2><p class="sublead">{t['appslead']}</p></div>
   <div class="apps">
-    {card('skanlio','skanlio','Skanlio',t['sk'],'https://skanlio.app/','live','soon','6831059399')}
+    {card('skanlio','skanlio','Skanlio',t['sk'],'https://skanlio.app/','live','live','6831059399')}
     {card('lumtidy','lumtidy','Lumtidy',t['lt'],'https://lumtidy.app/','live','soon','6837622107')}
     {card('wordarc','wordarc','Wordarc',t['wa'],'https://wordarc.app/','live','soon','6838085353')}
     {card('offthehook','offthehook','Off the Hook',t['oh'],p+'offthehook/','soon','soon')}
