@@ -11,10 +11,11 @@ T={
  v=[('noads','Ingen reklame','Appene våre tjener penger på at de er gode, ikke på oppmerksomheten din.'),('lock','Personvern først','Mest mulig skjer på telefonen din. Vi selger aldri data.'),('pin','Laget i Norge','Utviklet i Lillesand, for brukere over hele verden.')],
  apps='Våre apper', appslead='Små verktøy og spill, hver med én tydelig jobb.',
  sk='Skann dokumenter, få dem lest høyt og lytt mens du gjør noe annet.', lt='Rydd bildebiblioteket raskt: duplikater, skjermbilder og store videoer.', wa='Ordspill der du bygger en bro av ord tvers over brettet. På norsk og engelsk.',
+ jk='Bygg en skraphaug av papp og teip, plyndre naboene og vinn kortdueller mot ekte spillere. Ingen reklame, ingen betal-for-å-vinne.',
  oh='Du er fisken. Svøm opp fra korallrevet, unngå kroker og garn, og samle 24 fisker, de fleste med sin egen kraft.',
  live='I App Store', soon='Kommer snart', visit='Besøk nettsiden →',
  ios='iPhone og iPad', android='Android', st_live='I App Store', st_play='På Google Play', ttname='Rampenissen', st_test='I testing', st_later='Kommer senere',
- ios_sum='Skanlio, Lumtidy og Wordarc ligger i App Store. Off the Hook og Rampenissen kommer snart.', android_sum='Skanlio ligger på Google Play. De andre appene er sendt til Google og kommer snart.',
+ ios_sum='Skanlio, Lumtidy og Wordarc ligger i App Store. Off the Hook, Rampenissen og Junk Kings kommer snart.', android_sum='Skanlio ligger på Google Play. De andre appene er sendt til Google og kommer snart.',
  company='Om selskapet', colead='Knudegaard Apps er et norsk enkeltpersonforetak som utvikler og gir ut sine egne apper.', nav=('Apper','Om oss','Kontakt'), tagline='Små, gjennomtenkte apper uten reklame. Laget i Lillesand.', fapps='Apper', fco='Selskap', orgl='Org.nr.', sec_apps='Apper', sec_co='Selskapet',
  f=[('Foretak','Knudegaard Apps'),('Bransje','Applikasjonsutvikling'),('Adresse','Eineråsen 21D, 4790 Lillesand, Norge'),('Org.nr.','938 917 523'),('Etablert','2026'),('Plattformer','iPhone, iPad og Android')],
  h='Kontakt oss', clead='Spørsmål om en app, samarbeid eller noe annet? Skriv til oss, så svarer vi så fort vi kan.',
@@ -30,10 +31,11 @@ T={
  v=[('noads','No ads','Our apps earn money by being good, not by selling your attention.'),('lock','Privacy first','As much as possible happens on your phone. We never sell data.'),('pin','Made in Norway','Built in Lillesand, for people all over the world.')],
  apps='Our apps', appslead='Small tools and games, each with one clear job.',
  sk='Scan documents, have them read aloud and listen while you do something else.', lt='Tidy your photo library fast: duplicates, screenshots and large videos.', wa='A word game where you build a bridge of words across the board. In English and Norwegian.',
+ jk='Build a junkyard out of cardboard and duct tape, raid the neighbours and win card duels against real players. No ads, no pay-to-win.',
  oh='You’re the fish. Swim up from the reef, dodge hooks and nets, and collect 24 fish, most with a power of their own.',
  live='On the App Store', soon='Coming soon', visit='Visit the website →',
  ios='iPhone and iPad', android='Android', st_live='On the App Store', st_play='On Google Play', ttname='Tiptoe Tufs', st_test='In testing', st_later='Coming later',
- ios_sum='Skanlio, Lumtidy and Wordarc are on the App Store. Off the Hook and Tiptoe Tufs are coming soon.', android_sum='Skanlio is on Google Play. The other apps have been submitted to Google and are coming soon.',
+ ios_sum='Skanlio, Lumtidy and Wordarc are on the App Store. Off the Hook, Tiptoe Tufs and Junk Kings are coming soon.', android_sum='Skanlio is on Google Play. The other apps have been submitted to Google and are coming soon.',
  company='Company details', colead='Knudegaard Apps is a Norwegian sole proprietorship that builds and publishes its own apps.', nav=('Apps','About','Contact'), tagline='Small, thoughtful apps with no ads. Made in Lillesand, Norway.', fapps='Apps', fco='Company', orgl='Org. no.', sec_apps='Apps', sec_co='Company',
  f=[('Company','Knudegaard Apps'),('Industry','Application development'),('Address','Eineråsen 21D, 4790 Lillesand, Norway'),('Org. no.','938 917 523'),('Founded','2026'),('Platforms','iPhone, iPad and Android')],
  h='Contact us', clead='Questions about an app, a partnership or anything else? Write to us and we’ll get back to you as soon as we can.',
@@ -47,9 +49,9 @@ ICON={
  'pin':'<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>'}
 def svg(k): return f'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICON[k]}</svg>'
 SITE='https://knudegaard.no'
-CSSV='14'
+CSSV='15'
 # Valgene i kontaktskjemaet: ?app=<nøkkel> i lenken forhåndsvelger appen
-APPS=[('skanlio','Skanlio'),('lumtidy','Lumtidy'),('wordarc','Wordarc'),('offthehook','Off the Hook'),('tiptoetufs','Tiptoe Tufs')]
+APPS=[('skanlio','Skanlio'),('lumtidy','Lumtidy'),('wordarc','Wordarc'),('offthehook','Off the Hook'),('tiptoetufs','Tiptoe Tufs'),('junkkings','Junk Kings')]
 THEME_INIT="<script>try{var m=localStorage.getItem('theme');if(m)document.documentElement.dataset.theme=m}catch(e){}</script>"
 MOON='<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'
 SUN='<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>'
@@ -96,7 +98,7 @@ def footer(t, p, home, other, priv):
     return f'''<footer class="site"><div class="wrap">
   <div class="fgrid">
     <div class="fbrand"><a class="brand" href="{h}"><img class="mark" src="{p}assets/logo.svg" alt="" width="36" height="36">Knudegaard Apps</a><p>{t['tagline']}</p></div>
-    <div><h4>{t['fapps']}</h4><a href="https://skanlio.app/">Skanlio</a><a href="https://lumtidy.app/">Lumtidy</a><a href="https://wordarc.app/">Wordarc</a><a href="{p}offthehook/">Off the Hook</a><a href="{p}tiptoetufs/">{t['ttname']}</a></div>
+    <div><h4>{t['fapps']}</h4><a href="https://skanlio.app/">Skanlio</a><a href="https://lumtidy.app/">Lumtidy</a><a href="https://wordarc.app/">Wordarc</a><a href="{p}offthehook/">Off the Hook</a><a href="{p}tiptoetufs/">{t['ttname']}</a><a href="{p}junkkings/">Junk Kings</a></div>
     <div><h4>{t['fco']}</h4><a href="{a}#kontakt">{t['nav'][2]}</a><a href="{priv}">{t['privacy']}</a><a href="{other}">{t['otherlabel']}</a></div>
   </div>
   <div class="fbottom"><span>© 2026 Knudegaard Apps</span><span>{t['orgl']} 938 917 523 · Eineråsen 21D, 4790 Lillesand</span></div>
@@ -120,7 +122,7 @@ for k,t in T.items():
         return f'''<div class="app {cls} reveal">
   <div class="apphead"><img src="{p}assets/{img}.png" alt="" width="56" height="56"><a class="cardlink" href="{url}"><strong>{name}</strong></a>{store}</div>
   <p>{text}</p>
-  <ul class="plats">{chip(t['ios'],ios)}{chip(t['android'],'play' if android=='live' else android)}</ul>
+  <ul class="plats">{chip(t['ios'],ios)}{chip(t['android'],'play' if android=='live' else android) if android else ''}</ul>
 </div>'''
     html=head(t,p,t['title'],t['desc'],t['url'],ALTS)+f'''
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Organization","name":"Knudegaard Apps","url":"{SITE}/","logo":"{SITE}/brand/symbol-512.png","address":{{"@type":"PostalAddress","streetAddress":"Eineråsen 21D","postalCode":"4790","addressLocality":"Lillesand","addressCountry":"NO"}},"identifier":"938917523"}}</script>
@@ -157,6 +159,7 @@ for k,t in T.items():
     {card('wordarc','wordarc','Wordarc',t['wa'],'https://wordarc.app/','live','soon','6838085353')}
     {card('offthehook','offthehook','Off the Hook',t['oh'],p+'offthehook/','soon','soon')}
     {card('tiptoetufs','tiptoetufs',t['ttname'],t['tt'],p+'tiptoetufs/','soon','soon')}
+    {card('junkkings','junkkings','Junk Kings',t['jk'],p+'junkkings/','soon',None)}
   </div>
 
   <div class="twocol">
@@ -260,7 +263,7 @@ open('404.html','w').write(html)
 # Sitemap og robots
 import datetime
 today=datetime.date.today().isoformat()
-urls=['/','/en/','/apps/','/offthehook/','/offthehook/nb/','/tiptoetufs/','/tiptoetufs/privacy.html','/tiptoetufs/nb/','/tiptoetufs/nb/personvern.html','/personvern.html','/en/privacy.html']
+urls=['/','/en/','/apps/','/offthehook/','/offthehook/nb/','/tiptoetufs/','/tiptoetufs/privacy.html','/tiptoetufs/nb/','/tiptoetufs/nb/personvern.html','/junkkings/','/junkkings/privacy.html','/junkkings/support.html','/junkkings/nb/','/junkkings/nb/personvern.html','/personvern.html','/en/privacy.html']
 def alt(u):
     m={'/':ALTS,'/en/':ALTS,'/personvern.html':PRIV_ALTS,'/en/privacy.html':PRIV_ALTS}.get(u)
     return ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{x}"/>' for l,x in m) if m else ''
