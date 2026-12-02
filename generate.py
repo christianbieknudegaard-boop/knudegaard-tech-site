@@ -141,6 +141,8 @@ for k,t in T.items():
         <img class="i1" src="{p}assets/skanlio.png" alt="">
         <img class="i2" src="{p}assets/lumtidy.png" alt="">
         <img class="i3" src="{p}assets/wordarc.png" alt="">
+        <img class="i4" src="{p}assets/offthehook.png" alt="">
+        <img class="i5" src="{p}assets/tiptoetufs.png" alt="">
       </div>
     </div>
   </div>
