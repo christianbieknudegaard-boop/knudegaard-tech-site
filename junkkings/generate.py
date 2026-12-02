@@ -41,7 +41,7 @@ T = {
     free_t='Free', free_per='Everything you need to play',
     free=['All buildings, troops and cards', 'Raids, duels, live duels and revenge', 'Gangs, missions and the Scrap Trail', 'The free reward track in every season'],
     full_t='Junk Pass', full_per='One season · no auto-renewal',
-    full=['The premium reward track for the season you buy it in', 'Extra scrap, bolts and Golden Bins', 'Cosmetic rewards', 'Throne skins are sold separately <span>(Golden Throne, Royal Flush, Bouncy Throne, Fridge Fortress, Cart Chariot)</span>', '<b>Junk Pass+</b>: everything above, 15 tiers head start and a Pass+ throne skin you keep'],
+    full=['The premium reward track for the season you buy it in', 'Extra scrap and bolts', 'Five king frames for your profile (cosmetic)', 'Throne skins are sold separately <span>(Golden Throne, Royal Flush, Bouncy Throne, Fridge Fortress, Cart Chariot)</span>', '<b>Junk Pass+</b>: everything above, 15 tiers head start and a Pass+ throne skin you keep'],
     footer='Made in Norway by', company='Knudegaard Apps',
 ),
 'nb': dict(
@@ -78,7 +78,7 @@ T = {
     free_t='Gratis', free_per='Alt du trenger for å spille',
     free=['Alle bygninger, tropper og kort', 'Raid, dueller, live-dueller og hevn', 'Gjenger, oppdrag og Scrap Trail', 'Det gratis belønningssporet hver sesong'],
     full_t='Junk Pass', full_per='Én sesong · fornyes ikke',
-    full=['Premiesporet for sesongen du kjøper det i', 'Ekstra skrap, bolter og Golden Bins', 'Kosmetiske belønninger', 'Troneskins selges for seg <span>(Golden Throne, Royal Flush, Bouncy Throne, Fridge Fortress, Cart Chariot)</span>', '<b>Junk Pass+</b>: alt over, 15 trinn forsprang og et Pass+-troneskin du beholder'],
+    full=['Premiesporet for sesongen du kjøper det i', 'Ekstra skrap og bolter', 'Fem kongerammer til profilen (kosmetisk)', 'Troneskins selges for seg <span>(Golden Throne, Royal Flush, Bouncy Throne, Fridge Fortress, Cart Chariot)</span>', '<b>Junk Pass+</b>: alt over, 15 trinn forsprang og et Pass+-troneskin du beholder'],
     footer='Laget i Norge av', company='Knudegaard Apps',
 ),
 }
