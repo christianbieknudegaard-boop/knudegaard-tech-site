@@ -3,6 +3,7 @@ import os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 BASE = 'https://knudegaard.no/offthehook/'
+PLAY = 'https://play.google.com/store/apps/details?id=com.offthehook.game'
 UPDATED = {'en': '29 November 2026', 'nb': '29. november 2026'}
 
 # id, name, rarity (0 common, 1 rare, 2 epic, 3 legendary), power (en, nb)
@@ -45,7 +46,7 @@ T = {
     desc='Off the Hook is an underwater escape game for iPhone and Android. Swim up from the coral reef to the deep, dodge hooks, nets and trawlers, and collect 24 fish. No ads.',
     h1a='You’re the fish.', h1b='Don’t get caught.',
     lead='Swim up from the coral reef to the deep. Slip between hooks, nets, traps and trawlers, collect pearls and unlock a whole ocean of fish with their own powers.',
-    cta='Coming soon to App Store and Google Play', note='Free · For iPhone and Android · No ads',
+    cta='Get it on Google Play', note='Free · No ads · Coming soon to the App Store',
     video_h='Watch the teaser', video_sub='A first look at the Christmas update.',
     shots=[('01-reef', 'Dodging hooks and nets on the coral reef'), ('02-kelp', 'Swimming up through the kelp forest'), ('03-deep', 'Glowing plants and jellyfish in the deep'),
            ('04-home', 'The home screen'), ('05-gameover', 'Netted! The result after a run'), ('06-daily', 'Daily gift and missions'), ('07-shop', 'The shop with the full version and the fish collection')],
@@ -83,7 +84,7 @@ T = {
     desc='Off the Hook er et undervannsspill for iPhone og Android. Svøm fra korallrevet til dypet, unngå kroker, garn og tråler, og samle 24 fisker. Ingen reklame.',
     h1a='Du er fisken.', h1b='Ikke bli fanget.',
     lead='Svøm opp fra korallrevet til dypet. Smett mellom kroker, garn, teiner og trålere, samle perler og lås opp et helt hav av fisker med egne krefter.',
-    cta='Kommer snart i App Store og Google Play', note='Gratis · For iPhone og Android · Ingen reklame',
+    cta='Last ned på Google Play', note='Gratis · Ingen reklame · Kommer snart i App Store',
     video_h='Se teaseren', video_sub='En første titt på juleoppdateringen (på engelsk).',
     shots=[('01-reef', 'Unngå kroker og garn på korallrevet'), ('02-kelp', 'Opp gjennom tareskogen'), ('03-deep', 'Lysende planter og maneter i dypet'),
            ('04-home', 'Startskjermen'), ('05-gameover', 'Fanget i garnet! Resultatet etter en runde'), ('06-daily', 'Daglig gave og oppdrag'), ('07-shop', 'Butikken med fullversjonen og fiskesamlingen')],
@@ -202,7 +203,7 @@ def index(t):
     <div class="school" aria-hidden="true">{school}</div>
     <h1>{t['h1a']}<br><span class="grad">{t['h1b']}</span></h1>
     <p class="lead">{t['lead']}</p>
-    <span class="cta soon"> {t['cta']}</span>
+    <a class="cta" href="{PLAY}">{t['cta']}</a>
     <p class="note">{t['note']}</p>
   </header>
 
