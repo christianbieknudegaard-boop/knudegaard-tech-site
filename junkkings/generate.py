@@ -41,7 +41,7 @@ T = {
     free_t='Free', free_per='Everything you need to play',
     free=['All buildings, troops and cards', 'Raids, duels, live duels and revenge', 'Gangs, missions and the Scrap Trail', 'The free reward track in every season'],
     full_t='Junk Pass', full_per='One season · no auto-renewal',
-    full=['The premium reward track for the season you buy it in', 'Extra scrap, bolts and Golden Bins', 'Cosmetic rewards', 'Throne skins are sold separately <span>(Golden Throne, Royal Flush)</span>'],
+    full=['The premium reward track for the season you buy it in', 'Extra scrap, bolts and Golden Bins', 'Cosmetic rewards', 'Throne skins are sold separately <span>(Golden Throne, Royal Flush, Bouncy Throne, Fridge Fortress, Cart Chariot)</span>', '<b>Junk Pass+</b>: everything above, 15 tiers head start and a Pass+ throne skin you keep'],
     footer='Made in Norway by', company='Knudegaard Apps',
 ),
 'nb': dict(
@@ -78,7 +78,7 @@ T = {
     free_t='Gratis', free_per='Alt du trenger for å spille',
     free=['Alle bygninger, tropper og kort', 'Raid, dueller, live-dueller og hevn', 'Gjenger, oppdrag og Scrap Trail', 'Det gratis belønningssporet hver sesong'],
     full_t='Junk Pass', full_per='Én sesong · fornyes ikke',
-    full=['Premiesporet for sesongen du kjøper det i', 'Ekstra skrap, bolter og Golden Bins', 'Kosmetiske belønninger', 'Troneskins selges for seg <span>(Golden Throne, Royal Flush)</span>'],
+    full=['Premiesporet for sesongen du kjøper det i', 'Ekstra skrap, bolter og Golden Bins', 'Kosmetiske belønninger', 'Troneskins selges for seg <span>(Golden Throne, Royal Flush, Bouncy Throne, Fridge Fortress, Cart Chariot)</span>', '<b>Junk Pass+</b>: alt over, 15 trinn forsprang og et Pass+-troneskin du beholder'],
     footer='Laget i Norge av', company='Knudegaard Apps',
 ),
 }
@@ -253,7 +253,8 @@ SUPPORT = {
     <details><summary>Our Boss disappeared</summary><p>If the Boss has been away for two weeks, the gang gets a new Boss automatically: the Boss’s chosen successor, otherwise the Foreman with the most trophies, otherwise the member with the most. Everyone moves along with the gang.</p></details>
 
     <h2>Junk Pass and purchases</h2>
-    <details><summary>What is the Junk Pass?</summary><p>An optional pass for one season that opens the premium reward track. It does not renew by itself. Pass sales close for the last week of each season. Throne skins are separate, one-time purchases that you keep.</p></details>
+    <details><summary>What is the Junk Pass?</summary><p>An optional pass for one season that opens the premium reward track. It does not renew by itself. Pass sales close for the last week of each season. Junk Pass+ adds a 15-tier head start and a throne skin you keep; if you already have the pass, you only pay the difference. Throne skins are separate, one-time purchases that you keep.</p></details>
+    <details><summary>What is the Founder’s Pack?</summary><p>A one-time launch pack: the Founder’s Recliner throne, a Founder ring around your king and the Junk Pass for the season you buy it in. It is only sold for a limited time after launch.</p></details>
     <details><summary>What’s in a Junk Bin?</summary><p>Scrap, bolts and stickers for your cards, with a small chance of a jackpot. Tap “Odds” in the game to see the exact chances before you open one. Bins can’t be bought.</p></details>
     <details><summary>I bought something but it’s not active</summary><p>Open your profile and tap “Restore”. Make sure you are signed in with the same Apple Account you bought with. A pass only counts for the season it was bought in.</p></details>
     <details><summary>How do I get a refund?</summary><p>Purchases are handled by Apple. Request a refund at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p></details>
@@ -278,7 +279,8 @@ SUPPORT = {
     <details><summary>Bossen vår er borte</summary><p>Har Bossen vært borte i to uker, får gjengen ny Boss automatisk: den Bossen har valgt, ellers Foremannen med flest trofeer, ellers medlemmet med flest. Alle flytter med gjengen.</p></details>
 
     <h2>Junk Pass og kjøp</h2>
-    <details><summary>Hva er Junk Pass?</summary><p>Et valgfritt pass for én sesong som åpner premiesporet med belønninger. Det fornyes ikke av seg selv. Salget stenger den siste uka av hver sesong. Troneskins er egne engangskjøp som du beholder.</p></details>
+    <details><summary>Hva er Junk Pass?</summary><p>Et valgfritt pass for én sesong som åpner premiesporet med belønninger. Det fornyes ikke av seg selv. Salget stenger den siste uka av hver sesong. Junk Pass+ gir i tillegg 15 trinn forsprang og et troneskin du beholder; har du allerede passet, betaler du bare mellomlegget. Troneskins er egne engangskjøp som du beholder.</p></details>
+    <details><summary>Hva er Founder-pakken?</summary><p>En engangspakke ved lansering: tronen Founder’s Recliner, en Founder-ring rundt kongen din og Junk Pass for sesongen du kjøper den i. Den selges bare en begrenset tid etter lansering.</p></details>
     <details><summary>Hva er i en søppeldunk?</summary><p>Skrap, bolter og klistremerker til kortene, med en liten sjanse for jackpot. Trykk «Odds» i spillet for å se de nøyaktige sjansene før du åpner. Dunker kan ikke kjøpes.</p></details>
     <details><summary>Jeg har kjøpt noe, men det er ikke aktivt</summary><p>Åpne profilen og trykk «Restore». Du må være logget inn med samme Apple-konto som du kjøpte med. Et pass gjelder bare sesongen det ble kjøpt i.</p></details>
     <details><summary>Hvordan får jeg pengene tilbake?</summary><p>Kjøp håndteres av Apple. Be om refusjon på <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p></details>
@@ -319,7 +321,7 @@ PRIVACY = {
     <p>If you allow it, the game schedules local notifications on your phone when a building is finished. They are created on the device; nothing is sent to us.</p>
 
     <h2>Purchases</h2>
-    <p>The Junk Pass and throne skins are bought through the App Store. We never see your payment details. The game only checks with the App Store, on your device, what you own.</p>
+    <p>The Junk Pass, Junk Pass+, the Founder’s Pack and throne skins are bought through the App Store. We never see your payment details. The game only checks with the App Store, on your device, what you own.</p>
 
     <h2>Children</h2>
     <p>Junk Kings is not made for young children. There is no free text, no ads and no tracking, and parents can limit purchases and Game Center with Screen Time.</p>
@@ -362,7 +364,7 @@ PRIVACY = {
     <p>Gir du lov, lager spillet lokale varsler på telefonen når en bygning er ferdig. De lages på enheten; ingenting sendes til oss.</p>
 
     <h2>Kjøp</h2>
-    <p>Junk Pass og troneskins kjøpes gjennom App Store. Vi ser aldri betalingsinformasjonen din. Spillet sjekker bare med App Store, på enheten din, hva du eier.</p>
+    <p>Junk Pass, Junk Pass+, Founder-pakken og troneskins kjøpes gjennom App Store. Vi ser aldri betalingsinformasjonen din. Spillet sjekker bare med App Store, på enheten din, hva du eier.</p>
 
     <h2>Barn</h2>
     <p>Junk Kings er ikke laget for små barn. Det finnes ingen fritekst, ingen reklame og ingen sporing, og foreldre kan begrense kjøp og Game Center med Skjermtid.</p>
@@ -386,11 +388,15 @@ TERMS = {
     <ul>
       <li>The Junk Pass is a non-renewing purchase that is valid for one season (six weeks). It does not renew automatically; you choose whether to buy it again next season.</li>
       <li>It opens the premium reward track for the season it was bought in. Sales close for the last week of each season.</li>
+      <li>Junk Pass+ is the same kind of purchase. It also moves you 15 tiers ahead on the pass once, and gives that season’s Pass+ throne skin, which you keep. The Pass+ upgrade is for players who already bought the Junk Pass that season.</li>
       <li>Payment is charged to your Apple Account when you confirm the purchase. The price is shown in the App Store in your local currency before you buy.</li>
     </ul>
 
     <h2>Throne skins</h2>
-    <p>Golden Throne and Royal Flush are one-time purchases that change how your throne looks. They give no advantage in battle and can be restored on your devices with the same Apple Account.</p>
+    <p>Throne skins (such as Golden Throne, Royal Flush, Bouncy Throne, Fridge Fortress and Cart Chariot) are one-time purchases that change how your throne looks, to you and to players who raid you. They give no advantage in battle and can be restored on your devices with the same Apple Account.</p>
+
+    <h2>Founder’s Pack</h2>
+    <p>The Founder’s Pack is a one-time purchase sold for a limited time after launch. It gives the Founder’s Recliner throne and the Founder ring, which you keep, and the Junk Pass for the season it was bought in (the next season if bought during the last week).</p>
 
     <h2>Junk Bins</h2>
     <p>Junk Bins are earned by playing and have random contents. The exact odds are shown in the game before you open a bin. Bins can’t be bought with money.</p>
@@ -417,11 +423,15 @@ TERMS = {
     <ul>
       <li>Junk Pass er et kjøp som gjelder én sesong (seks uker) og ikke fornyes automatisk. Du velger selv om du vil kjøpe det igjen neste sesong.</li>
       <li>Det åpner premiesporet for sesongen det ble kjøpt i. Salget stenger den siste uka av hver sesong.</li>
+      <li>Junk Pass+ er samme type kjøp. Det flytter deg i tillegg 15 trinn fram i passet én gang, og gir sesongens Pass+-troneskin, som du beholder. Pass+-oppgraderingen er for dem som allerede har kjøpt Junk Pass den sesongen.</li>
       <li>Beløpet trekkes fra Apple-kontoen din når du bekrefter kjøpet. Prisen vises i App Store i din valuta før du kjøper.</li>
     </ul>
 
     <h2>Troneskins</h2>
-    <p>Golden Throne og Royal Flush er engangskjøp som endrer hvordan tronen ser ut. De gir ingen fordel i kamp og kan gjenopprettes på enhetene dine med samme Apple-konto.</p>
+    <p>Troneskins (som Golden Throne, Royal Flush, Bouncy Throne, Fridge Fortress og Cart Chariot) er engangskjøp som endrer hvordan tronen ser ut, for deg og for spillere som angriper deg. De gir ingen fordel i kamp og kan gjenopprettes på enhetene dine med samme Apple-konto.</p>
+
+    <h2>Founder-pakken</h2>
+    <p>Founder-pakken er et engangskjøp som selges en begrenset tid etter lansering. Den gir tronen Founder’s Recliner og Founder-ringen, som du beholder, og Junk Pass for sesongen den ble kjøpt i (neste sesong hvis den kjøpes den siste uka).</p>
 
     <h2>Søppeldunker</h2>
     <p>Søppeldunker (Junk Bins) tjenes ved å spille og har tilfeldig innhold. De nøyaktige sjansene vises i spillet før du åpner en dunk. Dunker kan ikke kjøpes for penger.</p>
