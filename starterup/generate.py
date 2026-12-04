@@ -47,7 +47,7 @@ T = {
     faq_h='Support', faq_sub='Questions players often ask.',
     faq=[('How do I restore my purchases?', 'Tap the truffle counter at the top to open the shop, scroll down and tap <strong>Restore purchases</strong>. Use the same Apple ID you bought with.'),
          ('How do I cancel La Famiglia?', 'Open <strong>Settings</strong> on your iPhone, tap your name and then <strong>Subscriptions</strong>. Cancel at least 24 hours before the period ends. You keep the benefits until then.'),
-         ('Is my progress saved?', 'Yes, automatically on your iPhone. It is included in your iPhone’s own iCloud backup if you use that. Deleting the app deletes your progress.'),
+         ('Is my progress saved?', 'Yes, automatically on your iPhone and, if you are signed in to iCloud, in your own iCloud account too. On a new iPhone or after reinstalling, open the game signed in with the same Apple ID and it picks up where you left off.'),
          ('A purchase didn’t arrive.', 'Close the game completely and open it again; the App Store delivers it on the next start. If it still doesn’t show up, tap Restore purchases or contact us.')],
     contact_h='Something else?', contact='Tell us which iPhone and iOS version you have, and we will get back to you.', contact_btn='Contact support',
     footer='A game from', company='Knudegaard Apps',
@@ -90,7 +90,7 @@ T = {
     faq_h='Hjelp', faq_sub='Spørsmål spillere ofte stiller.',
     faq=[('Hvordan gjenoppretter jeg kjøp?', 'Trykk på trøfletelleren øverst for å åpne butikken, bla ned og trykk <strong>Restore purchases</strong>. Bruk samme Apple-ID som du kjøpte med.'),
          ('Hvordan avslutter jeg La Famiglia?', 'Åpne <strong>Innstillinger</strong> på iPhonen, trykk på navnet ditt og så <strong>Abonnementer</strong>. Avslutt senest 24 timer før perioden går ut. Du beholder fordelene fram til da.'),
-         ('Blir fremgangen lagret?', 'Ja, automatisk på iPhonen. Den er med i iPhonens egen iCloud-sikkerhetskopi hvis du bruker det. Sletter du appen, slettes fremgangen.'),
+         ('Blir fremgangen lagret?', 'Ja, automatisk på iPhonen og, hvis du er logget på iCloud, også i din egen iCloud-konto. På en ny iPhone eller etter ny installasjon åpner du spillet med samme Apple-ID, så fortsetter du der du slapp.'),
          ('Et kjøp kom ikke fram.', 'Lukk spillet helt og åpne det igjen; App Store leverer kjøpet ved neste oppstart. Kommer det fortsatt ikke, trykk Restore purchases eller kontakt oss.')],
     contact_h='Noe annet?', contact='Fortell hvilken iPhone og iOS-versjon du har, så svarer vi.', contact_btn='Kontakt oss',
     footer='Et spill fra', company='Knudegaard Apps',
@@ -108,8 +108,8 @@ PRIVACY = {
     <h2>Data we collect</h2>
     <p>None. The game has no user accounts, no ads, no analytics and no third-party tracking or advertising tools, and it never sends data to us (we have no servers).</p>
 
-    <h2>Data stored on your device</h2>
-    <p>Your progress (coins, truffles, recipes, buildings, the story and settings) is saved only on your own iPhone, and the Home Screen widget reads a short summary of it from the same device. Deleting the app deletes this data. Your iPhone’s own iCloud backup may include it, depending on your settings; we have no access to it.</p>
+    <h2>Data stored on your device and in your iCloud</h2>
+    <p>Your progress (coins, truffles, recipes, buildings, the story and settings) is saved on your own iPhone, and the Home Screen widget reads a short summary of it from the same device. If you are signed in to iCloud, the game also keeps a copy of the same progress in your own iCloud account (Apple’s iCloud key-value storage), so you can continue on a new iPhone or after reinstalling. This copy is stored by Apple under your Apple ID; we cannot see or access it. You can turn it off under Settings › your name › iCloud. Deleting the app deletes the data on the iPhone.</p>
 
     <h2>Notifications, widget and Live Activity</h2>
     <p>If you allow notifications, the game schedules local reminders on your iPhone, for example when the oven is done or a boat is in port. The widget and the Live Activity on the Lock Screen show the same timers. Everything is created on the device; nothing is sent anywhere.</p>
@@ -138,8 +138,8 @@ PRIVACY = {
     <h2>Hva vi samler inn</h2>
     <p>Ingenting. Spillet har ingen brukerkontoer, ingen reklame, ingen analyseverktøy og ingen sporings- eller reklameverktøy fra andre, og det sender aldri data til oss (vi har ingen servere).</p>
 
-    <h2>Data som lagres på enheten</h2>
-    <p>Fremgangen din (mynter, trøfler, oppskrifter, bygninger, historien og innstillinger) lagres bare på din egen iPhone, og widgeten på Hjem-skjermen leser et kort sammendrag fra den samme enheten. Sletter du appen, slettes disse dataene. iPhonens egen iCloud-sikkerhetskopi kan ta dem med, avhengig av innstillingene dine; vi har ikke tilgang til den.</p>
+    <h2>Data som lagres på enheten og i iCloud</h2>
+    <p>Fremgangen din (mynter, trøfler, oppskrifter, bygninger, historien og innstillinger) lagres på din egen iPhone, og widgeten på Hjem-skjermen leser et kort sammendrag fra den samme enheten. Er du logget på iCloud, lagrer spillet også en kopi av den samme fremgangen i din egen iCloud-konto (Apples iCloud nøkkel-verdi-lagring), slik at du kan fortsette på en ny iPhone eller etter at appen er installert på nytt. Kopien lagres av Apple under din Apple-ID; vi kan ikke se den eller få tilgang til den. Du kan slå det av under Innstillinger › navnet ditt › iCloud. Sletter du appen, slettes dataene på iPhonen.</p>
 
     <h2>Varsler, widget og Live Activity</h2>
     <p>Tillater du varsler, legger spillet inn lokale påminnelser på iPhonen, for eksempel når ovnen er ferdig eller en båt ligger i havn. Widgeten og Live Activity på låseskjermen viser de samme tidtakerne. Alt lages på enheten; ingenting sendes noe sted.</p>
