@@ -53,7 +53,7 @@ def svg(k): return f'<svg viewBox="0 0 24 24" width="22" height="22" fill="none"
 SITE='https://knudegaard.no'
 CSSV='15'
 # Valgene i kontaktskjemaet: ?app=<nøkkel> i lenken forhåndsvelger appen
-APPS=[('skanlio','Skanlio'),('lumtidy','Lumtidy'),('wordarc','Wordarc'),('offthehook','Off the Hook'),('tiptoetufs','Tiptoe Tufs'),('junkkings','Junk Kings'),('orbit','Orbit')]
+APPS=[('skanlio','Skanlio'),('lumtidy','Lumtidy'),('wordarc','Wordarc'),('offthehook','Off the Hook'),('tiptoetufs','Tiptoe Tufs'),('junkkings','Junk Kings'),('orbit','Orbit'),('starterup','Starter Up')]
 THEME_INIT="<script>try{var m=localStorage.getItem('theme');if(m)document.documentElement.dataset.theme=m}catch(e){}</script>"
 MOON='<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'
 SUN='<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>'
@@ -266,7 +266,7 @@ open('404.html','w').write(html)
 # Sitemap og robots
 import datetime
 today=datetime.date.today().isoformat()
-urls=['/','/en/','/apps/','/offthehook/','/offthehook/nb/','/tiptoetufs/','/tiptoetufs/privacy.html','/tiptoetufs/nb/','/tiptoetufs/nb/personvern.html','/junkkings/','/junkkings/privacy.html','/junkkings/support.html','/junkkings/nb/','/junkkings/nb/personvern.html','/orbit/','/orbit/privacy.html','/orbit/support.html','/orbit/terms.html','/orbit/nb/','/orbit/nb/personvern.html','/orbit/nb/hjelp.html','/orbit/nb/vilkar.html','/personvern.html','/en/privacy.html']
+urls=['/','/en/','/apps/','/offthehook/','/offthehook/nb/','/tiptoetufs/','/tiptoetufs/privacy.html','/tiptoetufs/nb/','/tiptoetufs/nb/personvern.html','/junkkings/','/junkkings/privacy.html','/junkkings/support.html','/junkkings/nb/','/junkkings/nb/personvern.html','/orbit/','/orbit/privacy.html','/orbit/support.html','/orbit/terms.html','/orbit/nb/','/orbit/nb/personvern.html','/orbit/nb/hjelp.html','/orbit/nb/vilkar.html','/starterup/','/starterup/privacy.html','/starterup/nb/','/starterup/nb/personvern.html','/personvern.html','/en/privacy.html']
 def alt(u):
     m={'/':ALTS,'/en/':ALTS,'/personvern.html':PRIV_ALTS,'/en/privacy.html':PRIV_ALTS}.get(u)
     return ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{x}"/>' for l,x in m) if m else ''
