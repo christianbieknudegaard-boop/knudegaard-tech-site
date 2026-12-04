@@ -30,42 +30,50 @@
 <main class="wrap">
   <article class="doc glass">
     <h1>Personvern</h1>
-    <p class="meta">Gjelder fra 2. desember 2026</p>
-    <p class="summary"><b>Kort fortalt:</b> Junk Kings har ingen reklame, ingen sporing og ingen analyse, og vi selger aldri data. For at du skal kunne angripe andre spillere og være med i gjenger, lagrer spillet basen, spillnavnet, trofeene og gjengaktiviteten din i Apples iCloud (CloudKit), i en offentlig database for spillet. Det er knyttet til en anonym ID Apple gir spillet, ikke til navnet, e-posten eller Apple-kontoen din. Du kan slette det fra spillet når som helst. Alt annet blir på telefonen og i din egen private iCloud, som bare du kan lese.</p>
+    <p class="meta">Gjelder fra 4. desember 2026</p>
+    <p class="summary"><b>Kort fortalt:</b> Junk Kings har ingen reklame, ingen sporing og ingen analyse, og vi selger aldri data. For at du skal kunne angripe andre spillere, spille live-dueller og være med i gjenger, lagrer spillet basen, spillnavnet, trofeene og gjengaktiviteten din på spillserveren vår (Google Firebase). Det er knyttet til en anonym spiller-ID, ikke til navnet, e-postadressen eller telefonnummeret ditt. Du kan slette det fra spillet når som helst.</p>
 
     <h2>Hvem vi er</h2>
-    <p>Junk Kings er et spill for iPhone og iPad laget av Knudegaard Apps (org.nr. 938 917 523), Eineråsen 21D, 4790 Lillesand. Knudegaard Apps er behandlingsansvarlig. Du når oss via <a href="https://knudegaard.no/?app=junkkings#kontakt">kontaktskjemaet</a>.</p>
+    <p>Junk Kings er et spill for iPhone, iPad og Android laget av Knudegaard Apps (org.nr. 938 917 523), Eineråsen 21D, 4790 Lillesand. Knudegaard Apps er behandlingsansvarlig. Du når oss via <a href="https://knudegaard.no/?app=junkkings#kontakt">kontaktskjemaet</a>.</p>
 
     <h2>Lagret på telefonen</h2>
-    <p>Basen, ressursene, kortene, oppdragene, statistikken, innstillingene og sesongfremgangen lagres i appens private lagring på enheten. De kan bli med i den vanlige sikkerhetskopien i iCloud eller på datamaskin, som Apple står for. De slettes hvis du sletter appen.</p>
-    <h2>Lagret i din egen iCloud</h2>
-    <p>Er du logget inn i iCloud, lagres en kopi av den samme fremgangen i appens private iCloud-database. Den tilhører Apple-kontoen din: vi kan ikke lese den, og andre spillere kan ikke se den. Den gjør at du kan fortsette på en ny telefon. Du kan slette den i Innstillinger-appen under navnet ditt › iCloud › Lagring › Junk Kings.</p>
+    <p>Basen, ressursene, kortene, oppdragene, statistikken, innstillingene og sesongfremgangen lagres i appens private lagring på enheten. De kan bli med i den vanlige sikkerhetskopien av telefonen. De slettes hvis du sletter appen.</p>
 
-    <h2>Lagret på nett (offentlig iCloud-database)</h2>
-    <p>Er du logget inn i iCloud, lagrer spillet dette i Junk Kings’ offentlige database hos Apple. Andre spillere kan se det i spillet:</p>
+    <h2>Den anonyme spiller-ID-en din</h2>
+    <p>Første gang du spiller på nett, gir Google Firebase Authentication spillet en tilfeldig, anonym spiller-ID. Den er ikke knyttet til navnet, e-postadressen eller telefonnummeret ditt. Er du logget inn i Game Center (iPhone og iPad) eller Google Play Spill (Android), kobler spillet spiller-ID-en fra den kontoen til den anonyme ID-en, så du får igjen den samme skraphaugen hvis du installerer spillet på nytt eller får ny telefon.</p>
+
+    <h2>Lagret på nett (spillserveren)</h2>
+    <p>Spillet lagrer dette i Google Firebase (Cloud Firestore, i EU-regionen europe-north1, Finland). Andre spillere kan se basen, spillnavnet, trofeene, bleienivået og gjengaktiviteten din i spillet:</p>
     <ul>
       <li><b>Basen din:</b> oppsett og nivå på bygningene, spillnavn, trofeer og bleienivå, så andre kan angripe den.</li>
       <li><b>Angrepslogger:</b> når du angriper noen, lagres en logg av kampen (hvilke kort som ble spilt og når), så den som forsvarte kan se reprisen.</li>
-      <li><b>Gjengmedlemskap:</b> spillnavn, trofeer, ukestjerner, bleienivå, rolle og en tilfeldig spill-ID i gjengen du blir med i.</li>
+      <li><b>Gjengmedlemskap:</b> spillnavn, trofeer, ukestjerner, bleienivå og rolle i gjengen du blir med i.</li>
       <li><b>Gjengchat:</b> de ferdige frasene du sender. Du kan ikke skrive egen tekst.</li>
       <li><b>Rapporter:</b> rapporterer du en spiller, lagres rapporten (grunn, spilleren og chatlinjen). Bare moderatorene våre kan lese den.</li>
+      <li><b>Skylagring (Android):</b> en kopi av fremgangen og hvilke kjøp du eier, så du kan fortsette på en ny telefon.</li>
     </ul>
-    <p>Spillnavn lages fra faste ordlister (som «Sir Hubcap») og skrives ikke inn. Hver post er knyttet til en anonym bruker-ID som Apples CloudKit lager for dette spillet; vi kan ikke se navnet, e-postadressen eller Apple-kontoen din. Behandlingsgrunnlaget er avtalen med deg (å levere spillets nettdeler) og vår berettigede interesse i å holde spillet rettferdig og trygt (moderering). Base og gjengdata beholdes til du sletter dem eller slutter å spille; inaktive gjengmedlemskap slutter å telle etter to uker. Dataene lagres hos Apple (iCloud), som kan behandle dem utenfor EØS med Apples garantier.</p>
+    <p>Spillnavn lages fra faste ordlister (som «Sir Hubcap») og skrives ikke inn. Behandlingsgrunnlaget er avtalen med deg (å levere spillets nettdeler) og vår berettigede interesse i å holde spillet rettferdig og trygt (moderering). Base og gjengdata beholdes til du sletter dem eller slutter å spille; inaktive gjengmedlemskap slutter å telle etter to uker. Google behandler dataene for oss som databehandler under EUs standard personvernbestemmelser. Som alle servere mottar Firebase IP-adressen din når spillet kobler til; den brukes til å levere og beskytte tjenesten, og vi bruker den ikke til å identifisere deg.</p>
 
-    <h2>Game Center</h2>
-    <p>Er du logget inn i Game Center, sender spillet trofeene dine til topplisten «Top kings» og bruker Game Center til å finne motstandere i live-dueller. Under en live-duell sendes trekkene til begge spillerne mellom de to telefonene via Game Center. Apples <a href="https://www.apple.com/no/legal/privacy/">personvernerklæring</a> gjelder. Du kan slå av Game Center under Innstillinger → Game Center.</p>
+    <h2>Live-dueller</h2>
+    <p>Under en live-duell sendes trekkene til begge spillerne gjennom reléserveren vår (Google Cloud Run, europe-north1). Reléet sender bare trekkene videre og lagrer dem ikke. På iPhone og iPad kan en live-duell mellom to Game Center-spillere også gå via Game Center.</p>
+
+    <h2>iCloud (iPhone og iPad)</h2>
+    <p>Er du logget inn i iCloud, lagres en kopi av fremgangen i appens private iCloud-database. Den tilhører Apple-kontoen din: vi kan ikke lese den, og andre spillere kan ikke se den. Du kan slette den i Innstillinger-appen under navnet ditt › iCloud › Lagring › Junk Kings.</p>
+
+    <h2>Game Center og Google Play Spill</h2>
+    <p>Er du logget inn, sender spillet trofeene dine til topplisten «Top kings» i Game Center (iPhone og iPad) eller Google Play Spill (Android), og bruker spiller-ID-en som beskrevet over. Apples <a href="https://www.apple.com/no/legal/privacy/">personvernerklæring</a> og Googles <a href="https://policies.google.com/privacy?hl=no">personvernerklæring</a> gjelder for de tjenestene.</p>
 
     <h2>Varsler</h2>
     <p>Gir du lov, lager spillet lokale varsler på telefonen når en bygning er ferdig. De lages på enheten; ingenting sendes til oss.</p>
 
     <h2>Kjøp</h2>
-    <p>Junk Pass, Junk Pass+, Founder-pakken og troneskins kjøpes gjennom App Store. Vi ser aldri betalingsinformasjonen din. Spillet sjekker bare med App Store, på enheten din, hva du eier.</p>
+    <p>Junk Pass, Junk Pass+, Founder-pakken og troneskins kjøpes gjennom App Store eller Google Play. Vi ser aldri betalingsinformasjonen din. Spillet sjekker med butikken hva du eier; på Android lagres listen over hva du eier også i skylagringen din.</p>
 
     <h2>Barn</h2>
-    <p>Junk Kings er ikke laget for små barn. Det finnes ingen fritekst, ingen reklame og ingen sporing, og foreldre kan begrense kjøp og Game Center med Skjermtid.</p>
+    <p>Junk Kings er ikke laget for barn under 13 år. Det finnes ingen fritekst, ingen reklame og ingen sporing, og foreldre kan begrense kjøp med Skjermtid eller Google Family Link.</p>
 
     <h2>Dine rettigheter og sletting</h2>
-    <p>Åpne profilen i spillet og trykk <b>«Delete my online data»</b>. Det sletter basen, gjengmedlemskapet og chatlinjene dine i gjengen fra den offentlige databasen. Angrepslogger på andres baser og rapporter du har sendt kan ikke slettes fra appen; <a href="https://knudegaard.no/?app=junkkings#kontakt">kontakt oss</a>, så fjerner vi dem. Du kan også be om innsyn i eller retting av dataene dine. Sletter du appen, fjernes det som ligger på telefonen. Du kan klage til <a href="https://www.datatilsynet.no/">Datatilsynet</a>.</p>
+    <p>Åpne profilen i spillet og trykk <b>«Delete my online data»</b>. Det sletter basen, gjengmedlemskapet og chatlinjene dine i gjengen fra spillserveren. Vil du slette alt annet som er knyttet til spiller-ID-en din (angrepslogger, rapporter du har sendt, skylagringen på Android og selve den anonyme spiller-ID-en), <a href="https://knudegaard.no/?app=junkkings#kontakt">kontakt oss</a> og oppgi spillnavnet ditt; vi sletter det innen 30 dager. Du kan også be om innsyn i eller retting av dataene dine. Sletter du appen, fjernes det som ligger på telefonen. Du kan klage til <a href="https://www.datatilsynet.no/">Datatilsynet</a>.</p>
 
     <h2>Endringer</h2>
     <p>Endrer vi erklæringen, oppdaterer vi denne siden og datoen over.</p>
@@ -83,5 +91,5 @@
   </div>
   © 2026 Junk Kings · Laget i Norge av <a href="https://knudegaard.no/">Knudegaard Apps</a>
 </footer>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5b0ad98433724c7a843cec439ce22a63"}'></script><!-- End Cloudflare Web Analytics --></body>
+</body>
 </html>

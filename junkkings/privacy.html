@@ -30,42 +30,50 @@
 <main class="wrap">
   <article class="doc glass">
     <h1>Privacy Policy</h1>
-    <p class="meta">Effective 2 December 2026</p>
-    <p class="summary"><b>In short:</b> Junk Kings has no ads, no tracking and no analytics, and we never sell data. To let you raid other players and join gangs, the game stores your base, game name, trophies and gang activity in Apple’s iCloud (CloudKit) public database for this game. It is tied to an anonymous ID that Apple gives the game, not to your name, email or Apple Account. You can delete it from the game at any time. Everything else stays on your phone and in your own private iCloud, which only you can read.</p>
+    <p class="meta">Effective 4 December 2026</p>
+    <p class="summary"><b>In short:</b> Junk Kings has no ads, no tracking and no analytics, and we never sell data. To let you raid other players, play live duels and join gangs, the game stores your base, game name, trophies and gang activity on our game server (Google Firebase). It is tied to an anonymous player ID, not to your name, email address or phone number. You can delete it from the game at any time.</p>
 
     <h2>Who we are</h2>
-    <p>Junk Kings is a game for iPhone and iPad made by Knudegaard Apps (org. no. 938 917 523), Eineråsen 21D, 4790 Lillesand, Norway. Knudegaard Apps is the data controller. You can reach us through our <a href="https://knudegaard.no/en/?app=junkkings#kontakt">contact form</a>.</p>
+    <p>Junk Kings is a game for iPhone, iPad and Android made by Knudegaard Apps (org. no. 938 917 523), Eineråsen 21D, 4790 Lillesand, Norway. Knudegaard Apps is the data controller. You can reach us through our <a href="https://knudegaard.no/en/?app=junkkings#kontakt">contact form</a>.</p>
 
     <h2>Stored on your phone</h2>
-    <p>Your base, resources, cards, missions, statistics, settings and season progress are stored in the app’s private storage on your device. They can be included in your normal iCloud or computer backup, which Apple handles. They are removed if you delete the app.</p>
-    <h2>Saved in your own iCloud</h2>
-    <p>If you’re signed in to iCloud, a copy of the same progress is saved in the app’s private iCloud database. That database belongs to your Apple Account: we can’t read it, and other players can’t see it. It lets you continue on a new phone. You can delete it in the Settings app under your name › iCloud › Storage › Junk Kings.</p>
+    <p>Your base, resources, cards, missions, statistics, settings and season progress are stored in the app’s private storage on your device. They can be included in your phone’s normal backup. They are removed if you delete the app.</p>
 
-    <h2>Stored online (iCloud public database)</h2>
-    <p>If you are signed in to iCloud, the game stores the following in the Junk Kings public database at Apple. Other players can see it in the game:</p>
+    <h2>Your anonymous player ID</h2>
+    <p>The first time you play online, Google Firebase Authentication gives the game a random, anonymous player ID. It is not linked to your name, email address or phone number. If you are signed in to Game Center (iPhone and iPad) or Google Play Games (Android), the game links that account’s player ID to your anonymous ID, so you get the same junkyard back if you reinstall the game or get a new phone.</p>
+
+    <h2>Stored online (game server)</h2>
+    <p>The game stores the following in Google Firebase (Cloud Firestore, in the EU region europe-north1, Finland). Other players can see your base, game name, trophies, Diaper Level and gang activity in the game:</p>
     <ul>
       <li><b>Your base:</b> the layout and levels of your buildings, your game name, trophies and Diaper Level, so other players can raid it.</li>
       <li><b>Attack logs:</b> when you attack someone, a log of the battle (the cards played and when) is stored so the defender can watch the replay.</li>
-      <li><b>Gang membership:</b> your game name, trophies, weekly stars, Diaper Level, role and a random game ID in the gang you join.</li>
+      <li><b>Gang membership:</b> your game name, trophies, weekly stars, Diaper Level and role in the gang you join.</li>
       <li><b>Gang chat:</b> the ready-made phrases you post. You cannot type your own text.</li>
       <li><b>Reports:</b> if you report a player, the report (reason, the player and the chat line) is stored. Only our moderators can read it.</li>
+      <li><b>Cloud save (Android):</b> a copy of your progress and which purchases you own, so you can continue on a new phone.</li>
     </ul>
-    <p>Game names are made from fixed word lists (like “Sir Hubcap”), not typed in. Each record is linked to an anonymous user ID that Apple’s CloudKit creates for this game; we cannot see your name, email address or Apple Account. The legal basis is our contract with you (to provide the online parts of the game) and our legitimate interest in keeping the game fair and safe (moderation). Your base and gang data are kept until you delete them or stop playing; inactive gang memberships stop counting after two weeks. Data is stored by Apple (iCloud), which may process it outside the EEA under Apple’s safeguards.</p>
+    <p>Game names are made from fixed word lists (like “Sir Hubcap”), not typed in. The legal basis is our contract with you (to provide the online parts of the game) and our legitimate interest in keeping the game fair and safe (moderation). Your base and gang data are kept until you delete them or stop playing; inactive gang memberships stop counting after two weeks. Google processes the data for us as a data processor under the EU’s standard contractual clauses. Like any server, Firebase receives your IP address when the game connects; it is used to deliver and protect the service and is not used by us to identify you.</p>
 
-    <h2>Game Center</h2>
-    <p>If you are signed in to Game Center, the game sends your trophies to the “Top kings” leaderboard and uses Game Center to find live duel opponents. During a live duel, the moves of both players are sent between the two phones through Game Center. Apple’s <a href="https://www.apple.com/legal/privacy/">privacy policy</a> applies. You can turn Game Center off in Settings → Game Center.</p>
+    <h2>Live duels</h2>
+    <p>During a live duel, the moves of both players are sent through our relay server (Google Cloud Run, europe-north1). The relay only passes the moves on and does not store them. On iPhone and iPad, a live duel between two Game Center players can also be sent through Game Center.</p>
+
+    <h2>iCloud (iPhone and iPad)</h2>
+    <p>If you’re signed in to iCloud, a copy of your progress is saved in the app’s private iCloud database. That database belongs to your Apple Account: we can’t read it, and other players can’t see it. You can delete it in the Settings app under your name › iCloud › Storage › Junk Kings.</p>
+
+    <h2>Game Center and Google Play Games</h2>
+    <p>If you are signed in, the game sends your trophies to the “Top kings” leaderboard in Game Center (iPhone and iPad) or Google Play Games (Android), and uses your player ID as described above. Apple’s <a href="https://www.apple.com/legal/privacy/">privacy policy</a> and Google’s <a href="https://policies.google.com/privacy">privacy policy</a> apply to those services.</p>
 
     <h2>Notifications</h2>
     <p>If you allow it, the game schedules local notifications on your phone when a building is finished. They are created on the device; nothing is sent to us.</p>
 
     <h2>Purchases</h2>
-    <p>The Junk Pass, Junk Pass+, the Founder’s Pack and throne skins are bought through the App Store. We never see your payment details. The game only checks with the App Store, on your device, what you own.</p>
+    <p>The Junk Pass, Junk Pass+, the Founder’s Pack and throne skins are bought through the App Store or Google Play. We never see your payment details. The game checks with the store what you own; on Android, the list of what you own is also kept in your cloud save.</p>
 
     <h2>Children</h2>
-    <p>Junk Kings is not made for young children. There is no free text, no ads and no tracking, and parents can limit purchases and Game Center with Screen Time.</p>
+    <p>Junk Kings is not made for children under 13. There is no free text, no ads and no tracking, and parents can limit purchases with Screen Time or Google Family Link.</p>
 
     <h2>Your rights and deleting data</h2>
-    <p>Open your profile in the game and tap <b>“Delete my online data”</b>. It deletes your base, your gang membership and your gang chat lines from the public database. Attack logs on other players’ bases and reports you have sent can’t be deleted from the app; <a href="https://knudegaard.no/en/?app=junkkings#kontakt">contact us</a> and we will remove them. You can also ask us for access to or correction of your data. Deleting the app removes what is stored on your phone. You can complain to the Norwegian Data Protection Authority (<a href="https://www.datatilsynet.no/en/">Datatilsynet</a>).</p>
+    <p>Open your profile in the game and tap <b>“Delete my online data”</b>. It deletes your base, your gang membership and your gang chat lines from the game server. To delete everything else linked to your player ID (attack logs, reports you have sent, your Android cloud save and the anonymous player ID itself), <a href="https://knudegaard.no/en/?app=junkkings#kontakt">contact us</a> and tell us your game name; we delete it within 30 days. You can also ask us for access to or correction of your data. Deleting the app removes what is stored on your phone. You can complain to the Norwegian Data Protection Authority (<a href="https://www.datatilsynet.no/en/">Datatilsynet</a>).</p>
 
     <h2>Changes</h2>
     <p>If we change this policy, we’ll update this page and the date above.</p>
@@ -83,5 +91,5 @@
   </div>
   © 2026 Junk Kings · Made in Norway by <a href="https://knudegaard.no/en/">Knudegaard Apps</a>
 </footer>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5b0ad98433724c7a843cec439ce22a63"}'></script><!-- End Cloudflare Web Analytics --></body>
+</body>
 </html>
