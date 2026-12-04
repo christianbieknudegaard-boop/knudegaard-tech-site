@@ -18,8 +18,8 @@ T = {
     desc='24 nights of elf pranks. Sneak around the sleeping house, play your pranks and get back on the shelf before morning. For iPhone, iPad and Android. No ads, no tracking, made for children.',
     h1a='24 nights of', h1b='elf pranks',
     lead='Tufs sits quietly on the shelf all day. When the family is asleep he sneaks down to pull pranks – and he has to be back before anyone wakes up.',
-    cta='Coming soon to App Store and Google Play',
-    note='For iPhone, iPad and Android · Doors 1–4 are free · English, Norwegian, German, Swedish and Danish',
+    cta='Download on the App Store',
+    note='Out now for iPhone and iPad · Android coming soon · Doors 1–4 are free · English, Norwegian, German, Swedish and Danish',
     shots=[('1_menu', 'The advent calendar with 24 doors and Tufs on the shelf'),
            ('3_prank', 'Tufs turns the socks in the laundry room into a sock snake'),
            ('2_play', 'Sneaking past the beam of a flashlight'),
@@ -80,8 +80,8 @@ T = {
     desc='24 netter med rampestreker. Snik deg rundt i det sovende huset, gjør rampestrekene og kom deg tilbake på hylla før morgenen. For iPhone, iPad og Android. Ingen reklame, ingen sporing, laget for barn.',
     h1a='24 netter med', h1b='rampestreker',
     lead='Tufs sitter stille på hylla hele dagen. Når familien sover, sniker han seg ned for å gjøre rampestreker – og han må være tilbake før noen våkner.',
-    cta='Kommer snart i App Store og Google Play',
-    note='For iPhone, iPad og Android · Luke 1–4 er gratis · Norsk, engelsk, tysk, svensk og dansk',
+    cta='Last ned i App Store',
+    note='Ute nå for iPhone og iPad · Android kommer snart · Luke 1–4 er gratis · Norsk, engelsk, tysk, svensk og dansk',
     shots=[('1_menu', 'Julekalenderen med 24 luker og Tufs på hylla'),
            ('3_prank', 'Tufs lager sokkeslange på vaskerommet'),
            ('2_play', 'Tufs sniker seg unna lyskjeglen'),
@@ -212,6 +212,7 @@ def head(t, title, desc, page):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-itunes-app" content="app-id=6840378287">
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#160d2e">
@@ -266,7 +267,7 @@ def footer(t, page):
   </div>
   © 2026 {t['name']} · {t['footer']} <a href="https://knudegaard.no/{'' if t['lang'] == 'nb' else 'en/'}">{t['company']}</a>
 </footer>
-</body>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "5b0ad98433724c7a843cec439ce22a63"}}'></script><!-- End Cloudflare Web Analytics --></body>
 </html>
 '''
 
@@ -293,7 +294,7 @@ def index(t):
     </div>
     <h1>{t['h1a']} <span class="grad">{t['h1b']}</span></h1>
     <p class="lead">{t['lead']}</p>
-    <span class="cta soon">🎄 {t['cta']}</span>
+    <a class="cta" href="https://apps.apple.com/app/id6840378287">🎄 {t['cta']}</a>
     <p class="note">{t['note']}</p>
   </header>
 
