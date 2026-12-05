@@ -5,7 +5,7 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 BASE = 'https://knudegaard.no/starterup/'
 CSSV = '1'  # bump when style.css changes
-UPDATED = {'en': '4 December 2026', 'nb': '4. desember 2026'}
+UPDATED = {'en': '5 December 2026', 'nb': '5. desember 2026'}
 CONTACT = {'en': 'https://knudegaard.no/en/?app=starterup#kontakt', 'nb': 'https://knudegaard.no/?app=starterup#kontakt'}
 
 T = {
@@ -100,61 +100,71 @@ T = {
 PRIVACY = {
 'en': ('Privacy Policy', 'Starter Up collects no personal data. No ads, no tracking, no analytics.', f'''    <h1>Privacy Policy</h1>
     <p class="meta">Last updated: {UPDATED['en']}</p>
-    <p class="summary"><strong>Short version:</strong> Starter Up collects no personal data. There are no ads, no tracking, no analytics and no accounts, and the game never sends anything to us.</p>
+    <p class="summary"><strong>Short version:</strong> Starter Up collects no personal data. There are no ads, no tracking, no analytics and no accounts, and the game never sends anything to us. On Android, Google’s Play Games component collects some data for Google, described below.</p>
 
     <h2>Who we are</h2>
-    <p>Starter Up is a pizzeria game for iPhone made by Knudegaard Apps (org. no. 938 917 523), Eineråsen 21D, 4790 Lillesand, Norway, which is responsible for this policy. Contact: <a href="{CONTACT['en']}">our contact form</a>.</p>
+    <p>Starter Up is a pizzeria game for iPhone and Android made by Knudegaard Apps (org. no. 938 917 523), Eineråsen 21D, 4790 Lillesand, Norway, which is responsible for this policy. Contact: <a href="{CONTACT['en']}">our contact form</a>.</p>
 
     <h2>Data we collect</h2>
-    <p>None. The game has no user accounts, no ads, no analytics and no third-party tracking or advertising tools, and it never sends data to us (we have no servers).</p>
+    <p>None. The game has no user accounts, no ads, no analytics and no third-party tracking or advertising tools, and it never sends data to us (we have no servers). What Google Play Games collects on Android is described below.</p>
 
     <h2>Data stored on your device and in your iCloud</h2>
     <p>Your progress (coins, truffles, recipes, buildings, the story and settings) is saved on your own iPhone, and the Home Screen widget reads a short summary of it from the same device. If you are signed in to iCloud, the game also keeps a copy of the same progress in your own iCloud account (Apple’s iCloud key-value storage), so you can continue on a new iPhone or after reinstalling. This copy is stored by Apple under your Apple ID; we cannot see or access it. You can turn it off under Settings › your name › iCloud. Deleting the app deletes the data on the iPhone.</p>
+    <p>On Android, the same progress is saved in the app’s private storage on your phone, and the home screen widget reads a short summary from it. It can be included in your normal Google backup, which Google handles under your Google account; we cannot see it. Progress does not move between iPhone and Android. Deleting the app deletes the data on the phone.</p>
 
     <h2>Notifications, widget and Live Activity</h2>
-    <p>If you allow notifications, the game schedules local reminders on your iPhone, for example when the oven is done or a boat is in port. The widget and the Live Activity on the Lock Screen show the same timers. Everything is created on the device; nothing is sent anywhere.</p>
+    <p>If you allow notifications, the game schedules local reminders on your iPhone, for example when the oven is done or a boat is in port. The widget and the Live Activity on the Lock Screen show the same timers. Everything is created on the device; nothing is sent anywhere. On Android, the reminders and the home screen widget work the same way, on the phone only.</p>
 
     <h2>Game Center</h2>
     <p>If you are signed in to Game Center, your weekly Pizza-off score is sent to Apple’s Game Center for the leaderboard. This is handled by Apple under <a href="https://www.apple.com/legal/privacy/">Apple’s privacy policy</a>; we do not receive your Apple ID, name or contacts. You can turn Game Center off in the iPhone’s Settings.</p>
 
+    <h2>Google Play Games (Android)</h2>
+    <p>If you have Google Play Games, the game signs you in and sends your weekly Pizza-off score to the leaderboard. Other players may see your Play Games profile name and score, depending on your profile settings. Google’s component also collects your gamer identity (such as your gamer name and avatar), usage statistics and diagnostics, which Google uses to run and improve its service. The data is encrypted in transit and handled under Google’s <a href="https://policies.google.com/privacy">privacy policy</a>. We don’t receive your Google account details. The game works without Play Games, and you can manage or delete your game data in your Play Games profile settings.</p>
+
     <h2>In-app purchases</h2>
     <p>Truffles, the Starter Pack, the Postcard Pass and the La Famiglia subscription are bought through the App Store and processed by Apple. We never receive your name, payment details or Apple ID. The game only learns which purchases are active. Subscriptions are managed and cancelled in your Apple ID settings.</p>
+    <p>On Android, the same purchases are made through Google Play and processed by Google; we never see your payment details or Google account. Subscriptions are managed and cancelled in Google Play under Payments &amp; subscriptions.</p>
 
     <h2>Children</h2>
     <p>The game is not aimed at young children. We collect no personal data from anyone, including children.</p>
 
     <h2>Your rights</h2>
-    <p>Since we hold no personal data about you, there is nothing to access, correct or delete. If you have questions, contact us. You may also complain to the Norwegian Data Protection Authority (<a href="https://www.datatilsynet.no/en/">Datatilsynet</a>).</p>
+    <p>Since we hold no personal data about you, there is nothing to access, correct or delete. Data held by Game Center or Google Play Games is managed through Apple or Google. If you have questions, contact us. You may also complain to the Norwegian Data Protection Authority (<a href="https://www.datatilsynet.no/en/">Datatilsynet</a>).</p>
 
     <h2>Changes</h2>
     <p>If the game changes in a way that affects privacy, we will update this page and the date above before the update is released.</p>'''),
 'nb': ('Personvernerklæring', 'Starter Up samler ikke inn personopplysninger. Ingen reklame, ingen sporing, ingen analyse.', f'''    <h1>Personvernerklæring</h1>
     <p class="meta">Sist oppdatert: {UPDATED['nb']}</p>
-    <p class="summary"><strong>Kort fortalt:</strong> Starter Up samler ikke inn personopplysninger. Ingen reklame, ingen sporing, ingen analyse og ingen kontoer, og spillet sender aldri noe til oss.</p>
+    <p class="summary"><strong>Kort fortalt:</strong> Starter Up samler ikke inn personopplysninger. Ingen reklame, ingen sporing, ingen analyse og ingen kontoer, og spillet sender aldri noe til oss. På Android samler Googles Play Spill-komponent inn noen data for Google, se under.</p>
 
     <h2>Hvem vi er</h2>
-    <p>Starter Up er et pizzeriaspill for iPhone laget av Knudegaard Apps (org.nr. 938 917 523), Eineråsen 21D, 4790 Lillesand, som er ansvarlig for denne erklæringen. Kontakt: <a href="{CONTACT['nb']}">kontaktskjemaet vårt</a>.</p>
+    <p>Starter Up er et pizzeriaspill for iPhone og Android laget av Knudegaard Apps (org.nr. 938 917 523), Eineråsen 21D, 4790 Lillesand, som er ansvarlig for denne erklæringen. Kontakt: <a href="{CONTACT['nb']}">kontaktskjemaet vårt</a>.</p>
 
     <h2>Hva vi samler inn</h2>
-    <p>Ingenting. Spillet har ingen brukerkontoer, ingen reklame, ingen analyseverktøy og ingen sporings- eller reklameverktøy fra andre, og det sender aldri data til oss (vi har ingen servere).</p>
+    <p>Ingenting. Spillet har ingen brukerkontoer, ingen reklame, ingen analyseverktøy og ingen sporings- eller reklameverktøy fra andre, og det sender aldri data til oss (vi har ingen servere). Hva Google Play Spill samler inn på Android, står under.</p>
 
     <h2>Data som lagres på enheten og i iCloud</h2>
     <p>Fremgangen din (mynter, trøfler, oppskrifter, bygninger, historien og innstillinger) lagres på din egen iPhone, og widgeten på Hjem-skjermen leser et kort sammendrag fra den samme enheten. Er du logget på iCloud, lagrer spillet også en kopi av den samme fremgangen i din egen iCloud-konto (Apples iCloud nøkkel-verdi-lagring), slik at du kan fortsette på en ny iPhone eller etter at appen er installert på nytt. Kopien lagres av Apple under din Apple-ID; vi kan ikke se den eller få tilgang til den. Du kan slå det av under Innstillinger › navnet ditt › iCloud. Sletter du appen, slettes dataene på iPhonen.</p>
+    <p>På Android lagres den samme fremgangen i appens private lagring på telefonen, og widgeten på startskjermen leser et kort sammendrag derfra. Den kan bli med i den vanlige Google-sikkerhetskopien, som Google håndterer under Google-kontoen din; vi kan ikke se den. Fremgangen flyttes ikke mellom iPhone og Android. Sletter du appen, slettes dataene på telefonen.</p>
 
     <h2>Varsler, widget og Live Activity</h2>
-    <p>Tillater du varsler, legger spillet inn lokale påminnelser på iPhonen, for eksempel når ovnen er ferdig eller en båt ligger i havn. Widgeten og Live Activity på låseskjermen viser de samme tidtakerne. Alt lages på enheten; ingenting sendes noe sted.</p>
+    <p>Tillater du varsler, legger spillet inn lokale påminnelser på iPhonen, for eksempel når ovnen er ferdig eller en båt ligger i havn. Widgeten og Live Activity på låseskjermen viser de samme tidtakerne. Alt lages på enheten; ingenting sendes noe sted. På Android virker påminnelsene og widgeten på samme måte, bare på telefonen.</p>
 
     <h2>Game Center</h2>
     <p>Er du logget inn i Game Center, sendes poengsummen din fra den ukentlige Pizza-off til Apples Game Center for ledertavla. Dette håndteres av Apple etter <a href="https://www.apple.com/no/legal/privacy/">Apples personvernerklæring</a>; vi får ikke Apple-ID, navn eller kontakter. Du kan slå av Game Center i Innstillinger på iPhonen.</p>
 
+    <h2>Google Play Spill (Android)</h2>
+    <p>Har du Google Play Spill, logger spillet deg inn og sender poengsummen din fra den ukentlige Pizza-off til ledertavla. Andre spillere kan se Play Spill-profilnavnet og poengsummen din, avhengig av profilinnstillingene dine. Googles komponent samler også inn spilleridentiteten din (som spillernavn og avatar), bruksstatistikk og diagnostikk, som Google bruker til å drive og forbedre tjenesten. Dataene krypteres under overføring og behandles etter <a href="https://policies.google.com/privacy?hl=no">Googles personvernregler</a>. Vi får ikke opplysninger om Google-kontoen din. Spillet virker uten Play Spill, og du kan administrere eller slette spilldataene dine i profilinnstillingene i Play Spill.</p>
+
     <h2>Kjøp i appen</h2>
     <p>Trøfler, startpakken, Postkortpasset og abonnementet La Famiglia kjøpes gjennom App Store og behandles av Apple. Vi får aldri navn, betalingsinformasjon eller Apple-ID. Spillet får bare vite hvilke kjøp som er aktive. Abonnementer administreres og avsluttes i innstillingene for Apple-ID-en din.</p>
+    <p>På Android gjøres de samme kjøpene gjennom Google Play og behandles av Google; vi ser aldri betalingsinformasjon eller Google-kontoen din. Abonnementer administreres og avsluttes i Google Play under Betalinger og abonnementer.</p>
 
     <h2>Barn</h2>
     <p>Spillet er ikke laget for små barn. Vi samler ikke inn personopplysninger fra noen, heller ikke fra barn.</p>
 
     <h2>Dine rettigheter</h2>
-    <p>Vi har ingen personopplysninger om deg, så det finnes ingenting å gi innsyn i, rette eller slette. Har du spørsmål, ta kontakt. Du kan også klage til <a href="https://www.datatilsynet.no/">Datatilsynet</a>.</p>
+    <p>Vi har ingen personopplysninger om deg, så det finnes ingenting å gi innsyn i, rette eller slette. Data hos Game Center eller Google Play Spill administreres via Apple eller Google. Har du spørsmål, ta kontakt. Du kan også klage til <a href="https://www.datatilsynet.no/">Datatilsynet</a>.</p>
 
     <h2>Endringer</h2>
     <p>Endrer spillet seg på en måte som påvirker personvernet, oppdaterer vi denne siden og datoen over før oppdateringen kommer ut.</p>'''),
