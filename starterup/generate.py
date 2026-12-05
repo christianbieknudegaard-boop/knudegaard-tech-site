@@ -18,8 +18,8 @@ T = {
     desc='Take over Nonna’s rusty food truck and her 120-year-old talking sourdough starter. Grow, bake and serve your way to a pizzeria chain. For iPhone, iPad and Android. No ads, no tracking.',
     h1a='Grow it. Bake it.', h1b='Beat Padre.',
     lead='Nonna has gone round the world and left you her rusty food truck – and Madre, a 120-year-old sourdough starter with opinions. Build a pizzeria chain and win the family feud on taste.',
-    cta='Coming soon to the App Store and Google Play',
-    note='Free to play · iPhone, iPad and Android · No ads · The game is in English',
+    cta='Get it on Google Play',
+    note='Out now on Android · iPhone and iPad coming soon · Free to play · No ads · The game is in English',
     promises=[('No ads', 'Not between orders, not for rewards, not anywhere.'),
               ('No tracking', 'No accounts, no analytics, no data collected by us.'),
               ('Play at your pace', 'Ovens, gardens and animals keep working while you are away.'),
@@ -61,8 +61,8 @@ T = {
     desc='Ta over Nonnas rustne matvogn og den 120 år gamle surdeigsstarteren hennes som snakker. Dyrk, bak og server deg fram til en pizzakjede. For iPhone, iPad og Android. Ingen reklame, ingen sporing.',
     h1a='Dyrk. Bak.', h1b='Slå Padre.',
     lead='Nonna har reist jorda rundt og latt deg ta over den rustne matvogna hennes – og Madre, en 120 år gammel surdeigsstarter med meninger om alt. Bygg en pizzakjede og vinn familiefeiden på smak.',
-    cta='Kommer snart i App Store og Google Play',
-    note='Gratis å spille · iPhone, iPad og Android · Ingen reklame · Spillet er på engelsk',
+    cta='Last ned på Google Play',
+    note='Ute nå på Android · iPhone og iPad kommer snart · Gratis å spille · Ingen reklame · Spillet er på engelsk',
     promises=[('Ingen reklame', 'Ikke mellom bestillingene, ikke for belønninger, ingen steder.'),
               ('Ingen sporing', 'Ingen kontoer, ingen analyse, ingen data samlet inn av oss.'),
               ('Spill i ditt tempo', 'Ovner, hage og dyr jobber videre mens du er borte.'),
@@ -261,7 +261,7 @@ def index(t):
     </div>
     <h1>{t['h1a']} <span class="grad">{t['h1b']}</span></h1>
     <p class="lead">{t['lead']}</p>
-    <span class="cta soon">{t['cta']}</span>
+    <a class="cta" href="https://play.google.com/store/apps/details?id=no.knudegaard.doughempire">{t['cta']}</a>
     <p class="note">{t['note']}</p>
   </header>
 
