@@ -13,10 +13,11 @@ T={
  sk='Skann dokumenter, få dem lest høyt og lytt mens du gjør noe annet.', lt='Rydd bildebiblioteket raskt: duplikater, skjermbilder og store videoer.', wa='Ordspill der du bygger en bro av ord tvers over brettet. På norsk og engelsk.',
  jk='Bygg en skraphaug av papp og teip, plyndre naboene og vinn kortdueller mot ekte spillere. Ingen reklame, ingen betal-for-å-vinne.',
  orb='Én fjernkontroll for alle TV-er: Samsung, LG, Google TV, Sony, Roku, Apple TV og flere. Uten abonnement og uten reklame.',
+ su='Bygg en pizzakjede med Madre, en gretten surdeig på 120 år. Dyrk, bak og server, og slå tvillingen Padre i pizzakrigen. Ingen reklame.',
  oh='Du er fisken. Svøm opp fra korallrevet, unngå kroker og garn, og samle 24 fisker, de fleste med sin egen kraft.',
  live='I App Store', soon='Kommer snart', visit='Besøk nettsiden →',
  ios='iPhone og iPad', android='Android', st_live='I App Store', st_play='På Google Play', ttname='Rampenissen', st_test='I testing', st_later='Kommer senere',
- ios_sum='Skanlio, Lumtidy, Wordarc og Rampenissen ligger i App Store. Off the Hook, Junk Kings og Orbit kommer snart.', android_sum='Skanlio, Lumtidy, Wordarc og Off the Hook ligger på Google Play. De andre appene er sendt til Google og kommer snart.',
+ ios_sum='Skanlio, Lumtidy, Wordarc og Rampenissen ligger i App Store. Off the Hook, Junk Kings, Orbit og Starter Up kommer snart.', android_sum='Skanlio, Lumtidy, Wordarc og Off the Hook ligger på Google Play. De andre appene er sendt til Google og kommer snart.',
  company='Om selskapet', colead='Knudegaard Apps er et norsk enkeltpersonforetak som utvikler og gir ut sine egne apper.', nav=('Apper','Om oss','Kontakt'), tagline='Små, gjennomtenkte apper uten reklame. Laget i Lillesand.', fapps='Apper', fco='Selskap', orgl='Org.nr.', sec_apps='Apper', sec_co='Selskapet',
  f=[('Foretak','Knudegaard Apps'),('Bransje','Applikasjonsutvikling'),('Adresse','Eineråsen 21D, 4790 Lillesand, Norge'),('Org.nr.','938 917 523'),('Etablert','2026'),('Plattformer','iPhone, iPad og Android')],
  h='Kontakt oss', clead='Spørsmål om en app, samarbeid eller noe annet? Skriv til oss, så svarer vi så fort vi kan.',
@@ -34,10 +35,11 @@ T={
  sk='Scan documents, have them read aloud and listen while you do something else.', lt='Tidy your photo library fast: duplicates, screenshots and large videos.', wa='A word game where you build a bridge of words across the board. In English and Norwegian.',
  jk='Build a junkyard out of cardboard and duct tape, raid the neighbours and win card duels against real players. No ads, no pay-to-win.',
  orb='One remote for every TV: Samsung, LG, Google TV, Sony, Roku, Apple TV and more. No subscription and no ads.',
+ su='Build a pizzeria chain with Madre, a grumpy 120-year-old sourdough starter. Grow, bake and serve, and beat her twin Padre in the pizza feud. No ads.',
  oh='You’re the fish. Swim up from the reef, dodge hooks and nets, and collect 24 fish, most with a power of their own.',
  live='On the App Store', soon='Coming soon', visit='Visit the website →',
  ios='iPhone and iPad', android='Android', st_live='On the App Store', st_play='On Google Play', ttname='Tiptoe Tufs', st_test='In testing', st_later='Coming later',
- ios_sum='Skanlio, Lumtidy, Wordarc and Tiptoe Tufs are on the App Store. Off the Hook, Junk Kings and Orbit are coming soon.', android_sum='Skanlio, Lumtidy, Wordarc and Off the Hook are on Google Play. The other apps have been submitted to Google and are coming soon.',
+ ios_sum='Skanlio, Lumtidy, Wordarc and Tiptoe Tufs are on the App Store. Off the Hook, Junk Kings, Orbit and Starter Up are coming soon.', android_sum='Skanlio, Lumtidy, Wordarc and Off the Hook are on Google Play. The other apps have been submitted to Google and are coming soon.',
  company='Company details', colead='Knudegaard Apps is a Norwegian sole proprietorship that builds and publishes its own apps.', nav=('Apps','About','Contact'), tagline='Small, thoughtful apps with no ads. Made in Lillesand, Norway.', fapps='Apps', fco='Company', orgl='Org. no.', sec_apps='Apps', sec_co='Company',
  f=[('Company','Knudegaard Apps'),('Industry','Application development'),('Address','Eineråsen 21D, 4790 Lillesand, Norway'),('Org. no.','938 917 523'),('Founded','2026'),('Platforms','iPhone, iPad and Android')],
  h='Contact us', clead='Questions about an app, a partnership or anything else? Write to us and we’ll get back to you as soon as we can.',
@@ -100,7 +102,7 @@ def footer(t, p, home, other, priv):
     return f'''<footer class="site"><div class="wrap">
   <div class="fgrid">
     <div class="fbrand"><a class="brand" href="{h}"><img class="mark" src="{p}assets/logo.svg" alt="" width="36" height="36">Knudegaard Apps</a><p>{t['tagline']}</p></div>
-    <div><h4>{t['fapps']}</h4><a href="https://skanlio.app/">Skanlio</a><a href="https://lumtidy.app/">Lumtidy</a><a href="https://wordarc.app/">Wordarc</a><a href="{p}offthehook/">Off the Hook</a><a href="{p}tiptoetufs/">{t['ttname']}</a><a href="{p}junkkings/">Junk Kings</a><a href="{p}orbit/{'nb/' if t['lang']=='nb' else ''}">Orbit</a></div>
+    <div><h4>{t['fapps']}</h4><a href="https://skanlio.app/">Skanlio</a><a href="https://lumtidy.app/">Lumtidy</a><a href="https://wordarc.app/">Wordarc</a><a href="{p}offthehook/">Off the Hook</a><a href="{p}tiptoetufs/">{t['ttname']}</a><a href="{p}junkkings/">Junk Kings</a><a href="{p}orbit/{'nb/' if t['lang']=='nb' else ''}">Orbit</a><a href="{p}starterup/{'nb/' if t['lang']=='nb' else ''}">Starter Up</a></div>
     <div><h4>{t['fco']}</h4><a href="{a}#kontakt">{t['nav'][2]}</a><a href="{priv}">{t['privacy']}</a><a href="{other}">{t['otherlabel']}</a></div>
   </div>
   <div class="fbottom"><span>© 2026 Knudegaard Apps</span><span>{t['orgl']} 938 917 523 · Eineråsen 21D, 4790 Lillesand</span></div>
@@ -163,6 +165,7 @@ for k,t in T.items():
     {card('tiptoetufs','tiptoetufs',t['ttname'],t['tt'],p+'tiptoetufs/','live','soon','6840378287')}
     {card('junkkings','junkkings','Junk Kings',t['jk'],p+'junkkings/','soon',None)}
     {card('orbit','orbit','Orbit',t['orb'],p+'orbit/'+('nb/' if t['lang']=='nb' else ''),'soon',None)}
+    {card('starterup','starterup','Starter Up',t['su'],p+'starterup/'+('nb/' if t['lang']=='nb' else ''),'soon',None)}
   </div>
 
   <div class="twocol">
