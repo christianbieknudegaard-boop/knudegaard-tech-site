@@ -163,7 +163,7 @@ for k,t in T.items():
     {card('wordarc','wordarc','Wordarc',t['wa'],'https://wordarc.app/','live','live','6838085353','com.wordarc.app')}
     {card('offthehook','offthehook','Off the Hook',t['oh'],p+'offthehook/','soon','live',None,'com.offthehook.game')}
     {card('tiptoetufs','tiptoetufs',t['ttname'],t['tt'],p+'tiptoetufs/','live','soon','6840378287')}
-    {card('junkkings','junkkings','Junk Kings',t['jk'],p+'junkkings/','soon',None)}
+    {card('junkkings','junkkings','Junk Kings',t['jk'],p+'junkkings/','soon','soon')}
     {card('orbit','orbit','Orbit',t['orb'],p+'orbit/'+('nb/' if t['lang']=='nb' else ''),'soon',None)}
     {card('starterup','starterup','Starter Up',t['su'],p+'starterup/'+('nb/' if t['lang']=='nb' else ''),'soon','soon')}
   </div>
