@@ -88,7 +88,8 @@ h1, .lead { text-shadow: 0 2px 18px rgba(10, 5, 30, .65); }
 .cta { display: inline-flex; align-items: center; gap: 10px; margin-top: 30px; padding: 14px 24px; border-radius: 999px; background: var(--btn); color: #fff; font-weight: 650; box-shadow: 0 12px 34px rgba(224, 57, 62, 0.45); }
 .cta:hover { text-decoration: none; filter: brightness(1.06); }
 .cta.soon { cursor: default; }
-.ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 18px; margin-top: 30px; }
+.ctas .cta { margin-top: 0; }
 .note { margin-top: 12px; font-size: 14px; color: var(--muted); }
 
 /* Cards */

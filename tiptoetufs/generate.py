@@ -4,7 +4,7 @@ import os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 BASE = 'https://knudegaard.no/tiptoetufs/'
-CSSV = '4'  # bump when style.css changes
+CSSV = '5'  # bump when style.css changes
 UPDATED = {'en': '28 November 2026', 'nb': '28. november 2026'}
 CONTACT = {'en': 'https://knudegaard.no/en/?app=tiptoetufs#kontakt', 'nb': 'https://knudegaard.no/?app=tiptoetufs#kontakt'}
 
