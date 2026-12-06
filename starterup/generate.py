@@ -4,7 +4,7 @@ import os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 BASE = 'https://knudegaard.no/starterup/'
-CSSV = '1'  # bump when style.css changes
+CSSV = '2'  # bump when style.css changes
 UPDATED = {'en': '5 December 2026', 'nb': '5. desember 2026'}
 CONTACT = {'en': 'https://knudegaard.no/en/?app=starterup#kontakt', 'nb': 'https://knudegaard.no/?app=starterup#kontakt'}
 
@@ -18,8 +18,8 @@ T = {
     desc='Take over Nonna’s rusty food truck and her 120-year-old talking sourdough starter. Grow, bake and serve your way to a pizzeria chain. For iPhone, iPad and Android. No ads, no tracking.',
     h1a='Grow it. Bake it.', h1b='Beat Padre.',
     lead='Nonna has gone round the world and left you her rusty food truck – and Madre, a 120-year-old sourdough starter with opinions. Build a pizzeria chain and win the family feud on taste.',
-    cta='Get it on Google Play',
-    note='Out now on Android · iPhone and iPad coming soon · Free to play · No ads · The game is in English',
+    cta='Download on the App Store', cta_play='Get it on Google Play',
+    note='Out now for iPhone, iPad and Android · Free to play · No ads · The game is in English',
     promises=[('No ads', 'Not between orders, not for rewards, not anywhere.'),
               ('No tracking', 'No accounts, no analytics, no data collected by us.'),
               ('Play at your pace', 'Ovens, gardens and animals keep working while you are away.'),
@@ -61,8 +61,8 @@ T = {
     desc='Ta over Nonnas rustne matvogn og den 120 år gamle surdeigsstarteren hennes som snakker. Dyrk, bak og server deg fram til en pizzakjede. For iPhone, iPad og Android. Ingen reklame, ingen sporing.',
     h1a='Dyrk. Bak.', h1b='Slå Padre.',
     lead='Nonna har reist jorda rundt og latt deg ta over den rustne matvogna hennes – og Madre, en 120 år gammel surdeigsstarter med meninger om alt. Bygg en pizzakjede og vinn familiefeiden på smak.',
-    cta='Last ned på Google Play',
-    note='Ute nå på Android · iPhone og iPad kommer snart · Gratis å spille · Ingen reklame · Spillet er på engelsk',
+    cta='Last ned i App Store', cta_play='Last ned på Google Play',
+    note='Ute nå for iPhone, iPad og Android · Gratis å spille · Ingen reklame · Spillet er på engelsk',
     promises=[('Ingen reklame', 'Ikke mellom bestillingene, ikke for belønninger, ingen steder.'),
               ('Ingen sporing', 'Ingen kontoer, ingen analyse, ingen data samlet inn av oss.'),
               ('Spill i ditt tempo', 'Ovner, hage og dyr jobber videre mens du er borte.'),
@@ -187,6 +187,7 @@ def head(t, title, desc, page):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#1c0f0a">
+<meta name="apple-itunes-app" content="app-id=6842380526">
 <link rel="canonical" href="{url(lang, page)}">
 <link rel="alternate" hreflang="en" href="{url('en', page)}">
 <link rel="alternate" hreflang="nb" href="{url('nb', page)}">
@@ -261,7 +262,7 @@ def index(t):
     </div>
     <h1>{t['h1a']} <span class="grad">{t['h1b']}</span></h1>
     <p class="lead">{t['lead']}</p>
-    <a class="cta" href="https://play.google.com/store/apps/details?id=no.knudegaard.doughempire">{t['cta']}</a>
+    <div class="ctas"><a class="cta" href="https://apps.apple.com/app/id6842380526">{t['cta']}</a><a class="cta" href="https://play.google.com/store/apps/details?id=no.knudegaard.doughempire">{t['cta_play']}</a></div>
     <p class="note">{t['note']}</p>
   </header>
 

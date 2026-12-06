@@ -165,7 +165,7 @@ for k,t in T.items():
     {card('tiptoetufs','tiptoetufs',t['ttname'],t['tt'],p+'tiptoetufs/','live','live','6840378287','no.knudegaard.rampenissen')}
     {card('junkkings','junkkings','Junk Kings',t['jk'],p+'junkkings/','soon','soon')}
     {card('orbit','orbit','Orbit',t['orb'],p+'orbit/'+('nb/' if t['lang']=='nb' else ''),'soon',None)}
-    {card('starterup','starterup','Doughnasty',t['su'],p+'starterup/'+('nb/' if t['lang']=='nb' else ''),'soon','live',None,'no.knudegaard.doughempire')}
+    {card('starterup','starterup','Doughnasty',t['su'],p+'starterup/'+('nb/' if t['lang']=='nb' else ''),'live','live','6842380526','no.knudegaard.doughempire')}
   </div>
 
   <div class="twocol">
