@@ -17,7 +17,7 @@ T={
  oh='Du er fisken. Svøm opp fra korallrevet, unngå kroker og garn, og samle 24 fisker, de fleste med sin egen kraft.',
  live='I App Store', soon='Kommer snart', visit='Besøk nettsiden →',
  ios='iPhone og iPad', android='Android', st_live='I App Store', st_play='På Google Play', ttname='Rampenissen', st_test='I testing', st_later='Kommer senere',
- ios_sum='Skanlio, Lumtidy, Wordarc og Rampenissen ligger i App Store. Off the Hook, Junk Kings, Orbit og Starter Up kommer snart.', android_sum='Skanlio, Lumtidy, Wordarc, Off the Hook, Starter Up og Rampenissen ligger på Google Play. De andre appene er sendt til Google og kommer snart.',
+ ios_sum='Skanlio, Lumtidy, Wordarc og Rampenissen ligger i App Store. Off the Hook, Junk Kings, Orbit og Doughnasty kommer snart.', android_sum='Skanlio, Lumtidy, Wordarc, Off the Hook, Doughnasty og Rampenissen ligger på Google Play. De andre appene er sendt til Google og kommer snart.',
  company='Om selskapet', colead='Knudegaard Apps er et norsk enkeltpersonforetak som utvikler og gir ut sine egne apper.', nav=('Apper','Om oss','Kontakt'), tagline='Små, gjennomtenkte apper uten reklame. Laget i Lillesand.', fapps='Apper', fco='Selskap', orgl='Org.nr.', sec_apps='Apper', sec_co='Selskapet',
  f=[('Foretak','Knudegaard Apps'),('Bransje','Applikasjonsutvikling'),('Adresse','Eineråsen 21D, 4790 Lillesand, Norge'),('Org.nr.','938 917 523'),('Etablert','2026'),('Plattformer','iPhone, iPad og Android')],
  h='Kontakt oss', clead='Spørsmål om en app, samarbeid eller noe annet? Skriv til oss, så svarer vi så fort vi kan.',
@@ -39,7 +39,7 @@ T={
  oh='You’re the fish. Swim up from the reef, dodge hooks and nets, and collect 24 fish, most with a power of their own.',
  live='On the App Store', soon='Coming soon', visit='Visit the website →',
  ios='iPhone and iPad', android='Android', st_live='On the App Store', st_play='On Google Play', ttname='Tiptoe Tufs', st_test='In testing', st_later='Coming later',
- ios_sum='Skanlio, Lumtidy, Wordarc and Tiptoe Tufs are on the App Store. Off the Hook, Junk Kings, Orbit and Starter Up are coming soon.', android_sum='Skanlio, Lumtidy, Wordarc, Off the Hook, Starter Up and Tiptoe Tufs are on Google Play. The other apps have been submitted to Google and are coming soon.',
+ ios_sum='Skanlio, Lumtidy, Wordarc and Tiptoe Tufs are on the App Store. Off the Hook, Junk Kings, Orbit and Doughnasty are coming soon.', android_sum='Skanlio, Lumtidy, Wordarc, Off the Hook, Doughnasty and Tiptoe Tufs are on Google Play. The other apps have been submitted to Google and are coming soon.',
  company='Company details', colead='Knudegaard Apps is a Norwegian sole proprietorship that builds and publishes its own apps.', nav=('Apps','About','Contact'), tagline='Small, thoughtful apps with no ads. Made in Lillesand, Norway.', fapps='Apps', fco='Company', orgl='Org. no.', sec_apps='Apps', sec_co='Company',
  f=[('Company','Knudegaard Apps'),('Industry','Application development'),('Address','Eineråsen 21D, 4790 Lillesand, Norway'),('Org. no.','938 917 523'),('Founded','2026'),('Platforms','iPhone, iPad and Android')],
  h='Contact us', clead='Questions about an app, a partnership or anything else? Write to us and we’ll get back to you as soon as we can.',
@@ -55,7 +55,7 @@ def svg(k): return f'<svg viewBox="0 0 24 24" width="22" height="22" fill="none"
 SITE='https://knudegaard.no'
 CSSV='15'
 # Valgene i kontaktskjemaet: ?app=<nøkkel> i lenken forhåndsvelger appen
-APPS=[('skanlio','Skanlio'),('lumtidy','Lumtidy'),('wordarc','Wordarc'),('offthehook','Off the Hook'),('tiptoetufs','Tiptoe Tufs'),('junkkings','Junk Kings'),('orbit','Orbit'),('starterup','Starter Up')]
+APPS=[('skanlio','Skanlio'),('lumtidy','Lumtidy'),('wordarc','Wordarc'),('offthehook','Off the Hook'),('tiptoetufs','Tiptoe Tufs'),('junkkings','Junk Kings'),('orbit','Orbit'),('starterup','Doughnasty')]
 THEME_INIT="<script>try{var m=localStorage.getItem('theme');if(m)document.documentElement.dataset.theme=m}catch(e){}</script>"
 MOON='<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'
 SUN='<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>'
@@ -102,7 +102,7 @@ def footer(t, p, home, other, priv):
     return f'''<footer class="site"><div class="wrap">
   <div class="fgrid">
     <div class="fbrand"><a class="brand" href="{h}"><img class="mark" src="{p}assets/logo.svg" alt="" width="36" height="36">Knudegaard Apps</a><p>{t['tagline']}</p></div>
-    <div><h4>{t['fapps']}</h4><a href="https://skanlio.app/">Skanlio</a><a href="https://lumtidy.app/">Lumtidy</a><a href="https://wordarc.app/">Wordarc</a><a href="{p}offthehook/">Off the Hook</a><a href="{p}tiptoetufs/">{t['ttname']}</a><a href="{p}junkkings/">Junk Kings</a><a href="{p}orbit/{'nb/' if t['lang']=='nb' else ''}">Orbit</a><a href="{p}starterup/{'nb/' if t['lang']=='nb' else ''}">Starter Up</a></div>
+    <div><h4>{t['fapps']}</h4><a href="https://skanlio.app/">Skanlio</a><a href="https://lumtidy.app/">Lumtidy</a><a href="https://wordarc.app/">Wordarc</a><a href="{p}offthehook/">Off the Hook</a><a href="{p}tiptoetufs/">{t['ttname']}</a><a href="{p}junkkings/">Junk Kings</a><a href="{p}orbit/{'nb/' if t['lang']=='nb' else ''}">Orbit</a><a href="{p}starterup/{'nb/' if t['lang']=='nb' else ''}">Doughnasty</a></div>
     <div><h4>{t['fco']}</h4><a href="{a}#kontakt">{t['nav'][2]}</a><a href="{priv}">{t['privacy']}</a><a href="{other}">{t['otherlabel']}</a></div>
   </div>
   <div class="fbottom"><span>© 2026 Knudegaard Apps</span><span>{t['orgl']} 938 917 523 · Eineråsen 21D, 4790 Lillesand</span></div>
@@ -165,7 +165,7 @@ for k,t in T.items():
     {card('tiptoetufs','tiptoetufs',t['ttname'],t['tt'],p+'tiptoetufs/','live','live','6840378287','no.knudegaard.rampenissen')}
     {card('junkkings','junkkings','Junk Kings',t['jk'],p+'junkkings/','soon','soon')}
     {card('orbit','orbit','Orbit',t['orb'],p+'orbit/'+('nb/' if t['lang']=='nb' else ''),'soon',None)}
-    {card('starterup','starterup','Starter Up',t['su'],p+'starterup/'+('nb/' if t['lang']=='nb' else ''),'soon','live',None,'no.knudegaard.doughempire')}
+    {card('starterup','starterup','Doughnasty',t['su'],p+'starterup/'+('nb/' if t['lang']=='nb' else ''),'soon','live',None,'no.knudegaard.doughempire')}
   </div>
 
   <div class="twocol">

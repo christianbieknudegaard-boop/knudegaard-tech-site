@@ -1,4 +1,4 @@
-"""Builds the Starter Up pages (English at the root, Norwegian in nb/). Run: python3 generate.py
+"""Builds the Doughnasty pages (English at the root, Norwegian in nb/). Run: python3 generate.py
 The app links to /starterup/privacy.html from the shop; use /starterup/ as the support URL in App Store Connect."""
 import os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
@@ -10,11 +10,11 @@ CONTACT = {'en': 'https://knudegaard.no/en/?app=starterup#kontakt', 'nb': 'https
 
 T = {
 'en': dict(
-    lang='en', p='', locale='en_US', name='Starter Up',
+    lang='en', p='', locale='en_US', name='Doughnasty',
     pages={'index': 'index.html', 'privacy': 'privacy.html'},
     other_pages={'index': 'nb/', 'privacy': 'nb/personvern.html'},
     nav_home='Home', nav_play='How to play', nav_support='Support', nav_privacy='Privacy',
-    title='Starter Up – build a pizzeria empire with a grumpy sourdough',
+    title='Doughnasty – build a pizzeria empire with a grumpy sourdough',
     desc='Take over Nonna’s rusty food truck and her 120-year-old talking sourdough starter. Grow, bake and serve your way to a pizzeria chain. For iPhone, iPad and Android. No ads, no tracking.',
     h1a='Grow it. Bake it.', h1b='Beat Padre.',
     lead='Nonna has gone round the world and left you her rusty food truck – and Madre, a 120-year-old sourdough starter with opinions. Build a pizzeria chain and win the family feud on taste.',
@@ -39,7 +39,7 @@ T = {
            ('The harbour', 'Fill crates for the boats before they sail and get rare rewards back.'),
            ('Weekly Pizza-off', 'Beat Padre’s pizza of the week on Lorenzo Lustro’s TV show.'),
            ('Widget and Live Activity', 'See when the oven is done on the Home Screen and the Lock Screen.')],
-    shop_h='Free to play', shop_sub='Starter Up is free with no ads. Purchases are optional and only speed things up or look nice.',
+    shop_h='Free to play', shop_sub='Doughnasty is free with no ads. Purchases are optional and only speed things up or look nice.',
     free_h='Free', free_per='The whole game',
     free=['All recipes, machines, animals and the town', 'The story with Madre, Padre and Nonna', 'One free truffle every day', 'The free track of the monthly Postcard Pass'],
     paid_h='Optional purchases', paid_per='Through the App Store or Google Play',
@@ -53,11 +53,11 @@ T = {
     footer='A game from', company='Knudegaard Apps',
 ),
 'nb': dict(
-    lang='nb', p='../', locale='nb_NO', name='Starter Up',
+    lang='nb', p='../', locale='nb_NO', name='Doughnasty',
     pages={'index': 'index.html', 'privacy': 'personvern.html'},
     other_pages={'index': '../', 'privacy': '../privacy.html'},
     nav_home='Forsiden', nav_play='Slik spiller du', nav_support='Hjelp', nav_privacy='Personvern',
-    title='Starter Up – bygg en pizzakjede med en gretten surdeig',
+    title='Doughnasty – bygg en pizzakjede med en gretten surdeig',
     desc='Ta over Nonnas rustne matvogn og den 120 år gamle surdeigsstarteren hennes som snakker. Dyrk, bak og server deg fram til en pizzakjede. For iPhone, iPad og Android. Ingen reklame, ingen sporing.',
     h1a='Dyrk. Bak.', h1b='Slå Padre.',
     lead='Nonna har reist jorda rundt og latt deg ta over den rustne matvogna hennes – og Madre, en 120 år gammel surdeigsstarter med meninger om alt. Bygg en pizzakjede og vinn familiefeiden på smak.',
@@ -82,7 +82,7 @@ T = {
            ('Havna', 'Fyll kasser til båtene før de seiler, og få sjeldne belønninger tilbake.'),
            ('Ukentlig Pizza-off', 'Slå Padres ukespizza i TV-showet til Lorenzo Lustro.'),
            ('Widget og Live Activity', 'Se når ovnen er ferdig på Hjem-skjermen og låseskjermen.')],
-    shop_h='Gratis å spille', shop_sub='Starter Up er gratis og uten reklame. Kjøp er frivillige og gjør bare ting raskere eller finere.',
+    shop_h='Gratis å spille', shop_sub='Doughnasty er gratis og uten reklame. Kjøp er frivillige og gjør bare ting raskere eller finere.',
     free_h='Gratis', free_per='Hele spillet',
     free=['Alle oppskrifter, maskiner, dyr og hele byen', 'Historien med Madre, Padre og Nonna', 'Én gratis trøfle hver dag', 'Gratissporet i det månedlige Postkortpasset'],
     paid_h='Frivillige kjøp', paid_per='Gjennom App Store eller Google Play',
@@ -98,12 +98,12 @@ T = {
 }
 
 PRIVACY = {
-'en': ('Privacy Policy', 'Starter Up collects no personal data. No ads, no tracking, no analytics.', f'''    <h1>Privacy Policy</h1>
+'en': ('Privacy Policy', 'Doughnasty collects no personal data. No ads, no tracking, no analytics.', f'''    <h1>Privacy Policy</h1>
     <p class="meta">Last updated: {UPDATED['en']}</p>
-    <p class="summary"><strong>Short version:</strong> Starter Up collects no personal data. There are no ads, no tracking, no analytics and no accounts, and the game never sends anything to us. On Android, Google’s Play Games component collects some data for Google, described below.</p>
+    <p class="summary"><strong>Short version:</strong> Doughnasty collects no personal data. There are no ads, no tracking, no analytics and no accounts, and the game never sends anything to us. On Android, Google’s Play Games component collects some data for Google, described below.</p>
 
     <h2>Who we are</h2>
-    <p>Starter Up is a pizzeria game for iPhone and Android made by Knudegaard Apps (org. no. 938 917 523), Eineråsen 21D, 4790 Lillesand, Norway, which is responsible for this policy. Contact: <a href="{CONTACT['en']}">our contact form</a>.</p>
+    <p>Doughnasty is a pizzeria game for iPhone and Android made by Knudegaard Apps (org. no. 938 917 523), Eineråsen 21D, 4790 Lillesand, Norway, which is responsible for this policy. Contact: <a href="{CONTACT['en']}">our contact form</a>.</p>
 
     <h2>Data we collect</h2>
     <p>None. The game has no user accounts, no ads, no analytics and no third-party tracking or advertising tools, and it never sends data to us (we have no servers). What Google Play Games collects on Android is described below.</p>
@@ -133,12 +133,12 @@ PRIVACY = {
 
     <h2>Changes</h2>
     <p>If the game changes in a way that affects privacy, we will update this page and the date above before the update is released.</p>'''),
-'nb': ('Personvernerklæring', 'Starter Up samler ikke inn personopplysninger. Ingen reklame, ingen sporing, ingen analyse.', f'''    <h1>Personvernerklæring</h1>
+'nb': ('Personvernerklæring', 'Doughnasty samler ikke inn personopplysninger. Ingen reklame, ingen sporing, ingen analyse.', f'''    <h1>Personvernerklæring</h1>
     <p class="meta">Sist oppdatert: {UPDATED['nb']}</p>
-    <p class="summary"><strong>Kort fortalt:</strong> Starter Up samler ikke inn personopplysninger. Ingen reklame, ingen sporing, ingen analyse og ingen kontoer, og spillet sender aldri noe til oss. På Android samler Googles Play Spill-komponent inn noen data for Google, se under.</p>
+    <p class="summary"><strong>Kort fortalt:</strong> Doughnasty samler ikke inn personopplysninger. Ingen reklame, ingen sporing, ingen analyse og ingen kontoer, og spillet sender aldri noe til oss. På Android samler Googles Play Spill-komponent inn noen data for Google, se under.</p>
 
     <h2>Hvem vi er</h2>
-    <p>Starter Up er et pizzeriaspill for iPhone og Android laget av Knudegaard Apps (org.nr. 938 917 523), Eineråsen 21D, 4790 Lillesand, som er ansvarlig for denne erklæringen. Kontakt: <a href="{CONTACT['nb']}">kontaktskjemaet vårt</a>.</p>
+    <p>Doughnasty er et pizzeriaspill for iPhone og Android laget av Knudegaard Apps (org.nr. 938 917 523), Eineråsen 21D, 4790 Lillesand, som er ansvarlig for denne erklæringen. Kontakt: <a href="{CONTACT['nb']}">kontaktskjemaet vårt</a>.</p>
 
     <h2>Hva vi samler inn</h2>
     <p>Ingenting. Spillet har ingen brukerkontoer, ingen reklame, ingen analyseverktøy og ingen sporings- eller reklameverktøy fra andre, og det sender aldri data til oss (vi har ingen servere). Hva Google Play Spill samler inn på Android, står under.</p>
