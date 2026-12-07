@@ -100,7 +100,7 @@ PRIVACY = {
     <p class="summary"><strong>Short version:</strong> Swirlets collects no personal data. There are no ads, no tracking, no analytics and no accounts, and the game never sends anything to us.</p>
 
     <h2>Who we are</h2>
-    <p>Swirlets is a block puzzle game for iPhone made by Knudegaard Apps (org. no. 938 917 523), Eineråsen 21D, 4790 Lillesand, Norway, which is responsible for this policy. Contact: <a href="{CONTACT['en']}">our contact form</a>.</p>
+    <p>Swirlets is a block puzzle game for iPhone and Android made by Knudegaard Apps (org. no. 938 917 523), Eineråsen 21D, 4790 Lillesand, Norway, which is responsible for this policy. Contact: <a href="{CONTACT['en']}">our contact form</a>.</p>
 
     <h2>Data we collect</h2>
     <p>None. The game has no user accounts, no ads, no analytics and no third-party tracking or advertising tools, and it never sends data to us (we have no servers).</p>
@@ -116,6 +116,9 @@ PRIVACY = {
 
     <h2>In-app purchase</h2>
     <p>Swirlets Full is bought through the App Store and processed by Apple. We never receive your name, payment details or Apple ID. The game only learns whether the purchase is active.</p>
+
+    <h2>On Android</h2>
+    <p>The sections above describe the iPhone version. The Android version works the same way, with Google instead of Apple: your progress is saved on your own phone and may be included in Android’s automatic backup to your Google account, which Google handles and we cannot see. The home screen widget and the evening reminder (which needs the notification permission you can turn off in Android’s settings) are created on the phone. Swirlets Full is bought through Google Play and processed by Google; we never receive your name, payment details or Google account. Ratings use Google Play’s standard review prompt, and Share opens Android’s share sheet. The Android version has no Game Center and does not use Google Play Games.</p>
 
     <h2>Sharing and ratings</h2>
     <p>If you tap Share after a daily puzzle, the game opens the iPhone’s share sheet with a small text card, and you choose where it goes. The game may ask you to rate it using Apple’s standard rating prompt; your answer goes to Apple, not to us.</p>
@@ -133,7 +136,7 @@ PRIVACY = {
     <p class="summary"><strong>Kort fortalt:</strong> Swirlets samler ikke inn personopplysninger. Ingen reklame, ingen sporing, ingen analyse og ingen kontoer, og spillet sender aldri noe til oss.</p>
 
     <h2>Hvem vi er</h2>
-    <p>Swirlets er et blokkpuslespill for iPhone laget av Knudegaard Apps (org.nr. 938 917 523), Eineråsen 21D, 4790 Lillesand, som er ansvarlig for denne erklæringen. Kontakt: <a href="{CONTACT['nb']}">kontaktskjemaet vårt</a>.</p>
+    <p>Swirlets er et blokkpuslespill for iPhone og Android laget av Knudegaard Apps (org.nr. 938 917 523), Eineråsen 21D, 4790 Lillesand, som er ansvarlig for denne erklæringen. Kontakt: <a href="{CONTACT['nb']}">kontaktskjemaet vårt</a>.</p>
 
     <h2>Hva vi samler inn</h2>
     <p>Ingenting. Spillet har ingen brukerkontoer, ingen reklame, ingen analyseverktøy og ingen sporings- eller reklameverktøy fra andre, og det sender aldri data til oss (vi har ingen servere).</p>
@@ -149,6 +152,9 @@ PRIVACY = {
 
     <h2>Kjøp i appen</h2>
     <p>Swirlets Full kjøpes gjennom App Store og behandles av Apple. Vi får aldri navn, betalingsinformasjon eller Apple-ID. Spillet får bare vite om kjøpet er aktivt.</p>
+
+    <h2>På Android</h2>
+    <p>Avsnittene over beskriver iPhone-versjonen. Android-versjonen virker på samme måte, med Google i stedet for Apple: fremgangen lagres på din egen telefon og kan bli med i Androids automatiske sikkerhetskopi til Google-kontoen din, som Google håndterer og vi ikke kan se. Widgeten på startskjermen og kveldspåminnelsen (som krever varseltillatelse du kan slå av i Android-innstillingene) lages på telefonen. Swirlets Full kjøpes gjennom Google Play og behandles av Google; vi får aldri navn, betalingsinformasjon eller Google-konto. Vurderinger bruker Google Plays standard vurderingsboks, og Share åpner Androids delingsark. Android-versjonen har ikke Game Center og bruker ikke Google Play Games.</p>
 
     <h2>Deling og vurderinger</h2>
     <p>Trykker du Share etter et daglig puslespill, åpner spillet delingsarket på iPhonen med et lite tekstkort, og du velger selv hvor det skal. Spillet kan be deg vurdere det med Apples standard vurderingsboks; svaret går til Apple, ikke til oss.</p>
