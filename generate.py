@@ -168,7 +168,7 @@ for k,t in T.items():
     {card('junkkings','junkkings','Junk Kings',t['jk'],p+'junkkings/','soon','soon')}
     {card('orbit','orbit','Orbit',t['orb'],p+'orbit/'+('nb/' if t['lang']=='nb' else ''),'soon',None)}
     {card('starterup','starterup','Doughnasty',t['su'],p+'starterup/'+('nb/' if t['lang']=='nb' else ''),'live','live','6842380526','no.knudegaard.doughempire')}
-    {card('swirlets','swirlets','Swirlets',t['sw'],p+'swirlets/'+('nb/' if t['lang']=='nb' else ''),'soon',None)}
+    {card('swirlets','swirlets','Swirlets',t['sw'],p+'swirlets/'+('nb/' if t['lang']=='nb' else ''),'soon','soon')}
   </div>
 
   <div class="twocol">
