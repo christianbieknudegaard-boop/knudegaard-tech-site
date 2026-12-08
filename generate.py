@@ -220,8 +220,7 @@ document.querySelector('form.contact').addEventListener('submit', async (e) => {
     b.disabled = false; b.textContent = '{t['send']}';
   }}
 }});
-</script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "5b0ad98433724c7a843cec439ce22a63"}}'></script><!-- End Cloudflare Web Analytics --></body>
+</script></body>
 </html>
 '''
     open(t['file'],'w').write(html)
@@ -241,8 +240,7 @@ for k,f,other in [('nb','personvern.html','en/privacy.html'),('en','en/privacy.h
 {footer(t,p,home,other,t['privpath'])}
 <script>
 {COMMON_JS}
-</script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "5b0ad98433724c7a843cec439ce22a63"}}'></script><!-- End Cloudflare Web Analytics --></body>
+</script></body>
 </html>
 '''
     open(f,'w').write(html)
@@ -263,8 +261,7 @@ html=head(t,'/','Fant ikke siden – Knudegaard Apps','Siden du lette etter finn
 {footer(t,'/','/','/en/','/personvern.html')}
 <script>
 {COMMON_JS}
-</script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "5b0ad98433724c7a843cec439ce22a63"}}'></script><!-- End Cloudflare Web Analytics --></body>
+</script></body>
 </html>
 '''
 open('404.html','w').write(html)
