@@ -22,15 +22,6 @@ body {
   overflow-x: hidden;
   min-height: 100vh;
 }
-/* The piazza at dusk behind the hero */
-body::before {
-  content: "";
-  position: absolute; left: 0; right: 0; top: 0; height: 720px; z-index: -1;
-  background: url(assets/world.webp) center top / cover no-repeat;
-  opacity: .32;
-  -webkit-mask-image: linear-gradient(180deg, #000 50%, transparent);
-  mask-image: linear-gradient(180deg, #000 50%, transparent);
-}
 a { color: var(--brand); text-decoration: none; }
 a:hover { text-decoration: underline; }
 .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
