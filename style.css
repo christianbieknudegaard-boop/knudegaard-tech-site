@@ -120,6 +120,7 @@ h2 { font-size: 32px; letter-spacing: -0.03em; font-weight: 700; margin: 0 0 8px
 .app.tiptoetufs { --tint: 196, 52, 62; }
 .app.junkkings { --tint: 232, 130, 44; }
 .app.starterup { --tint: 214, 64, 44; }
+.app.bumper { --tint: 240, 180, 30; }
 /* Et oddetall kort: det siste får samme bredde som de andre, midtstilt */
 .apps > .app:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 8px); }
 @media (max-width: 860px) { .apps > .app:last-child:nth-child(odd) { width: 100%; } }

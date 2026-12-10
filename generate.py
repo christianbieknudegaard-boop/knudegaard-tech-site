@@ -14,11 +14,12 @@ T={
  jk='Bygg en skraphaug av papp og teip, plyndre naboene og vinn kortdueller mot ekte spillere. Ingen reklame, ingen betal-for-å-vinne.',
  orb='Én fjernkontroll for alle TV-er: Samsung, LG, Google TV, Sony, Roku, Apple TV og flere. Uten abonnement og uten reklame.',
  su='Bygg en pizzakjede med Madre, en gretten surdeig på 120 år. Dyrk, bak og server, og slå tvillingen Padre i pizzakrigen. Ingen reklame.',
+ bu='Rolig trening hjemme med Bumper, en pensjonert kollisjonsdukke. Korte tester, vann gjennom dagen og enkel mat, uten tall og press. Ingen reklame.',
  sw='Rolig blokkpuslespill med gelébrikker: legg, fjern rader og spinn brikkene. Eventyr gjennom mange verdener, dagens puslespill og søte skapninger. Ingen reklame.',
  oh='Du er fisken. Svøm opp fra korallrevet, unngå kroker og garn, og samle 24 fisker, de fleste med sin egen kraft.',
  live='I App Store', soon='Kommer snart', visit='Besøk nettsiden →',
  ios='iPhone og iPad', android='Android', st_live='I App Store', st_play='På Google Play', ttname='Rampenissen', st_test='I testing', st_later='Kommer senere',
- ios_sum='Skanlio, Lumtidy, Wordarc, Off the Hook, Doughnasty og Rampenissen ligger i App Store. Junk Kings, Orbit og Swirlets kommer snart.', android_sum='Skanlio, Lumtidy, Wordarc, Off the Hook, Doughnasty og Rampenissen ligger på Google Play. De andre appene er sendt til Google og kommer snart.',
+ ios_sum='Skanlio, Lumtidy, Wordarc, Off the Hook, Doughnasty, Rampenissen og Bumper ligger i App Store. Junk Kings, Orbit og Swirlets kommer snart.', android_sum='Skanlio, Lumtidy, Wordarc, Off the Hook, Doughnasty og Rampenissen ligger på Google Play. De andre appene er sendt til Google og kommer snart.',
  company='Om selskapet', colead='Knudegaard Apps er et norsk enkeltpersonforetak som utvikler og gir ut sine egne apper.', nav=('Apper','Om oss','Kontakt'), tagline='Små, gjennomtenkte apper uten reklame. Laget i Lillesand.', fapps='Apper', fco='Selskap', orgl='Org.nr.', sec_apps='Apper', sec_co='Selskapet',
  f=[('Foretak','Knudegaard Apps'),('Bransje','Applikasjonsutvikling'),('Adresse','Eineråsen 21D, 4790 Lillesand, Norge'),('Org.nr.','938 917 523'),('Etablert','2026'),('Plattformer','iPhone, iPad og Android')],
  h='Kontakt oss', clead='Spørsmål om en app, samarbeid eller noe annet? Skriv til oss, så svarer vi så fort vi kan.',
@@ -37,11 +38,12 @@ T={
  jk='Build a junkyard out of cardboard and duct tape, raid the neighbours and win card duels against real players. No ads, no pay-to-win.',
  orb='One remote for every TV: Samsung, LG, Google TV, Sony, Roku, Apple TV and more. No subscription and no ads.',
  su='Build a pizzeria chain with Madre, a grumpy 120-year-old sourdough starter. Grow, bake and serve, and beat her twin Padre in the pizza feud. No ads.',
+ bu='Calm workouts at home with Bumper, a retired crash test dummy. Short tests, water through the day and simple food, with no numbers and no pressure. No ads.',
  sw='A calm block puzzle with jelly pieces: place, clear lines and spin the blocks. Adventures across many worlds, a daily puzzle and cute critters. No ads.',
  oh='You’re the fish. Swim up from the reef, dodge hooks and nets, and collect 24 fish, most with a power of their own.',
  live='On the App Store', soon='Coming soon', visit='Visit the website →',
  ios='iPhone and iPad', android='Android', st_live='On the App Store', st_play='On Google Play', ttname='Tiptoe Tufs', st_test='In testing', st_later='Coming later',
- ios_sum='Skanlio, Lumtidy, Wordarc, Off the Hook, Doughnasty and Tiptoe Tufs are on the App Store. Junk Kings, Orbit and Swirlets are coming soon.', android_sum='Skanlio, Lumtidy, Wordarc, Off the Hook, Doughnasty and Tiptoe Tufs are on Google Play. The other apps have been submitted to Google and are coming soon.',
+ ios_sum='Skanlio, Lumtidy, Wordarc, Off the Hook, Doughnasty, Tiptoe Tufs and Bumper are on the App Store. Junk Kings, Orbit and Swirlets are coming soon.', android_sum='Skanlio, Lumtidy, Wordarc, Off the Hook, Doughnasty and Tiptoe Tufs are on Google Play. The other apps have been submitted to Google and are coming soon.',
  company='Company details', colead='Knudegaard Apps is a Norwegian sole proprietorship that builds and publishes its own apps.', nav=('Apps','About','Contact'), tagline='Small, thoughtful apps with no ads. Made in Lillesand, Norway.', fapps='Apps', fco='Company', orgl='Org. no.', sec_apps='Apps', sec_co='Company',
  f=[('Company','Knudegaard Apps'),('Industry','Application development'),('Address','Eineråsen 21D, 4790 Lillesand, Norway'),('Org. no.','938 917 523'),('Founded','2026'),('Platforms','iPhone, iPad and Android')],
  h='Contact us', clead='Questions about an app, a partnership or anything else? Write to us and we’ll get back to you as soon as we can.',
@@ -104,7 +106,7 @@ def footer(t, p, home, other, priv):
     return f'''<footer class="site"><div class="wrap">
   <div class="fgrid">
     <div class="fbrand"><a class="brand" href="{h}"><img class="mark" src="{p}assets/logo.svg" alt="" width="36" height="36">Knudegaard Apps</a><p>{t['tagline']}</p></div>
-    <div><h4>{t['fapps']}</h4><a href="https://skanlio.app/">Skanlio</a><a href="https://lumtidy.app/">Lumtidy</a><a href="https://wordarc.app/">Wordarc</a><a href="{p}offthehook/">Off the Hook</a><a href="{p}tiptoetufs/">{t['ttname']}</a><a href="{p}junkkings/">Junk Kings</a><a href="{p}orbit/{'nb/' if t['lang']=='nb' else ''}">Orbit</a><a href="{p}starterup/{'nb/' if t['lang']=='nb' else ''}">Doughnasty</a><a href="{p}swirlets/{'nb/' if t['lang']=='nb' else ''}">Swirlets</a></div>
+    <div><h4>{t['fapps']}</h4><a href="https://skanlio.app/">Skanlio</a><a href="https://lumtidy.app/">Lumtidy</a><a href="https://wordarc.app/">Wordarc</a><a href="{p}offthehook/">Off the Hook</a><a href="{p}tiptoetufs/">{t['ttname']}</a><a href="{p}junkkings/">Junk Kings</a><a href="{p}orbit/{'nb/' if t['lang']=='nb' else ''}">Orbit</a><a href="{p}starterup/{'nb/' if t['lang']=='nb' else ''}">Doughnasty</a><a href="{p}swirlets/{'nb/' if t['lang']=='nb' else ''}">Swirlets</a><a href="{p}bumper/{'nb/' if t['lang']=='nb' else ''}">Bumper</a></div>
     <div><h4>{t['fco']}</h4><a href="{a}#kontakt">{t['nav'][2]}</a><a href="{priv}">{t['privacy']}</a><a href="{other}">{t['otherlabel']}</a></div>
   </div>
   <div class="fbottom"><span>© 2026 Knudegaard Apps</span><span>{t['orgl']} 938 917 523 · Eineråsen 21D, 4790 Lillesand</span></div>
@@ -169,6 +171,7 @@ for k,t in T.items():
     {card('orbit','orbit','Orbit',t['orb'],p+'orbit/'+('nb/' if t['lang']=='nb' else ''),'soon',None)}
     {card('starterup','starterup','Doughnasty',t['su'],p+'starterup/'+('nb/' if t['lang']=='nb' else ''),'live','live','6842380526','no.knudegaard.doughempire')}
     {card('swirlets','swirlets','Swirlets',t['sw'],p+'swirlets/'+('nb/' if t['lang']=='nb' else ''),'soon','soon')}
+    {card('bumper','bumper','Bumper',t['bu'],p+'bumper/'+('nb/' if t['lang']=='nb' else ''),'live','test','6845032893')}
   </div>
 
   <div class="twocol">
@@ -269,7 +272,7 @@ open('404.html','w').write(html)
 # Sitemap og robots
 import datetime
 today=datetime.date.today().isoformat()
-urls=['/','/en/','/apps/','/offthehook/','/offthehook/nb/','/tiptoetufs/','/tiptoetufs/privacy.html','/tiptoetufs/nb/','/tiptoetufs/nb/personvern.html','/junkkings/','/junkkings/privacy.html','/junkkings/support.html','/junkkings/nb/','/junkkings/nb/personvern.html','/orbit/','/orbit/privacy.html','/orbit/support.html','/orbit/terms.html','/orbit/nb/','/orbit/nb/personvern.html','/orbit/nb/hjelp.html','/orbit/nb/vilkar.html','/starterup/','/starterup/privacy.html','/starterup/nb/','/starterup/nb/personvern.html','/swirlets/','/swirlets/privacy.html','/swirlets/nb/','/swirlets/nb/personvern.html','/bumper/privacy.html','/bumper/nb/personvern.html','/personvern.html','/en/privacy.html']
+urls=['/','/en/','/apps/','/offthehook/','/offthehook/nb/','/tiptoetufs/','/tiptoetufs/privacy.html','/tiptoetufs/nb/','/tiptoetufs/nb/personvern.html','/junkkings/','/junkkings/privacy.html','/junkkings/support.html','/junkkings/nb/','/junkkings/nb/personvern.html','/orbit/','/orbit/privacy.html','/orbit/support.html','/orbit/terms.html','/orbit/nb/','/orbit/nb/personvern.html','/orbit/nb/hjelp.html','/orbit/nb/vilkar.html','/starterup/','/starterup/privacy.html','/starterup/nb/','/starterup/nb/personvern.html','/swirlets/','/swirlets/privacy.html','/swirlets/nb/','/swirlets/nb/personvern.html','/bumper/','/bumper/nb/','/bumper/privacy.html','/bumper/nb/personvern.html','/personvern.html','/en/privacy.html']
 def alt(u):
     m={'/':ALTS,'/en/':ALTS,'/personvern.html':PRIV_ALTS,'/en/privacy.html':PRIV_ALTS}.get(u)
     return ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{x}"/>' for l,x in m) if m else ''

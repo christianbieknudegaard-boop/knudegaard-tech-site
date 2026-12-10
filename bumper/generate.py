@@ -9,7 +9,7 @@ T = {
   nav_support='Support', nav_priv='Privacy',
   h1a='Move a little.', h1b='Gently.',
   lead='Bumper is a retired crash test dummy who has taken up gentle exercise. Short tests at home, water that follows your day and simple food – without numbers, streaks or pressure.',
-  cta='Coming soon to the App Store', note='For iPhone and Apple Watch · Free with optional Premium · No ads',
+  cta='Download on the App Store', note='For iPhone and Apple Watch · Free with optional Premium · No ads',
   promises=[('No calories','No counting, no weighing, no scores.'),('No streaks to lose','Skip a day. Bumper just says hi.'),('No ads, no tracking','No account. Everything stays on your iPhone.'),('Made for beginners','Starts very gently, many moves with a chair.')],
   feats_h='What’s inside', feats_sub='Small things, every day.',
   feats=[('Daily test','A few easy moves at home. Bumper shows every move and adjusts the next test to how it felt.'),('Water that follows your day','A glass in the morning, at lunch, at dinner and in between – and a cheers from Bumper.'),('The plate','Tap veggies, protein and carbs after a meal. No calories, ever.'),('Bumper’s Kitchen','300 simple recipes, drawn instead of photographed. Cook along step by step.'),('Get outside','Walks, runs, bike rides and hikes on a map. Works with Apple Health.'),('Apple Watch and widgets','Water and today’s test on your wrist and Home Screen.')],
@@ -29,7 +29,7 @@ T = {
   nav_support='Hjelp', nav_priv='Personvern',
   h1a='Beveg deg litt.', h1b='Rolig.',
   lead='Bumper er en pensjonert kollisjonsdukke som har begynt med rolig trening. Korte tester hjemme, vann som følger dagen og enkel mat – uten tall, rekker eller press.',
-  cta='Kommer snart i App Store', note='For iPhone og Apple Watch · Gratis med valgfri Premium · Ingen reklame',
+  cta='Last ned i App Store', note='For iPhone og Apple Watch · Gratis med valgfri Premium · Ingen reklame',
   promises=[('Ingen kalorier','Ingen telling, ingen veiing, ingen poeng.'),('Ingen rekker å miste','Hopper du over en dag, sier Bumper bare hei.'),('Ingen reklame eller sporing','Ingen konto. Alt blir på iPhonen din.'),('Laget for nybegynnere','Starter veldig rolig, mange bevegelser med stol.')],
   feats_h='Dette får du', feats_sub='Små ting, hver dag.',
   feats=[('Dagens test','Noen enkle bevegelser hjemme. Bumper viser hver bevegelse og tilpasser neste test etter hvordan det kjentes.'),('Vann som følger dagen','Et glass om morgenen, til lunsj, til middag og innimellom – og en skål fra Bumper.'),('Tallerkenen','Trykk på grønt, protein og karbo etter et måltid. Aldri kalorier.'),('Bumpers kjøkken','300 enkle oppskrifter, tegnet i stedet for fotografert. Lag maten steg for steg.'),('Kom deg ut','Gåturer, løpeturer, sykkelturer og fjellturer på kart. Fungerer med Apple Helse.'),('Apple Watch og widgeter','Vann og dagens test på håndleddet og Hjem-skjermen.')],
@@ -85,7 +85,7 @@ def page(t):
     <img class="hero-icon" src="{p}assets/icon-256.png" alt="">
     <h1>{t['h1a']} <span class="grad">{t['h1b']}</span></h1>
     <p class="lead">{t['lead']}</p>
-    <div class="ctas"><span class="cta soon">{t['cta']}</span></div>
+    <div class="ctas"><a class="cta" href="https://apps.apple.com/app/id6845032893">{t['cta']}</a></div>
     <p class="note">{t['note']}</p>
   </header>
 
