@@ -19,7 +19,7 @@ T = {
     desc='Place jelly blocks, clear rows and columns, and spin your pieces when you are stuck. Adventure, daily puzzle and cute critters. For iPhone. No ads, no tracking.',
     h1a='Place. Clear.', h1b='Spin.',
     lead='A calm, cheerful block puzzle. Drop jelly blocks on the board, fill rows and columns, and when a piece won’t fit, give it a spin.',
-    cta='Coming soon to the App Store and Google Play',
+    cta='Download on the App Store', cta_play='Google Play: coming soon',
     note='For iPhone · Android coming soon · Free to play · No ads · The game is in English',
     promises=[('No ads', 'Not between rounds, not for rewards, not anywhere.'),
               ('No tracking', 'No accounts, no analytics, no data collected by us.'),
@@ -60,7 +60,7 @@ T = {
     desc='Legg gelé-blokker, fjern rader og kolonner, og spinn brikkene når du står fast. Eventyr, dagens puslespill og søte skapninger. For iPhone. Ingen reklame, ingen sporing.',
     h1a='Legg. Fjern.', h1b='Spinn.',
     lead='Et rolig og blidt blokkpuslespill. Legg gelé-blokker på brettet, fyll rader og kolonner, og når en brikke ikke passer, gir du den en spinn.',
-    cta='Kommer snart i App Store og Google Play',
+    cta='Last ned i App Store', cta_play='Google Play: kommer snart',
     note='For iPhone · Android kommer snart · Gratis å spille · Ingen reklame · Spillet er på engelsk',
     promises=[('Ingen reklame', 'Ikke mellom rundene, ikke for belønninger, ingen steder.'),
               ('Ingen sporing', 'Ingen kontoer, ingen analyse, ingen data samlet inn av oss.'),
@@ -183,6 +183,7 @@ def head(t, title, desc, page):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-itunes-app" content="app-id=6843801541">
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#160f2e">
@@ -255,7 +256,7 @@ def index(t):
     <img class="hero-icon" src="{p}assets/icon-256.png" alt="">
     <h1>{t['h1a']} <span class="grad">{t['h1b']}</span></h1>
     <p class="lead">{t['lead']}</p>
-    <div class="ctas"><span class="cta">{t['cta']}</span></div>
+    <div class="ctas"><a class="cta" href="https://apps.apple.com/app/id6843801541">{t['cta']}</a><span class="cta soon">{t['cta_play']}</span></div>
     <p class="note">{t['note']}</p>
   </header>
 

@@ -19,7 +19,7 @@ T={
  oh='Du er fisken. Svøm opp fra korallrevet, unngå kroker og garn, og samle 24 fisker, de fleste med sin egen kraft.',
  live='I App Store', soon='Kommer snart', visit='Besøk nettsiden →',
  ios='iPhone og iPad', android='Android', st_live='I App Store', st_play='På Google Play', ttname='Rampenissen', st_test='I testing', st_later='Kommer senere',
- ios_sum='Skanlio, Lumtidy, Wordarc, Off the Hook, Doughnasty, Rampenissen og Bumper ligger i App Store. Junk Kings, Orbit og Swirlets kommer snart.', android_sum='Skanlio, Lumtidy, Wordarc, Off the Hook, Doughnasty, Rampenissen og Junk Kings ligger på Google Play. De andre appene er sendt til Google og kommer snart.',
+ ios_sum='Skanlio, Lumtidy, Wordarc, Off the Hook, Doughnasty, Rampenissen, Bumper og Swirlets ligger i App Store. Junk Kings og Orbit kommer snart.', android_sum='Skanlio, Lumtidy, Wordarc, Off the Hook, Doughnasty, Rampenissen og Junk Kings ligger på Google Play. De andre appene er sendt til Google og kommer snart.',
  company='Om selskapet', colead='Knudegaard Apps er et norsk enkeltpersonforetak som utvikler og gir ut sine egne apper.', nav=('Apper','Om oss','Kontakt'), tagline='Små, gjennomtenkte apper uten reklame. Laget i Lillesand.', fapps='Apper', fco='Selskap', orgl='Org.nr.', sec_apps='Apper', sec_co='Selskapet',
  f=[('Foretak','Knudegaard Apps'),('Bransje','Applikasjonsutvikling'),('Adresse','Eineråsen 21D, 4790 Lillesand, Norge'),('Org.nr.','938 917 523'),('Etablert','2026'),('Plattformer','iPhone, iPad og Android')],
  h='Kontakt oss', clead='Spørsmål om en app, samarbeid eller noe annet? Skriv til oss, så svarer vi så fort vi kan.',
@@ -43,7 +43,7 @@ T={
  oh='You’re the fish. Swim up from the reef, dodge hooks and nets, and collect 24 fish, most with a power of their own.',
  live='On the App Store', soon='Coming soon', visit='Visit the website →',
  ios='iPhone and iPad', android='Android', st_live='On the App Store', st_play='On Google Play', ttname='Tiptoe Tufs', st_test='In testing', st_later='Coming later',
- ios_sum='Skanlio, Lumtidy, Wordarc, Off the Hook, Doughnasty, Tiptoe Tufs and Bumper are on the App Store. Junk Kings, Orbit and Swirlets are coming soon.', android_sum='Skanlio, Lumtidy, Wordarc, Off the Hook, Doughnasty, Tiptoe Tufs and Junk Kings are on Google Play. The other apps have been submitted to Google and are coming soon.',
+ ios_sum='Skanlio, Lumtidy, Wordarc, Off the Hook, Doughnasty, Tiptoe Tufs, Bumper and Swirlets are on the App Store. Junk Kings and Orbit are coming soon.', android_sum='Skanlio, Lumtidy, Wordarc, Off the Hook, Doughnasty, Tiptoe Tufs and Junk Kings are on Google Play. The other apps have been submitted to Google and are coming soon.',
  company='Company details', colead='Knudegaard Apps is a Norwegian sole proprietorship that builds and publishes its own apps.', nav=('Apps','About','Contact'), tagline='Small, thoughtful apps with no ads. Made in Lillesand, Norway.', fapps='Apps', fco='Company', orgl='Org. no.', sec_apps='Apps', sec_co='Company',
  f=[('Company','Knudegaard Apps'),('Industry','Application development'),('Address','Eineråsen 21D, 4790 Lillesand, Norway'),('Org. no.','938 917 523'),('Founded','2026'),('Platforms','iPhone, iPad and Android')],
  h='Contact us', clead='Questions about an app, a partnership or anything else? Write to us and we’ll get back to you as soon as we can.',
@@ -170,7 +170,7 @@ for k,t in T.items():
     {card('junkkings','junkkings','Junk Kings',t['jk'],p+'junkkings/','soon','live',None,'no.knudegaard.junkkings')}
     {card('orbit','orbit','Orbit',t['orb'],p+'orbit/'+('nb/' if t['lang']=='nb' else ''),'soon',None)}
     {card('starterup','starterup','Doughnasty',t['su'],p+'starterup/'+('nb/' if t['lang']=='nb' else ''),'live','live','6842380526','no.knudegaard.doughempire')}
-    {card('swirlets','swirlets','Swirlets',t['sw'],p+'swirlets/'+('nb/' if t['lang']=='nb' else ''),'soon','soon')}
+    {card('swirlets','swirlets','Swirlets',t['sw'],p+'swirlets/'+('nb/' if t['lang']=='nb' else ''),'live','soon','6843801541')}
     {card('bumper','bumper','Bumper',t['bu'],p+'bumper/'+('nb/' if t['lang']=='nb' else ''),'live','test','6845032893')}
   </div>
 
