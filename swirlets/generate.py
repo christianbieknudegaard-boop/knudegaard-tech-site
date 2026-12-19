@@ -19,8 +19,8 @@ T = {
     desc='Place jelly blocks, clear rows and columns, and spin your pieces when you are stuck. Adventure, daily puzzle and cute critters. For iPhone. No ads, no tracking.',
     h1a='Place. Clear.', h1b='Spin.',
     lead='A calm, cheerful block puzzle. Drop jelly blocks on the board, fill rows and columns, and when a piece won’t fit, give it a spin.',
-    cta='Download on the App Store', cta_play='Google Play: coming soon',
-    note='For iPhone · Android coming soon · Free to play · No ads · The game is in English',
+    cta='Download on the App Store', cta_play='Get it on Google Play',
+    note='For iPhone and Android · Free to play · No ads · The game is in English',
     promises=[('No ads', 'Not between rounds, not for rewards, not anywhere.'),
               ('No tracking', 'No accounts, no analytics, no data collected by us.'),
               ('Plays offline', 'No connection needed. Your game saves itself.'),
@@ -60,8 +60,8 @@ T = {
     desc='Legg gelé-blokker, fjern rader og kolonner, og spinn brikkene når du står fast. Eventyr, dagens puslespill og søte skapninger. For iPhone. Ingen reklame, ingen sporing.',
     h1a='Legg. Fjern.', h1b='Spinn.',
     lead='Et rolig og blidt blokkpuslespill. Legg gelé-blokker på brettet, fyll rader og kolonner, og når en brikke ikke passer, gir du den en spinn.',
-    cta='Last ned i App Store', cta_play='Google Play: kommer snart',
-    note='For iPhone · Android kommer snart · Gratis å spille · Ingen reklame · Spillet er på engelsk',
+    cta='Last ned i App Store', cta_play='Last ned på Google Play',
+    note='For iPhone og Android · Gratis å spille · Ingen reklame · Spillet er på engelsk',
     promises=[('Ingen reklame', 'Ikke mellom rundene, ikke for belønninger, ingen steder.'),
               ('Ingen sporing', 'Ingen kontoer, ingen analyse, ingen data samlet inn av oss.'),
               ('Spill uten nett', 'Trenger ikke nett. Spillet lagrer seg selv.'),
@@ -256,7 +256,7 @@ def index(t):
     <img class="hero-icon" src="{p}assets/icon-256.png" alt="">
     <h1>{t['h1a']} <span class="grad">{t['h1b']}</span></h1>
     <p class="lead">{t['lead']}</p>
-    <div class="ctas"><a class="cta" href="https://apps.apple.com/app/id6843801541">{t['cta']}</a><span class="cta soon">{t['cta_play']}</span></div>
+    <div class="ctas"><a class="cta" href="https://apps.apple.com/app/id6843801541">{t['cta']}</a><a class="cta" href="https://play.google.com/store/apps/details?id=no.knudegaard.swirlets">{t['cta_play']}</a></div>
     <p class="note">{t['note']}</p>
   </header>
 
