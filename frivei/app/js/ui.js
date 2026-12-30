@@ -1,6 +1,7 @@
 // Felles deler: elementer, tekst, knapper, bilder, film og sidene som ligger oppå hverandre.
 import { L, Lesing, Fremgang, Sprak, Bilder, Preg, media, finnes, Skiltform, Lengder, dunk } from './kjerne.js';
 import { Opplesing, nokkel } from './lyd.js';
+import { skjult } from './kobling.js';
 import { IKONER } from './ikoner.js';
 
 /** h('div.flate.rad', {onclick}, barn …). Tekst settes alltid som tekst, aldri som HTML. */
@@ -70,7 +71,7 @@ export const Rutenett = (...k) => h('div.rute' + (k.flat().filter(Boolean).lengt
 const film = (fil, a) => { const v = h('video', { playsinline: true, muted: true, preload: 'auto', 'disablepictureinpicture': true, tabindex: -1, ...a }); v.muted = true; v.src = media(fil); return v; };
 const spill = v => v.play().catch(() => {});
 /** Kaller f(synlig) når elementet kommer inn på eller går ut av skjermen, og når fanen skjules. */
-export function sett(e, f, del = .1) { let s = false; const io = new IntersectionObserver(x => { s = x.at(-1).isIntersecting; f(s && !document.hidden); }, { threshold: del }); io.observe(e); document.addEventListener('visibilitychange', function n() { if (!e.isConnected && !s) return document.removeEventListener('visibilitychange', n); f(s && !document.hidden); }); return e; }
+export function sett(e, f, del = .1) { let s = false; const io = new IntersectionObserver(x => { s = x.at(-1).isIntersecting; f(s && !skjult()); }, { threshold: del }); io.observe(e); const n = () => { if (!e.isConnected && !s) return ['visibilitychange', 'dekket'].forEach(x => document.removeEventListener(x, n)); f(s && !skjult()); }; ['visibilitychange', 'dekket'].forEach(x => document.addEventListener(x, n)); return e; }
 /** Et bilde som lever: en av filmene våre i løkke, eller en langsom bevegelse i bildet når det ikke finnes film. */
 export function Levende(bilde, id) {
   const e = h('div.levende', h('img', { src: media(Bilder.bilde(bilde)), alt: '' })); const fil = id && Bilder.film(id); if (!Lesing.bevegelse) return e; if (!fil || !finnes(fil)) { e.classList.add('naer'); return e; }

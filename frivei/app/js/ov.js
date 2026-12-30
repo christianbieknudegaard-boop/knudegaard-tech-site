@@ -1,6 +1,7 @@
 // Øving og hele prøver.
 import { L, Fremgang, Innhold, TEMA, temaFor, Tilgang, Garanti, bestatt, proveOppgaver, TID, bland, kort } from './kjerne.js';
 import { Opplesing } from './lyd.js';
+import { skjult } from './kobling.js';
 import { h, T, Tittel, trykk, Knapp, Tekstknapp, Lukk, Pilknapp, Flate, Rad, Kol, Pil, Strek, Ikonrute, ikon, Lytt, Stolpe, Veistolpe, Bildekort, Rutenett, Laererlinje, Resultathode, MediaVis, Toppside, Rulleside, Lenkekort, Nav, Spor, dunk } from './ui.js';
 import { Sporsmalside, Kildelinje, Leseknapp, Trinn, To } from './veien.js';
 import { apneBetaling, apneGaranti } from './start.js';
@@ -43,7 +44,7 @@ function Ovingsspiller(s, a) {
 function Prove(s, g) {
   let o = proveOppgaver(g), res = null, oversikt = false, forkastet = false; const topp = h('div'), rom = h('div.trinn'), klokke = T('', 'over', { v: 'halv', d: 1 });
   const lagre = () => { if (!res && !forkastet) Fremgang.endre(d => { d.provegang = g; }); }; const vis = () => { const x = Math.floor(g.igjen / 1000); klokke.textContent = `${Math.floor(x / 60)}:${String(x % 60).padStart(2, '0')}`; };
-  let sist = performance.now(), lagret = g.igjen; const ur = setInterval(() => { const na = performance.now(); if (!document.hidden && !res) g.igjen = Math.max(0, g.igjen - Math.min(na - sist, 1500)); sist = na; if (res || forkastet) return; vis(); if (g.igjen <= 0) ferdig(); else if (lagret - g.igjen > 10000) { lagret = g.igjen; lagre(); } }, 500); s.rydd.push(() => clearInterval(ur));
+  let sist = performance.now(), lagret = g.igjen; const ur = setInterval(() => { const na = performance.now(); if (!skjult() && !res) g.igjen = Math.max(0, g.igjen - Math.min(na - sist, 1500)); sist = na; if (res || forkastet) return; vis(); if (g.igjen <= 0) ferdig(); else if (lagret - g.igjen > 10000) { lagret = g.igjen; lagre(); } }, 500); s.rydd.push(() => clearInterval(ur));
   function ferdig() { if (res) return; Opplesing.stopp(); document.querySelector('dialog[open]')?.close(); let n = 0; for (const q of o) { const ok = g.svar[q.id] === 0; if (ok) n++; Fremgang.svar(q, ok); } res = { dato: Date.now(), riktige: n, antall: o.length, sekunder: Math.round((TID - g.igjen) / 1000), oppgaver: o.map(q => q.id), valg: o.map(q => g.svar[q.id] ?? -1) }; Fremgang.endre(d => { d.prover.push(res); d.provegang = null; }); dunk(bestatt(res)); tegn(); }
   const ny = () => { if (!Tilgang.full) return apneBetaling(); g = Fremgang.nyProve(); o = proveOppgaver(g); res = null; oversikt = false; lagret = g.igjen; lagre(); tegn(); };
   const lever = () => Spor(Object.keys(g.svar).length < o.length ? L('Du mangler svar på {} oppgaver.', o.length - Object.keys(g.svar).length) : L('Vil du levere?'), null, { t: L('Lever prøven'), h: ferdig }, { t: L('Se over først'), dempet: true });

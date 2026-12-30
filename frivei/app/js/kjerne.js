@@ -1,4 +1,5 @@
 // Regler, innhold og lagring. Samme regning som i appene (Kjerne.kt og Fremgang.kt). Ingen skjerm her.
+import { Kobling } from './kobling.js';
 export const DAG = 86400000;
 const lagret = (k, s) => { try { const v = localStorage.getItem('frivei.' + k); return v === null ? s : JSON.parse(v); } catch { return s; } };
 const lagre = (k, v) => { try { localStorage.setItem('frivei.' + k, JSON.stringify(v)); } catch { /* privat vindu: da huskes det bare til siden lukkes */ } };
@@ -41,8 +42,9 @@ export const TEMA = [['Fart og plassering', 10], ['Fører og andre trafikanter',
 export const temaFor = q => temaAv[q.kap];
 export async function lastInnhold() {
   const s = Sprak.en ? '_en' : '';
-  const [kurs, skilt, ekstra, intro, ui, uia, uin, liste, kilder, form] = await Promise.all([hentJson(`kurs${s}.json`), hentJson(`skilt${s}.json`), hentJson(`ekstra${s}.json`), hentJson(`intro${s}.json`),
-    Sprak.en ? hentJson('ui_en.json') : {}, Sprak.en ? hentJson('ui_en_android.json') : {}, Sprak.en ? hentJson('ui_en_nett.json') : {}, Object.keys(filer).length ? null : hentJson('filer.json'), Kilder ? null : hentJson('kilder.json'), Skiltform ? null : hentJson('skiltform.json')]);
+  const full = await Kobling.innhold([`kurs${s}.json`, 'filer.json', 'kilder.json']);      // kjøpt i appen, og koblet til telefonen
+  const [kurs, skilt, ekstra, intro, ui, uia, uin, liste, kilder, form] = await Promise.all([full ? full[0] : hentJson(`kurs${s}.json`), hentJson(`skilt${s}.json`), hentJson(`ekstra${s}.json`), hentJson(`intro${s}.json`),
+    Sprak.en ? hentJson('ui_en.json') : {}, Sprak.en ? hentJson('ui_en_android.json') : {}, Sprak.en ? hentJson('ui_en_nett.json') : {}, full ? full[1] : hentJson('filer.json'), full ? full[2] : hentJson('kilder.json'), Skiltform ? null : hentJson('skiltform.json')]);
   Sprak.ord = { ...ui, ...uia, ...uin };
   if (liste) { filer = liste.filer; Object.assign(Lydplan, liste.lyd); Lengder = liste.laererstart; Former = liste.former; }
   if (kilder) Kilder = kilder; if (form) Skiltform = form;
@@ -74,16 +76,17 @@ export const sammeDag = (a, b) => dagstart(a) === dagstart(b);
 export const uuid = () => crypto.randomUUID?.() ?? Array.from(crypto.getRandomValues(new Uint8Array(16)), x => x.toString(16).padStart(2, '0')).join('');
 
 // ---------- Fremgang. Samme form som i Android-appen, så den kan flyttes mellom dem senere.
-const TOM = () => ({ fullfort: [], husk: {}, prover: [], turer: [], steg: [], ferdighet: {}, startet: false, spill: {}, provebrukt: [], provedato: null, dagsmal: null, ovingsprover: [], paagaar: null, plasser: {}, provegang: null });
+const TOM = () => ({ fullfort: [], husk: {}, prover: [], turer: [], steg: [], ferdighet: {}, startet: false, spill: {}, provebrukt: [], provedato: null, dagsmal: null, ovingsprover: [], paagaar: null, plasser: {}, provegang: null, nullstilt: null });
 export const TID = 90 * 60000;
 export const bestatt = p => p.riktige * 45 >= 38 * p.antall;
-let jobb = 0;
+let jobb = 0, venter = false;      // venter: noe er endret, men ikke lagret ennå
 export const Fremgang = {
   d: { ...TOM(), ...lagret('fremgang', {}) },
-  endre(f) { f(this.d); clearTimeout(jobb); jobb = setTimeout(() => this.lagreNa(), 200); },
-  lagreNa() { clearTimeout(jobb); lagre('fremgang', this.d); },
+  endre(f) { f(this.d); venter = true; Kobling.endret(); clearTimeout(jobb); jobb = setTimeout(() => this.lagreNa(), 200); },
+  lagreNa(tving = false) { clearTimeout(jobb); if (venter || tving) lagre('fremgang', this.d); venter = false; },      // en fane som har ligget i bakgrunnen, skal ikke skrive over det en annen fane har gjort
+  klargjor() { venter ? this.lagreNa() : this.hentIgjen(); },
   hentIgjen() { this.d = { ...TOM(), ...lagret('fremgang', {}) }; },
-  slett() { this.d = { ...TOM(), startet: true }; this.lagreNa(); },
+  slett() { this.d = { ...TOM(), startet: true, nullstilt: Date.now() }; this.lagreNa(true); Kobling.endret(); },
   gjort: id => Fremgang.d.fullfort.includes(id),
   svar(q, riktig) { const g = this.d.husk[q.id] ?? [0, 0, 0, 0]; const b = riktig ? Math.min(g[0] + 1, 5) : 0; const h = [b, Date.now() + (riktig ? [0, 1, 3, 7, 16, 35][b] * DAG : 60000), g[2] + (riktig ? 1 : 0), g[3] + (riktig ? 0 : 1)]; this.endre(d => { d.husk[q.id] = h; }); },
   andel: k => k.leksjoner.length ? k.leksjoner.filter(l => Fremgang.gjort(l.id)).length / k.leksjoner.length : 0,
@@ -129,8 +132,8 @@ export const Plan = {
 /** Hvor mange prøver du har bestått, i alt og på rad. Garantien selv gis bare i appene til betalingen på nett er bestemt. */
 export const Garanti = { KRAV: 10, REKKE: 3, na: p => { const s = [...p].sort((a, b) => a.dato - b.dato); const b = s.filter(bestatt).length; const r = paRad(s); return { bestatt: b, paRad: r, ovd: b >= 10 && r >= 3 }; } };
 
-/** Tilgang. De to første kapitlene er gratis, som i appene. Betaling på nett er ikke satt opp ennå, så alt er åpent bare på maskinen her. `?gratis` viser gratisdelen. Utgaven som legges ut («nett.py ut»), har ikke det låste innholdet i filene. */
-export const Tilgang = { GRATIS: 2, get full() { return LOKAL && !Arg.has('gratis') && !Innhold.gratis; }, apent: k => Tilgang.full || k.nr < Tilgang.GRATIS, gratis: q => q.kap === 'skiltq' || Innhold.kapitler.slice(0, Tilgang.GRATIS).some(k => k.id === q.kap) };
+/** Tilgang. De to første kapitlene er gratis, som i appene. Resten åpnes når siden er koblet til en telefon der appen er kjøpt. Betaling på nett er ikke satt opp ennå. På maskinen her er alt åpent. `?gratis` viser gratisdelen. Utgaven som legges ut («nett.py ut»), har ikke det låste innholdet i filene. */
+export const Tilgang = { GRATIS: 2, get full() { return !Innhold.gratis && (Kobling.alt ? Kobling.tilgang : LOKAL && !Arg.has('gratis')); }, apent: k => Tilgang.full || k.nr < Tilgang.GRATIS, gratis: q => q.kap === 'skiltq' || Innhold.kapitler.slice(0, Tilgang.GRATIS).some(k => k.id === q.kap) };
 
 // ---------- Hvordan du liker å lese
 export const Lesing = {

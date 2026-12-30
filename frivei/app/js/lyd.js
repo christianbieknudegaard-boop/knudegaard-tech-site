@@ -1,4 +1,5 @@
 // Opplesingen: de samme opptakene som i appene, med markering av ordet som leses. Ett klipp hentes om gangen fra lydpakken.
+import { Kobling } from './kobling.js';
 import { Sprak, L, MEDIA, Lydplan, Lesing, locale } from './kjerne.js';
 const ogg = !!document.createElement('audio').canPlayType('audio/ogg; codecs="opus"');      // Safari før 18.4 kan ikke Ogg, men kan CAF. Lyden inni er den samme.
 const lager = new Map();       // nøkkel -> { url, ord }
@@ -7,7 +8,7 @@ async function bit(url, a, b) { const r = await fetch(url, { headers: { Range: `
 /** Hvor hvert klipp ligger. Oppsett: se verktoy/sky.py */
 async function pakke() {
   const n = `lyd_${Sprak.en ? 'en' : 'nb'}${ogg ? '' : '_caf'}`;
-  return apne[n] ??= (async () => { const r = await fetch(`data/${n}.indeks`); if (!r.ok) throw new Error(`lydindeks: ${r.status}`); const v = new DataView(await r.arrayBuffer()); return { v, antall: v.getUint32(4, true), pakker: Lydplan[ogg ? 'ogg' : 'caf'][Sprak.en ? 'en' : 'nb'] }; })().catch(e => { delete apne[n]; throw e; });
+  return apne[n] ??= (async () => { const r = await (Kobling.alt ? Kobling.fil(n + '.indeks') : fetch(`data/${n}.indeks`)); if (!r.ok) throw new Error(`lydindeks: ${r.status}`); const v = new DataView(await r.arrayBuffer()); return { v, antall: v.getUint32(4, true), pakker: Lydplan[ogg ? 'ogg' : 'caf'][Sprak.en ? 'en' : 'nb'] }; })().catch(e => { delete apne[n]; throw e; });
 }
 function finn(p, k) { const m = BigInt('0x' + k); let a = 0, z = p.antall; while (a < z) { const i = (a + z) >> 1; if (p.v.getBigUint64(8 + 24 * i) < m) a = i + 1; else z = i; } return a < p.antall && p.v.getBigUint64(8 + 24 * a) === m ? a : -1; }
 async function klipp(k) {
