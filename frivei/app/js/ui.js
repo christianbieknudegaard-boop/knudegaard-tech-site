@@ -126,6 +126,14 @@ export function Skilt3D(id) {
   c.addEventListener('pointerdown', e => { fra = [e.clientX, siste ?? 0]; c.setPointerCapture(e.pointerId); }); c.addEventListener('pointermove', e => { if (fra) { dratt = fra[1] + (e.clientX - fra[0]) * .012; tegn(); } }); c.addEventListener('pointerup', () => fra = null); c.addEventListener('pointercancel', () => fra = null); return c;
 }
 
+// ---------- Tegnes en side på nytt, skal den som bruker tastatur, bli stående på samme knapp.
+const kanFa = e => [...e.querySelectorAll('button,a[href],input,textarea,select,[tabindex="0"]')];
+/** Hvor er vi? Nummeret på knappen i hver av boksene rundt den. */
+function plassen(e) { const u = []; for (let b = e?.parentElement; b && b !== document.body && b.id !== 'lag' && b.id !== 'skall' && b.id !== 'rot'; b = b.parentElement) u.push([b, kanFa(b).indexOf(e)]); return u; }
+function tilbakeTil(p) { const x = p?.find(([b]) => b.isConnected); if (!x) return; const a = kanFa(x[0]); a[Math.min(Math.max(0, x[1]), a.length - 1)]?.focus({ preventScroll: true }); }
+let her = null; document.addEventListener('focusin', e => { her = e.target.matches('section.side') ? null : { e: e.target, p: plassen(e.target) }; });
+new MutationObserver(() => { if (!her || her.e.isConnected || document.activeElement !== document.body) return; const p = her.p; her = null; tilbakeTil(p); }).observe(document.body, { childList: true, subtree: true });
+
 // ---------- Sider oppå hverandre. Tilbake i nettleseren lukker den øverste.
 let versjon = 0; const endre0 = Fremgang.endre; Fremgang.endre = function (f) { versjon++; endre0.call(this, f); }; export const ny = () => versjon++;
 const lag = () => document.getElementById('lag');
@@ -136,12 +144,12 @@ export const Nav = {
   /** Side som glir inn fra høyre, med tilbakepil. Tegnes på nytt når noe er endret oppå den. */
   inn(f) { return this.legg(f, 'inn'); },
   legg(f, slag) {
-    const s = { slag, el: h('section.side.' + slag, { tabindex: -1 }), tilbake: null, rydd: [], versjon, fokus: document.activeElement }; s.tegn = () => { const y = s.el.querySelector('.rull')?.scrollTop ?? 0; s.versjon = versjon; s.el.replaceChildren(...[f(s)].flat().filter(Boolean)); const r = s.el.querySelector('.rull'); if (r && y) r.scrollTop = y; };
+    const s = { slag, el: h('section.side.' + slag, { tabindex: -1 }), tilbake: null, rydd: [], versjon, fokus: document.activeElement, plass: plassen(document.activeElement) }; s.tegn = () => { const y = s.el.querySelector('.rull')?.scrollTop ?? 0; s.versjon = versjon; s.el.replaceChildren(...[f(s)].flat().filter(Boolean)); const r = s.el.querySelector('.rull'); if (r && y) r.scrollTop = y; };
     Opplesing.stopp(); this.stakk.push(s); s.tegn(); lag().append(s.el); if (Lesing.bevegelse) s.el.classList.add('inngang'); this.ro(); s.el.focus({ preventScroll: true }); this.synk(); return s;
   },
   lukk() {
     const s = this.stakk.pop(); if (!s) return; Opplesing.stopp(); s.rydd.forEach(f => f()); const u = this.stakk.at(-1); if (u) { if (u.slag === 'inn' && u.versjon !== versjon) u.tegn(); u.vis?.(); } else this.rot?.oppfrisk(); this.ro();
-    if (Lesing.bevegelse) { s.el.inert = true; s.el.classList.remove('inngang'); s.el.classList.add('utgang'); setTimeout(() => s.el.remove(), 240); } else s.el.remove(); if (s.fokus?.isConnected) s.fokus.focus({ preventScroll: true }); this.synk();
+    if (Lesing.bevegelse) { s.el.inert = true; s.el.classList.remove('inngang'); s.el.classList.add('utgang'); setTimeout(() => s.el.remove(), 240); } else s.el.remove(); her = null; if (s.fokus?.isConnected) s.fokus.focus({ preventScroll: true }); else tilbakeTil(s.plass); this.synk();
   },
   tom() { Opplesing.stopp(); for (const s of this.stakk) { s.rydd.forEach(f => f()); s.el.remove(); } this.stakk = []; this.ro(); this.synk(); },
   ro() { const n = this.stakk.length; document.getElementById('skall').inert = n > 0 && !(n === this.stakk.filter(s => s.slag === 'inn').length && matchMedia('(min-width:900px)').matches); document.getElementById('rot').inert = n > 0; this.stakk.forEach((s, i) => s.el.inert = i < n - 1); },

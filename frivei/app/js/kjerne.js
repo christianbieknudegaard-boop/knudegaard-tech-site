@@ -2,8 +2,8 @@
 import { Kobling } from './kobling.js';
 export const DAG = 86400000;
 const lagret = (k, s) => { try { const v = localStorage.getItem('frivei.' + k); return v === null ? s : JSON.parse(v); } catch { return s; } };
-const lagre = (k, v) => { try { localStorage.setItem('frivei.' + k, JSON.stringify(v)); } catch { /* privat vindu: da huskes det bare til siden lukkes */ } };
-export const valg = { les: lagret, sett: lagre };
+const lagre = (k, v) => { try { localStorage.setItem('frivei.' + k, JSON.stringify(v)); } catch { valg.feiler = true; /* privat vindu eller fullt: da huskes det bare til siden lukkes */ } };
+export const valg = { les: lagret, sett: lagre, feiler: false };
 export const Arg = new URLSearchParams(location.search);
 export const bland = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 export const tilf = n => Math.floor(Math.random() * n);
@@ -42,7 +42,7 @@ export const TEMA = [['Fart og plassering', 10], ['Fører og andre trafikanter',
 export const temaFor = q => temaAv[q.kap];
 export async function lastInnhold() {
   const s = Sprak.en ? '_en' : '';
-  const full = await Kobling.innhold([`kurs${s}.json`, 'filer.json', 'kilder.json']);      // kjøpt i appen, og koblet til telefonen
+  const hadde = Kobling.alt, full = await Kobling.innhold([`kurs${s}.json`, 'filer.json', 'kilder.json']); if (hadde && Kobling.mislyktes) throw new Error('innhold');      // kjøpt i appen, og koblet til telefonen
   const [kurs, skilt, ekstra, intro, ui, uia, uin, liste, kilder, form] = await Promise.all([full ? full[0] : hentJson(`kurs${s}.json`), hentJson(`skilt${s}.json`), hentJson(`ekstra${s}.json`), hentJson(`intro${s}.json`),
     Sprak.en ? hentJson('ui_en.json') : {}, Sprak.en ? hentJson('ui_en_android.json') : {}, Sprak.en ? hentJson('ui_en_nett.json') : {}, full ? full[1] : hentJson('filer.json'), full ? full[2] : hentJson('kilder.json'), Skiltform ? null : hentJson('skiltform.json')]);
   Sprak.ord = { ...ui, ...uia, ...uin };
@@ -86,7 +86,7 @@ export const Fremgang = {
   lagreNa(tving = false) { clearTimeout(jobb); if (venter || tving) lagre('fremgang', this.d); venter = false; },      // en fane som har ligget i bakgrunnen, skal ikke skrive over det en annen fane har gjort
   klargjor() { venter ? this.lagreNa() : this.hentIgjen(); },
   hentIgjen() { this.d = { ...TOM(), ...lagret('fremgang', {}) }; },
-  slett() { this.d = { ...TOM(), startet: true, nullstilt: Date.now() }; this.lagreNa(true); Kobling.endret(); },
+  slett() { this.d = { ...TOM(), startet: true, nullstilt: Math.max(Date.now(), (this.d.nullstilt ?? 0) + 1) }; this.lagreNa(true); Kobling.endret(); },
   gjort: id => Fremgang.d.fullfort.includes(id),
   svar(q, riktig) { const g = this.d.husk[q.id] ?? [0, 0, 0, 0]; const b = riktig ? Math.min(g[0] + 1, 5) : 0; const h = [b, Date.now() + (riktig ? [0, 1, 3, 7, 16, 35][b] * DAG : 60000), g[2] + (riktig ? 1 : 0), g[3] + (riktig ? 0 : 1)]; this.endre(d => { d.husk[q.id] = h; }); },
   andel: k => k.leksjoner.length ? k.leksjoner.filter(l => Fremgang.gjort(l.id)).length / k.leksjoner.length : 0,

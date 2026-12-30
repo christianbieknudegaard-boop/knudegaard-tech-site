@@ -1,6 +1,6 @@
 // Siden der nettleseren kobles til appen på telefonen: koden, og hva som er koblet sammen.
 import { L } from './kjerne.js';
-import { Kobling } from './kobling.js';
+import { Kobling, kanLagre } from './kobling.js';
 import { qr } from './qr.js';
 import { h, svg, T, Tittel, Knapp, Ikonknapp, Flate, Rad, ikon, Lytt, Rulleside, Spor, Strek } from './ui.js';
 const SIDE = 'https://knudegaard.no/frivei/koble/#';
@@ -25,6 +25,7 @@ export function Koblingsside(s) {
     const boks = h('div.qrplass', { 'aria-live': 'polite' }, T(L('Henter en kode …'), 'litt', { d: 1, midt: 1 }));
     e.replaceChildren(h('div.flate.l20', { style: { gap: '18px' } }, hode(t, u), [0, 1].map(i => h('div.rad.topp', h('span.tallrund', String(i + 1)), T(u[i], 'brodd', { id: 'k' + (i + 2), kl: 'fyll' }))), boks), T(u[2], 'litt', { d: 1, id: 'k4' }));
     const feil = (x, k) => boks.replaceChildren(T(x, 'brodd', { midt: 1 }), Knapp(k, ukoblet, { dempet: true }));
+    if (!kanLagre()) return boks.replaceChildren(T(L('Nettleseren får ikke lagre noe her. Bruk et vanlig vindu, og prøv igjen.'), 'brodd', { midt: 1 }));
     let n; try { n = await Kobling.ny(); } catch (x) { return min === nr && feil(x.status === 429 ? L('Vent litt, og prøv igjen.') : L('Fikk ikke hentet koden. Sjekk nettet, og prøv igjen.'), L('Prøv igjen')); }
     if (min !== nr) return; boks.replaceChildren(Kode(n.kode)); const slutt = Date.now() + 9.5 * 60000;
     while (true) {

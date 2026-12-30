@@ -21,6 +21,8 @@ async function klipp(k) {
 }
 export async function nokkel(tekster) { const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(tekster.join('\n'))); return Array.from(new Uint8Array(h, 0, 8), x => x.toString(16).padStart(2, '0')).join(''); }
 
+/** Et stille klipp. Det gamle klippet skal ikke høres mens det nye hentes. */
+const STILLE = (() => { const n = 24000, b = new Uint8Array(44 + n).fill(128), v = new DataView(b.buffer); [...'RIFF'].forEach((c, i) => b[i] = c.charCodeAt()); v.setUint32(4, 36 + n, true); [...'WAVEfmt '].forEach((c, i) => b[8 + i] = c.charCodeAt()); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); [...'data'].forEach((c, i) => b[36 + i] = c.charCodeAt()); v.setUint32(40, n, true); return URL.createObjectURL(new Blob([b], { type: 'audio/wav' })); })();
 const a = new Audio(); a.preload = 'auto'; let runde = 0, ord = [], ider = [], rest = [], raf = 0, siste = null;
 const lyttere = new Set();
 export const Opplesing = {
@@ -32,7 +34,7 @@ export const Opplesing = {
   /** Hver del har en id. Teksten med samme id på skjermen får markert ordet som leses. */
   async les(d, { bok = false, tittel = '' } = {}) {
     this.stopp(); d = d.filter(x => x[1]); if (!d.length) return; const r = ++runde; this.deler = d; this.bok = bok; if (!bok) this.narFerdig = null; this.aktiv = d[0][0]; this.laster = true; this.si();
-    a.muted = false; const lov = a.play().catch(() => {}); void lov;        // knytter lyden til trykket, ellers sier noen nettlesere nei når klippet er hentet
+    a.muted = false; a.src = STILLE; const lov = a.play().catch(() => {}); void lov;        // knytter lyden til trykket, ellers sier noen nettlesere nei når klippet er hentet
     try {
       const hel = await nokkel(d.map(x => x[1])); if (r !== runde) return;
       if (await this.harOpptak(hel)) { if (r === runde) await this.spill(hel, d.map(x => x[0]), r); }
@@ -60,7 +62,7 @@ a.addEventListener('play', () => { if (!Opplesing.nokkel) return; Opplesing.spil
 a.addEventListener('playing', () => { if (Opplesing.nokkel && !Opplesing.spiller) { Opplesing.spiller = true; Opplesing.si(); cancelAnimationFrame(raf); tikk(); } });
 a.addEventListener('pause', () => { if (!Opplesing.nokkel || a.ended) return; Opplesing.spiller = false; Opplesing.si(); });
 a.addEventListener('timeupdate', () => { if (Opplesing.nokkel) merk(); });
-a.addEventListener('ended', async () => { const o = Opplesing; if (!o.nokkel) return; if (rest.length) { const [id, k] = rest.shift(); await o.spill(k, [id], runde).catch(() => o.stopp()); return; } const g = o.narFerdig; o.stopp(); g?.(); });
+a.addEventListener('ended', async () => { const o = Opplesing; if (!o.nokkel || !a.ended) return; if (rest.length) { const [id, k] = rest.shift(); await o.spill(k, [id], runde).catch(() => o.stopp()); return; } const g = o.narFerdig; o.stopp(); g?.(); });
 /** Stemmen i nettleseren, bare for tekster uten opptak. */
 function tale(d, r) {
   const o = Opplesing; o.laster = false; if (!('speechSynthesis' in window)) return o.stopp();
