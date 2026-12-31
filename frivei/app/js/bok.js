@@ -11,12 +11,14 @@ const tid = l => { const m = Math.max(1, Math.round(l.flatMap(x => x.bok).reduce
 /** Åpner hele den delen av boka du har tilgang til, så den kan leses og høres sammenhengende. */
 function apne(k, l, spill) { if (!Tilgang.apent(k)) return apneBetaling(); const alt = Innhold.kapitler.filter(Tilgang.apent).flatMap(x => x.leksjoner); Nav.opp(s => Bokside(s, alt, (l ?? k.leksjoner.find(x => x.bok.length))?.id, spill)); }
 
+/** Samme utseende som kapitlene under. */
+const Oppslag = (bilde, t, u, f) => trykk('radkort', f, null, Motiv(bilde, 'skilt', { hoyde: 76 }), h('span.kol.fyll', T(t, 'over', { v: 'halv' }), T(u, 'under', { d: 1 })), ikon('chevron.right', 20, 'var(--dempet)'));
 export function Bokfane() {
   const ks = Innhold.kapitler.filter(k => k.leksjoner.some(l => l.bok.length)); const alle = ks.flatMap(k => k.leksjoner).filter(l => l.bok.length); const slapp = alle.find(l => l.id === valg.les('bokplass', '')); const l = slapp ?? alle[0];
   const treff = h('div.kol.g10'), kort = h('div'), resten = h('div.kol.g22'); treff.hidden = true;
   const sok = v => { const ord = v.trim().toLowerCase(); const pa = ord.length > 1; kort.hidden = resten.hidden = pa; treff.hidden = !pa; if (pa) treff.replaceChildren(...Treff(ord)); };
   kort.append(h('div.kort', T(slapp ? L('Fortsett der du slapp') : L('Hele boka, til å lese eller høre'), 'under', { v: 'halv', d: 1 }), Tittel(l.tittel, 'tittel', { tag: 'h2' }), T(`${l.kap.tittel}, ${tid([l])}`, 'under', { d: 1 }), h('div.rad', { style: { 'margin-top': '10px' } }, Knapp(L('Les'), () => apne(l.kap, l), { dempet: true, ikon: 'book' }), Knapp(L('Lytt'), () => apne(l.kap, l, true), { ikon: 'headphones' }))));
-  resten.append(h('div.liste', Lenkekort(h('span', { style: { display: 'flex' } }, ['204_0', '202_0', '362_5'].map((x, i) => h('span', { style: { width: '46px', height: '46px', 'margin-left': i ? '-12px' : 0 } }, Skilt(x)))), L('Alle skilt'), L('{} skilt, og hva du skal gjøre', Innhold.skilt.size), () => apneSkilt()), Bokknapp(L('Ordliste'), L('{} vanskelige ord, forklart enkelt', Ekstra.ordliste.length), () => Nav.inn(Ordliste))),
+  resten.append(h('div.liste', Oppslag('s_bok_skilt', L('Alle skilt'), L('{} skilt, og hva du skal gjøre', Innhold.skilt.size), () => apneSkilt()), Oppslag('s_bok_ord', L('Ordliste'), L('{} vanskelige ord, forklart enkelt', Ekstra.ordliste.length), () => Nav.inn(Ordliste))),
     h('div.kol.g10', Tittel(L('Innhold'), 'tittel2'), h('div.liste.tre', ks.map((k, i) => { const d = k.leksjoner.filter(x => x.bok.length); const apen = Tilgang.apent(k); return trykk('radkort', () => apne(k), { 'aria-label': L('Kapittel {}. {}, {} deler, {}{}', i + 1, k.tittel, d.length, tid(d), apen ? '' : L(', låst')) }, Motiv(Preg.figur(k.id), k.id, { hoyde: 76 }), h('span.kol.fyll', T(`${i + 1}. ${k.tittel}`, 'over', { v: 'halv' }), T(L('{} deler, {}', d.length, tid(d)), 'under', { d: 1 })), ikon(apen ? 'chevron.right' : 'lock', 20, 'var(--dempet)')); }))));
   return Toppside(L('Boka'), 's_hus', { kl: 'g22' }, kort, Sok(L('Søk i boka'), '', sok), treff, resten);
 }
