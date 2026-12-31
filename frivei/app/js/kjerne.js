@@ -151,5 +151,5 @@ export const Preg = {
   tone: k => '#' + (TONE[k] ?? 'A9BCCB'), figur: k => MOTIV[k] ?? 's_t_skolebil',
   film(k) { if (k === 'forer') return 'kjoretur'; const d = Preg.figur(k).split('_'); return d.length === 3 && finnes(Bilder.film(d[1])) ? d[1] : null; },
   topp(k) { const m = Preg.figur(k); const u = m.slice(0, -1); return u.endsWith('_') && finnes(Bilder.bilde(u + 'd')) ? u + 'd' : m; },
-  leksjon(l) { if (l.bilde) return l.bilde; const s = l.kort.find(k => k.media?.type === 'skilt'); if (s) return '@' + s.media.id; const b = l.bok.map(x => x.bilde).find(x => x?.startsWith('s_')); if (b) return b; const f = l.kort.map(k => k.figur).filter(Boolean); return f.find(x => /^[ks]_/.test(x)) ?? f[0] ?? Preg.figur(l.kap.id); },
+  leksjon: l => l.minibilde ?? l.bilde ?? Preg.figur(l.kap.id),
 };
