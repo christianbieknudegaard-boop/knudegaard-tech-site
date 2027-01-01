@@ -5,6 +5,7 @@ import { h, T, Tittel, trykk, Knapp, Tekstknapp, Lukk, Pilknapp, Ikonknapp, Flat
 import { Bokside, apneSkilt } from './bok.js';
 import { ov, nyProve } from './ov.js';
 import { apneSpill } from './spill.js';
+import { apneFremgang, langtKommet } from './fremgang.js';
 import { apneBetaling, apneGaranti, leseside, kontakt } from './start.js';
 
 const hilsen = () => { const n = Lesing.navn.trim(); const t = new Date().getHours(); const g = t >= 5 && t < 10 ? L('God morgen') : t >= 10 && t < 17 ? L('Hei') : t >= 17 && t < 23 ? L('God kveld') : L('Hei, nattugle'); return n ? `${g === L('Hei, nattugle') ? L('Hei') : g}, ${n}` : g; };
@@ -24,8 +25,7 @@ export function Veien() {
 }
 /** Et rolig svar på «hvor langt er jeg kommet?»: én stolpe og én setning. */
 function Klarkort() { const a = Fremgang.klar;
-  const t = Garanti.na(Fremgang.d.prover).ovd ? L('Du har bestått 10 prøver, og de 3 siste på rad. Du er godt forberedt.') : a < .08 ? L('Du er i gang. Ta én leksjon om gangen.') : a < .4 ? L('Du er godt i gang.') : a < .75 ? L('Du kan mye allerede. Fortsett å øve.') : L('Du nærmer deg. Prøv en hel prøve under Øv.');
-  return Flate(Rad(T(L('Så langt er du kommet'), 'over', { v: 'halv', kl: 'fyll' }), T(`${Math.round(a * 100)} %`, 'over', { v: 'halv', d: 1 })), Stolpe(a), T(t, 'under', { d: 1 })); }
+  return trykk('flate', apneFremgang, null, h('span.rad', T(L('Så langt er du kommet'), 'over', { v: 'halv', kl: 'fyll' }), T(`${Math.round(a * 100)} %`, 'over', { v: 'halv', d: 1 })), Stolpe(a), T(langtKommet(), 'under', { d: 1 }), h('span.rad', T(L('Se hva du bør øve på'), 'under', { v: 'halv', kl: 'fyll', farge: 'var(--gronn)' }), Pil())); }
 function Kapittelrad(k) {
   const a = Fremgang.andel(k); const apen = Tilgang.apent(k); const gjort = k.leksjoner.filter(l => Fremgang.gjort(l.id)).length; const helt = a >= 1;
   return trykk('radkort', () => Nav.inn(() => Kapittelside(k)), { 'aria-label': L('Kapittel {}. {}, {} prosent ferdig{}', k.nr + 1, k.tittel, Math.floor(a * 100), apen ? '' : L(', låst')) }, Motiv(Preg.figur(k.id), k.id, { hoyde: 76 }),

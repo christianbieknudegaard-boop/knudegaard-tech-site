@@ -38,7 +38,8 @@ export const Opplesing = {
     try {
       const hel = await nokkel(d.map(x => x[1])); if (r !== runde) return;
       if (await this.harOpptak(hel)) { if (r === runde) await this.spill(hel, d.map(x => x[0]), r); }
-      else { const b = await Promise.all(d.map(async (x, i) => [x[0], await nokkel(i ? [d[0][1], x[1]] : [x[1]])])); const har = d.length > 1 && (await Promise.all(b.map(x => this.harOpptak(x[1])))).every(Boolean); if (r !== runde) return; if (har) { rest = b.slice(1); await this.spill(b[0][1], [b[0][0]], r); } else tale(d, r); }
+      else { const b = await Promise.all(d.map(async (x, i) => { const k = i ? await nokkel([d[0][1], x[1]]) : null; return [x[0], k && await this.harOpptak(k) ? k : await nokkel([x[1]])]; }));      // et svar er lest inn sammen med spørsmålet, andre tekster alene
+        const har = d.length > 1 && (await Promise.all(b.map(x => this.harOpptak(x[1])))).every(Boolean); if (r !== runde) return; if (har) { rest = b.slice(1); await this.spill(b[0][1], [b[0][0]], r); } else tale(d, r); }
       if (tittel && 'mediaSession' in navigator) medie(tittel);
     } catch (e) { console.error('opplesing', e); if (r === runde) { this.stopp(); feil?.(); } }
   },

@@ -103,6 +103,9 @@ export function Motiv(fig, kap, o = {}) {
   if (fig.startsWith('s_')) e.append(Foto(fig)); else e.append(h('div.figurer', { class: o.ikon ? 'medikon' : '' }, fig.split('+').map(d => d[0] === '@' ? h('div.fs', Skilt(d.slice(1))) : d.startsWith('k_') ? h('div.fk', Foto(d)) : h('div.fp', { style: { '--s': d.startsWith('l_') ? 1.12 : BARN.has(d) ? 1.25 : 1.6 } }, Foto(d)))));
   if (o.ikon) e.append(h('span.motivikon', ikon(o.ikon, 38))); return e;
 }
+/** Et bilde fra vår egen verden til hvert tema, i samme rekkefølge som TEMA. */
+const TEMABILDE = ['s_t_sving', 's_gangfelt_b', 's_t_politi_bak', 's_t_dekk', 's_t_politi_dirigerer', 's_t_skiltrad', 's_vikeplikt_c'];
+export const Temabilde = t => Motiv(typeof t === 'string' ? t : TEMABILDE[t.nr], 'start', { hoyde: 68, kl: 'temabilde' });
 /** Læreren ved siden av noe hun sier. */
 export const Laererlinje = (positur, bra, ...b) => h('div.laererlinje' + (bra ? '.bra' : ''), h('div.kol.fyll', ...b), Foto(positur));
 export const Laererrundt = p => h('div.laererrundt' + (p === 'l_forklar' ? '.forklar' : ''), Foto(p));

@@ -1,5 +1,5 @@
 // Oppstart, fanene, introduksjonen, menyen og innstillingene.
-import { L, Sprak, Lesing, Fremgang, Innhold, Intro, Tilgang, Arg, valg, lastInnhold, media, finnes } from './kjerne.js';
+import { L, Sprak, Lesing, Fremgang, Innhold, Intro, Tilgang, Arg, valg, lastInnhold, media, finnes, TEMA, Ovedager, plussDager } from './kjerne.js';
 import { Kobling } from './kobling.js';
 import { Koblingsside, Dekk } from './koblingsside.js';
 import { Opplesing } from './lyd.js';
@@ -8,6 +8,7 @@ import { Veien, Kapittelside, startLeksjon, Planside } from './veien.js';
 import { Ov, Garantistatus, nyProve } from './ov.js';
 import { Bokfane, apneSkilt, Skiltkort, Ordliste, Bokside } from './bok.js';
 import { Kjoring, Panserside, Ovingsproveside } from './kjoring.js';
+import { apneFremgang } from './fremgang.js';
 import { apneSpill } from './spill.js';
 
 const VERSJON = '1.0'; const side = (nb, en) => `https://knudegaard.no/frivei/${Sprak.en ? 'en/' + en : nb}`;
@@ -78,8 +79,8 @@ export const apneGaranti = () => Nav.opp(() => { const t = [L('Garantien på 3 m
 // ---------- Start
 function prov() {      // åpner en side rett ved start, til bilder og prøver: ?fane=1, ?kapittel=vike …
   if (location.hostname !== 'localhost') return () => {};
-  const g = k => Arg.get(k); if (Arg.has('demo')) Fremgang.d = { ...Fremgang.d, startet: true, fullfort: Innhold.alleLeksjoner.slice(0, 16).map(l => l.id) }; if (Arg.has('startet')) Fremgang.d.startet = true; if (g('fane')) Rot.fane = +g('fane');
-  return () => { const k = Innhold.kapitler.find(x => x.id === g('kapittel')); if (k) { Nav.inn(() => Kapittelside(k)); if (Arg.has('bok')) Nav.opp(s => Bokside(s, k.leksjoner)); } const l = Innhold.leksjon.get(g('leksjon')); if (l) startLeksjon(l); const s = Innhold.skilt.get(g('skiltkort')); if (Arg.has('skilt')) apneSkilt(); if (s) Nav.opp(() => Skiltkort(s)); if (Arg.has('plan')) Nav.opp(Planside); if (Arg.has('prove')) nyProve(); if (Arg.has('ordliste')) Nav.inn(Ordliste); if (Arg.has('panser')) Nav.inn(Panserside); if (Arg.has('sensor')) Nav.inn(Ovingsproveside); if (Arg.has('spill')) apneSpill(); };
+  const g = k => Arg.get(k); if (Arg.has('demo')) Fremgang.d = { ...Fremgang.d, startet: true, fullfort: Innhold.alleLeksjoner.slice(0, 16).map(l => l.id) }; if (Arg.has('startet')) Fremgang.d.startet = true; if (Arg.has('ovet')) { const hu = {}; TEMA.forEach((t, i) => Innhold.temaer[t.nr].slice(0, 10 + 3 * i).forEach((q, n) => { hu[q.id] = n * 100 < (10 + 3 * i) * [90, 62, 95, 70, 88, 97, 100][i] ? [1, 0, 1, 0] : [0, 0, 0, 1]; })); const dg = {}; for (const [x, n] of [[0, 24], [1, 10], [3, 45], [4, 18]]) dg[Ovedager.navn(plussDager(Date.now(), -x))] = n; Fremgang.d = { ...Fremgang.d, husk: hu, dager: dg, prover: [31, 34, 33, 36, 35, 38, 37, 40, 42].map((r, i) => ({ dato: plussDager(Date.now(), i - 9), riktige: r, antall: 45, sekunder: 3000 })), turer: [{ id: 'a', dato: Date.now(), minutter: 50, steder: [], notat: '', km: 31 }, { id: 'b', dato: Date.now(), minutter: 35, steder: [], notat: '', km: 18 }] }; } if (g('fane')) Rot.fane = +g('fane');
+  return () => { const k = Innhold.kapitler.find(x => x.id === g('kapittel')); if (k) { Nav.inn(() => Kapittelside(k)); if (Arg.has('bok')) Nav.opp(s => Bokside(s, k.leksjoner)); } const l = Innhold.leksjon.get(g('leksjon')); if (l) startLeksjon(l); const s = Innhold.skilt.get(g('skiltkort')); if (Arg.has('skilt')) apneSkilt(); if (s) Nav.opp(() => Skiltkort(s)); if (Arg.has('plan')) Nav.opp(Planside); if (Arg.has('prove')) nyProve(); if (Arg.has('ordliste')) Nav.inn(Ordliste); if (Arg.has('panser')) Nav.inn(Panserside); if (Arg.has('sensor')) Nav.inn(Ovingsproveside); if (Arg.has('spill')) apneSpill(); if (Arg.has('fremgang')) apneFremgang(); };
 }
 export async function start() {
   const e = document.getElementById('start'); const t0 = performance.now(); Sprak.en = Arg.has('sprak') ? Arg.get('sprak') === 'en' : valg.les('en', !/^(nb|nn|no|da|sv)/i.test(navigator.language)); document.documentElement.lang = Sprak.en ? 'en' : 'nb'; Lesing.bruk(); if (Arg.has('sprak')) valg.sett('en', Sprak.en); history.replaceState({ d: 0 }, '', location.hostname === 'localhost' ? undefined : location.pathname);      // lenken fra nettsiden velger språk første gang. Etterpå gjelder det du velger i menyen
