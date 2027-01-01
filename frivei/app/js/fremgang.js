@@ -21,7 +21,7 @@ function Speedometer(andel) {
 const navnene = l => l.map(x => ['t' + x.tema.nr, L(x.tema.navn)]);
 function Uka() {
   const dager = Fremgang.d.dager ?? {}; const u = Ovedager.uke(dager); const d = u.filter(x => x.antall > 0).length, n = u.reduce((s, x) => s + x.antall, 0); const topp = Math.max(20, ...u.map(x => x.antall)); const rolig = L('Det er helt greit å ta pauser.');
-  const t = !d ? (!Object.keys(dager).length ? L('Fra nå av ser du her hvilke dager du øver.') : L('Ingen dager ennå. Ta ti spørsmål når det passer deg.')) : n === 1 ? L('Du har øvd én dag og svart på ett spørsmål.') : d === 1 ? L('Du har øvd én dag og svart på {} spørsmål.', n) : L('Du har øvd {} dager og svart på {} spørsmål.', d, n);
+  const t = !d ? (!Object.keys(dager).length ? L('Her ser du hvilke dager du øver.') : L('Ingen dager ennå. Ta ti spørsmål når det passer deg.')) : n === 1 ? L('Du har øvd én dag og svart på ett spørsmål.') : d === 1 ? L('Du har øvd én dag og svart på {} spørsmål.', n) : L('Du har øvd {} dager og svart på {} spørsmål.', d, n);
   return Kort(L('De siste 7 dagene'), [...(!d ? [['uke', t]] : []), ['rolig', rolig]],
     d > 0 && h('div.uka', { 'aria-hidden': 'true' }, u.map((x, i) => h('div', x.antall > 0 && T(String(x.antall), 'note', { v: 'halv' }), h('i' + (x.antall ? '.b' : ''), { style: x.antall ? { height: `${Math.max(8, 84 * x.antall / topp)}px` } : {} }), T(new Date(x.dag).toLocaleDateString(locale(), { weekday: 'narrow' }), 'note', { v: i === 6 ? 'fet' : 'halv', d: i === 6 ? 0 : 1 })))),
     T(t, 'brodd', { id: 'uke' }), T(rolig, 'under', { id: 'rolig', d: 1 }));
